@@ -82,6 +82,10 @@ mark { background: linear-gradient(transparent 60%, var(--t) 60%, var(--t) 92%, 
 .brand { font-weight: 700; text-decoration: none; font-size: 1rem; white-space: nowrap; }
 .brand span { color: var(--t-ink); }
 .top .btn { min-height: 42px; padding: 0 18px; font-size: .9rem; }
+.top-acciones { display: flex; align-items: center; gap: 8px; }
+.top .btn.entrar { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.top .btn.entrar:hover { background: rgba(0,0,0,.06); transform: none; }
+@media (max-width: 520px) { .top .entrar .largo { display: none; } .top .btn { padding: 0 14px; font-size: .85rem; } .brand { font-size: .9rem; } }
 
 /* ---------- Hero ---------- */
 .hero { padding-top: clamp(32px, 6vw, 80px); }
@@ -319,7 +323,10 @@ html[data-phase="preventa"] .promo-pill[data-show~="preventa"] { display: flex !
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="/">Las Chicas de <span>IsART</span></a>
-    <a class="btn" href="#precio" data-cta-short data-track="cabecera_ver_oferta">Ver precio</a>
+    <div class="top-acciones">
+      <a class="btn entrar" href="https://elpropulsor.laschicasdeisart.com/login" data-track="cabecera_entrar_miembro" rel="noopener">Entrar<span class="largo"> (soy miembro)</span></a>
+      <a class="btn" href="#precio" data-cta-short data-track="cabecera_ver_oferta">Ver precio</a>
+    </div>
   </div>
 </header>
 
