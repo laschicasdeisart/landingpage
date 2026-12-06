@@ -349,6 +349,49 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 .cookies-actions { display: flex; gap: 8px; }
 .cookies .btn { min-height: 44px; padding: 0 20px; font-size: .95rem; animation: none; }
 
+
+/* Mapa interactivo de El Propulsor (ordenador + móvil) */
+.stage { display: flex; align-items: flex-end; justify-content: center; gap: 0; }
+.stage figure { margin: 0; position: relative; }
+.laptop { flex: 0 0 79%; z-index: 1; }
+.laptop .screen { border: 10px solid #20243a; border-bottom-width: 12px; border-radius: 16px 16px 4px 4px; background: #05060c; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 24px 70px rgba(34,211,238,.18); }
+.laptop .base { height: 14px; margin: 0 -3%; border-radius: 0 0 18px 18px; background: linear-gradient(#3a3f5c, #1a1d30); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.phone { flex: 0 0 21%; margin-left: -3%; z-index: 2; }
+.phone .screen { border: 7px solid #20243a; border-radius: 28px; background: #05060c; box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 24px 70px rgba(168,85,247,.28); overflow: hidden; }
+.mapbox { position: relative; overflow: hidden; }
+.mapbox img { display: block; width: 100%; height: auto; }
+.laptop .mapbox { border-radius: 4px; }
+.hot { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; background: rgba(10,15,30,.78); color: #fff; font: 800 .78rem/1 'Poppins', sans-serif; display: grid; place-items: center; cursor: pointer; padding: 0; box-shadow: 0 0 0 0 rgba(34,211,238,.7); animation: aro 2.2s ease-out infinite; transition: background .2s, color .2s, transform .2s var(--ease); }
+.hot:hover { transform: translate(-50%, -50%) scale(1.15); }
+.hot.on { background: var(--cyan); color: #0a0a0f; border-color: #fff; animation: none; box-shadow: 0 0 0 5px rgba(34,211,238,.35), 0 0 24px rgba(34,211,238,.8); }
+.phone .hot { width: 18px; height: 18px; font-size: .55rem; border-width: 1.5px; }
+@keyframes aro { 0% { box-shadow: 0 0 0 0 rgba(34,211,238,.65); } 70%, 100% { box-shadow: 0 0 0 14px rgba(34,211,238,0); } }
+.tap-hint { text-align: center; margin-top: 22px; color: var(--mut); font-size: .95rem; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 22px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 6px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: rgba(10,15,30,.6); color: #fff; font: 600 .86rem/1 'Poppins', sans-serif; letter-spacing: -.02em; cursor: pointer; transition: background .2s, border-color .2s; }
+.chip b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(34,211,238,.18); color: var(--cyan); font-size: .75rem; }
+.chip:hover { border-color: var(--cyan); }
+.chip.on { background: var(--cyan); color: #0a0a0f; border-color: var(--cyan); }
+.chip.on b { background: #0a0a0f; color: var(--cyan); }
+.detail { margin-top: 30px !important; display: flex; align-items: center; gap: 22px; padding: 14px 18px; max-width: 760px; margin: 0 auto; background: rgba(10,15,30,.55); }
+.detail .ico { width: 72px; height: 72px; object-fit: contain; flex: none; }
+.detail h3 { font-size: 1.35rem; margin-bottom: 6px; }
+.detail p { color: var(--mut); line-height: 1.55; }
+.d-cost { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.d-cost span { color: var(--gold); font-weight: 800; }
+.d-cost small { color: var(--mut); font-size: .84rem; }
+.d-cost small:empty { display: none; }
+@media (max-width: 760px) {
+  .stage { flex-direction: column; align-items: center; gap: 22px; }
+  .laptop { flex-basis: auto; width: 100%; }
+  .laptop .screen { border-width: 6px; border-bottom-width: 8px; }
+  .phone { flex-basis: auto; width: min(250px, 66%); margin-left: 0; }
+  .hot { width: 20px; height: 20px; font-size: .6rem; border-width: 1.5px; }
+  .phone .hot { width: 20px; height: 20px; font-size: .6rem; }
+  .detail { flex-direction: column; text-align: center; }
+  .d-cost { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .hot { animation: none; } }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -575,24 +618,70 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </section>
 
-<!-- 7 · ASÍ ES POR DENTRO: todo lo que hay en El Propulsor 2.0 -->
+<!-- 7 · ASÍ ES POR DENTRO: El Propulsor real, en ordenador y en móvil, con el mapa interactivo -->
 <section aria-labelledby="dentro-t" style="padding-top:0">
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow">Así es por dentro</span>
-      <h2 id="dentro-t">Todo lo que encontrarás en El Propulsor.</h2>
-      <p class="lead">Las clases viven en la Academia, y alrededor tienes una nave entera de herramientas para crear. Va incluido gratis con el taller.</p>
+      <h2 id="dentro-t">Esta es la nave. Toca y mira qué hay en cada isla.</h2>
+      <p class="lead">Es El Propulsor de verdad, el que usarás con el taller. Funciona en el ordenador y también en el móvil. Va incluido gratis.</p>
     </div>
-    <div class="cards c3">
-      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/academia.svg" width="56" height="56" alt="" loading="lazy"><h3>La Academia</h3><p>Las 13 clases con su vídeo y, debajo, todos los recursos descargables. Marcas cada clase como vista y ves tu progreso.</p></article>
-      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/pelicula.svg" width="56" height="56" alt="" loading="lazy"><h3>Sala de Montaje</h3><p>Sube lo que has grabado y sale editado: sin silencios, con subtítulos, música y tu marca. Sin línea de tiempo.</p></article>
-      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/animaciones.svg" width="56" height="56" alt="" loading="lazy"><h3>Generador de Animaciones</h3><p>Escribe la idea y sale un reel animado, con voz, música y texto en movimiento. Sin grabarte.</p></article>
-      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/guiones.svg" width="56" height="56" alt="" loading="lazy"><h3>Generador de Guiones</h3><p>Guiones de reels de 1 minuto con tu tono y tu tipo de vídeo.</p></article>
-      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/historias.svg" width="56" height="56" alt="" loading="lazy"><h3>Secuencia de Historias</h3><p>Secuencias de historias de Instagram que conectan y venden.</p></article>
-      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/bio.svg" width="56" height="56" alt="" loading="lazy"><h3>Analizador de Bio</h3><p>Analiza tu bio de Instagram y te dice cómo mejorarla.</p></article>
-      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/oferta.svg" width="56" height="56" alt="" loading="lazy"><h3>Diseñador de Oferta 360</h3><p>Diseña tu oferta perfecta, paso a paso.</p></article>
-      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/biblioteca.svg" width="56" height="56" alt="" loading="lazy"><h3>La Biblioteca Espacial</h3><p>Guías, prompts y plantillas para descargar.</p></article>
-      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/creditos.svg" width="56" height="56" alt="" loading="lazy"><h3>Créditos, misiones y ranking</h3><p>Cada clase terminada te da créditos para usar las herramientas. También los ganas con misiones, retos, rachas y el ranking estelar.</p></article>
+    <div class="stage reveal">
+      <figure class="laptop">
+        <div class="screen mapbox">
+          <img src="img/propulsor/mapa-escritorio.webp" width="2000" height="966" alt="Mapa de El Propulsor en el ordenador, con las islas de cada herramienta" loading="lazy">
+          <button type="button" class="hot" data-t="montaje" data-track="mapa_montaje" style="left:40.90%;top:28.99%" aria-label="Sala de Montaje"><span>1</span></button>
+          <button type="button" class="hot" data-t="animaciones" data-track="mapa_animaciones" style="left:40.90%;top:51.76%" aria-label="Generador de Animaciones"><span>2</span></button>
+          <button type="button" class="hot" data-t="historias" data-track="mapa_historias" style="left:50.90%;top:32.61%" aria-label="Secuencia de Historias"><span>3</span></button>
+          <button type="button" class="hot" data-t="guiones" data-track="mapa_guiones" style="left:61.40%;top:32.61%" aria-label="Generador de Guiones"><span>4</span></button>
+          <button type="button" class="hot" data-t="oferta" data-track="mapa_oferta" style="left:50.90%;top:47.10%" aria-label="Diseñador de Oferta 360"><span>5</span></button>
+          <button type="button" class="hot" data-t="bio" data-track="mapa_bio" style="left:61.40%;top:47.10%" aria-label="Analizador de Bio"><span>6</span></button>
+          <button type="button" class="hot" data-t="academia" data-track="mapa_academia" style="left:72.05%;top:47.10%" aria-label="Academia"><span>7</span></button>
+          <button type="button" class="hot" data-t="biblioteca" data-track="mapa_biblioteca" style="left:65.35%;top:67.81%" aria-label="La Biblioteca Espacial"><span>8</span></button>
+          <button type="button" class="hot" data-t="flowly" data-track="mapa_flowly" style="left:56.10%;top:40.37%" aria-label="Flowly"><span>9</span></button>
+          <button type="button" class="hot" data-t="creditos" data-track="mapa_creditos" style="left:84.50%;top:6.73%" aria-label="Tus créditos"><span>10</span></button>
+          <button type="button" class="hot" data-t="capsula" data-track="mapa_capsula" style="left:25.65%;top:46.58%" aria-label="La Cápsula Creativa"><span>11</span></button>
+        </div>
+        <div class="base" aria-hidden="true"></div>
+      </figure>
+      <figure class="phone">
+        <div class="screen mapbox">
+          <img src="img/propulsor/mapa-movil.webp" width="660" height="1333" alt="El mismo mapa de El Propulsor en el móvil" loading="lazy">
+          <button type="button" class="hot" data-t="montaje" data-track="mapa_montaje" style="left:17.17%;top:34.50%" aria-label="Sala de Montaje"><span>1</span></button>
+          <button type="button" class="hot" data-t="animaciones" data-track="mapa_animaciones" style="left:17.17%;top:46.50%" aria-label="Generador de Animaciones"><span>2</span></button>
+          <button type="button" class="hot" data-t="historias" data-track="mapa_historias" style="left:39.60%;top:36.50%" aria-label="Secuencia de Historias"><span>3</span></button>
+          <button type="button" class="hot" data-t="guiones" data-track="mapa_guiones" style="left:63.13%;top:36.50%" aria-label="Generador de Guiones"><span>4</span></button>
+          <button type="button" class="hot" data-t="oferta" data-track="mapa_oferta" style="left:39.60%;top:44.25%" aria-label="Diseñador de Oferta 360"><span>5</span></button>
+          <button type="button" class="hot" data-t="bio" data-track="mapa_bio" style="left:63.13%;top:44.25%" aria-label="Analizador de Bio"><span>6</span></button>
+          <button type="button" class="hot" data-t="academia" data-track="mapa_academia" style="left:87.07%;top:44.50%" aria-label="Academia"><span>7</span></button>
+          <button type="button" class="hot" data-t="biblioteca" data-track="mapa_biblioteca" style="left:71.92%;top:55.00%" aria-label="La Biblioteca Espacial"><span>8</span></button>
+          <button type="button" class="hot" data-t="flowly" data-track="mapa_flowly" style="left:51.21%;top:41.00%" aria-label="Flowly"><span>9</span></button>
+          <button type="button" class="hot" data-t="creditos" data-track="mapa_creditos" style="left:88.18%;top:3.65%" aria-label="Tus créditos"><span>10</span></button>
+          <button type="button" class="hot" data-t="capsula" data-track="mapa_capsula" style="left:52.53%;top:21.50%" aria-label="La Cápsula Creativa"><span>11</span></button>
+        </div>
+      </figure>
+    </div>
+    <article class="marco marco-s detail reveal" aria-live="polite" id="detalle">
+      <img class="ico" id="d-ico" src="" alt="" width="72" height="72">
+      <div class="d-body">
+        <h3 id="d-name"></h3>
+        <p id="d-text"></p>
+        <p class="d-cost"><span id="d-cost"></span><small id="d-sub"></small></p>
+      </div>
+    </article>
+    <p class="tap-hint reveal"><span aria-hidden="true">👆</span> Pulsa los puntos del mapa o elige una herramienta de la lista.</p>
+    <div class="chips reveal" role="group" aria-label="Herramientas de El Propulsor">
+        <button type="button" class="chip" data-t="montaje" data-track="mapa_lista_montaje"><b>1</b>Sala de Montaje</button>
+        <button type="button" class="chip" data-t="animaciones" data-track="mapa_lista_animaciones"><b>2</b>Generador de Animaciones</button>
+        <button type="button" class="chip" data-t="historias" data-track="mapa_lista_historias"><b>3</b>Secuencia de Historias</button>
+        <button type="button" class="chip" data-t="guiones" data-track="mapa_lista_guiones"><b>4</b>Generador de Guiones</button>
+        <button type="button" class="chip" data-t="oferta" data-track="mapa_lista_oferta"><b>5</b>Diseñador de Oferta 360</button>
+        <button type="button" class="chip" data-t="bio" data-track="mapa_lista_bio"><b>6</b>Analizador de Bio</button>
+        <button type="button" class="chip" data-t="academia" data-track="mapa_lista_academia"><b>7</b>Academia</button>
+        <button type="button" class="chip" data-t="biblioteca" data-track="mapa_lista_biblioteca"><b>8</b>La Biblioteca Espacial</button>
+        <button type="button" class="chip" data-t="flowly" data-track="mapa_lista_flowly"><b>9</b>Flowly</button>
+        <button type="button" class="chip" data-t="creditos" data-track="mapa_lista_creditos"><b>10</b>Tus créditos</button>
+        <button type="button" class="chip" data-t="capsula" data-track="mapa_lista_capsula"><b>11</b>La Cápsula Creativa</button>
     </div>
     <p class="note-small reveal">Las herramientas funcionan con créditos, y los que ganas al terminar el taller te alcanzan para probarlas y decidir si quieres quedarte a bordo comprando más. Quedarte es opcional.</p>
   </div>
@@ -856,6 +945,20 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
     slides.forEach((sl) => pick.observe(sl));
     new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(rail);
   } else { sync(); }
+
+  // Mapa interactivo de El Propulsor: puntos del mapa y botones comparten el mismo panel
+  const MAPA = {"montaje": {"n": 1, "name": "Sala de Montaje", "icon": "img/propulsor/pelicula.svg", "cost": "25 créditos por uso", "sub": "Ahora a mitad de créditos (25 en vez de 50).", "text": "Sube lo que has grabado y sale editado: sin silencios, con subtítulos, música y tu marca. Sin línea de tiempo y sin programas de edición."}, "animaciones": {"n": 2, "name": "Generador de Animaciones", "icon": "img/propulsor/animaciones.svg", "cost": "Desde 25 créditos por vídeo", "sub": "Ahora a mitad de créditos (25 en vez de 50).", "text": "Escribe la idea y sale un reel animado, con voz, música y texto en movimiento. Sin grabarte."}, "historias": {"n": 3, "name": "Secuencia de Historias", "icon": "img/propulsor/historias.svg", "cost": "5 créditos por uso", "sub": "", "text": "Crea secuencias de historias de Instagram que conectan y venden."}, "guiones": {"n": 4, "name": "Generador de Guiones", "icon": "img/propulsor/guiones.svg", "cost": "4 créditos por uso", "sub": "", "text": "Guiones de reels de 1 minuto con tu tono y tu tipo de vídeo."}, "oferta": {"n": 5, "name": "Diseñador de Oferta 360", "icon": "img/propulsor/oferta.svg", "cost": "10 créditos por uso", "sub": "", "text": "Diseña tu oferta perfecta, paso a paso."}, "bio": {"n": 6, "name": "Analizador de Bio", "icon": "img/propulsor/bio.svg", "cost": "3 créditos por uso", "sub": "", "text": "Analiza tu bio de Instagram y te dice cómo mejorarla."}, "academia": {"n": 7, "name": "Academia", "icon": "img/propulsor/academia.svg", "cost": "Incluida", "sub": "", "text": "Aquí viven las 13 clases del taller, cada una con su vídeo y, debajo, todos los recursos descargables. Marcas cada clase como vista y ves tu progreso."}, "biblioteca": {"n": 8, "name": "La Biblioteca Espacial", "icon": "img/propulsor/biblioteca.svg", "cost": "Gratis", "sub": "", "text": "Guías, prompts y plantillas para descargar. Eliges un disco y te lo llevas."}, "flowly": {"n": 9, "name": "Flowly", "icon": "img/propulsor/estacion.png", "cost": "App aparte", "sub": "", "text": "En el centro de la nave está Flowly, la app para gestionar tu contenido y el de tus clientes. Desde aquí tienes acceso directo."}, "creditos": {"n": 10, "name": "Tus créditos", "icon": "img/propulsor/creditos.svg", "cost": "Se ganan jugando", "sub": "", "text": "El rayo de arriba es tu saldo de créditos. Cada clase que terminas te da créditos para usar las herramientas, y también los ganas con misiones, retos, rachas y el ranking estelar."}, "capsula": {"n": 11, "name": "La Cápsula Creativa", "icon": "img/propulsor/montaje-isla.png", "cost": "Próximamente", "sub": "", "text": "Una zona nueva de la nave que estamos construyendo. Ahora mismo está en obras espaciales."}};
+  const pick = (id) => {
+    const d = MAPA[id];
+    $$('.hot, .chip').forEach((el) => el.classList.toggle('on', el.dataset.t === id));
+    document.getElementById('d-ico').src = d.icon;
+    document.getElementById('d-name').textContent = d.n + '. ' + d.name;
+    document.getElementById('d-text').textContent = d.text;
+    document.getElementById('d-cost').textContent = d.cost;
+    document.getElementById('d-sub').textContent = d.sub;
+  };
+  $$('.hot, .chip').forEach((el) => el.addEventListener('click', () => pick(el.dataset.t)));
+  pick('montaje');
 
   // Cabecera, barra móvil y aparición
   const top = document.getElementById('top');
