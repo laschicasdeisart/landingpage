@@ -105,7 +105,8 @@ p { text-wrap: pretty; }
 .brand { font-weight: 800; letter-spacing: -.04em; text-decoration: none; font-size: 1.05rem; white-space: nowrap; }
 .brand span { color: var(--cyan); }
 .top-acciones { display: flex; align-items: center; gap: 8px; }
-@media (max-width: 520px) { .top .entrar .largo { display: none; } .top .btn.small { padding: 0 14px; font-size: .85rem; } .brand { font-size: .9rem; } }
+@media (max-width: 520px) { .top .wrap { gap: 8px; } .top .ghost .largo { display: none; } .top .btn.small { padding: 0 12px; font-size: .82rem; min-height: 40px; } .top-acciones { gap: 6px; } .brand { font-size: .88rem; } }
+@media (max-width: 360px) { .brand { font-size: .8rem; } .top .btn.small { padding: 0 10px; font-size: .78rem; } }
 
 /* ---------- Hero ---------- */
 .hero { padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(40px, 6vw, 70px); }
