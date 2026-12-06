@@ -1,422 +1,571 @@
 <!DOCTYPE html>
-<html lang="es" data-phase="preventa">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Taller de creación y edición de contenido con IA · Las Chicas de IsART</title>
-<meta name="description" content="Aprende a crear carruseles, vídeos y animaciones con IA antes de quedarte atrás: en menos tiempo, con calidad profesional y sin perder tu autenticidad. Aunque empieces de cero.">
+<title>Edita tus vídeos con IA sin conocimientos técnicos · Taller de Las Chicas de IsART</title>
+<meta name="description" content="Aprende a editar reels con Claude: cortes, subtítulos, efectos y motion graphics, sin programas complicados ni suscripciones de 50 $ al mes. Pago único, acceso de por vida.">
 <link rel="canonical" href="https://laschicasdeisart.com/tallerIA/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Las Chicas de IsART">
 <meta property="og:url" content="https://laschicasdeisart.com/tallerIA/">
-<meta property="og:title" content="Crea carruseles, vídeos y animaciones con IA antes de quedarte atrás">
-<meta property="og:description" content="Taller de Las Chicas de IsART: menos tiempo, calidad profesional y tu propio estilo. Precio de lanzamiento: 67 € en vez de 97 €, con acceso gratis a El Propulsor 2.0.">
+<meta property="og:title" content="Edita tus vídeos con IA como un profesional, aunque nunca hayas editado">
+<meta property="og:description" content="Taller de Las Chicas de IsART: edición con IA, sin conocimientos técnicos. Pago único, acceso de por vida y El Propulsor 2.0 de regalo.">
 <meta property="og:image" content="https://laschicasdeisart.com/tallerIA/img/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Irene y María, Las Chicas de IsART, en versión muñecos 3D">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0a0a0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+/* Estilo visual de El Propulsor: espacio oscuro, cian + violeta, marcos metálicos, Poppins con interletrado cerrado */
 :root {
-  --ink: #0d0d0d;
-  --paper: #ffffff;
-  --soft: #f5f2ee;
-  --t: #3ecfb5;          /* turquesa de marca: fondos con texto negro */
-  --t-soft: #dff6f1;
-  --t-ink: #08756a;      /* turquesa oscuro para texto sobre blanco (contraste ≥ 5:1) */
-  --hot: #ff5a36;        /* solo para el precio tachado y el ahorro */
-  --muted: #4d4d4d;
-  --line: rgba(13, 13, 13, .12);
-  --radius: 20px;
+  --bg: #0a0a0f;
+  --cyan: #22d3ee;
+  --cyan-dim: #0891b2;
+  --violet: #a855f7;
+  --gold: #fbbf24;
+  --text: #fff;
+  --mut: rgba(255,255,255,.72);
+  --line: rgba(255,255,255,.12);
   --wrap: 1120px;
-  --gutter: clamp(16px, 4vw, 40px);
+  --gutter: clamp(18px, 4vw, 44px);
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { background: var(--paper); color: var(--ink); font-family: 'Poppins', system-ui, sans-serif; font-size: 17px; line-height: 1.6; overflow-x: hidden; }
+html { background: var(--bg); color: var(--text); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Poppins', system-ui, sans-serif; font-size: 17px; line-height: 1.6; overflow-x: clip; }
 img, iframe { display: block; max-width: 100%; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--t-ink); outline-offset: 3px; border-radius: 6px; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; z-index: 100; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; top: 8px; background: #fff; color: #000; padding: 10px 14px; border-radius: 8px; z-index: 100; }
 .skip:focus { left: 8px; }
-.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-section { padding: clamp(64px, 10vw, 120px) 0; }
-.alt { background: var(--soft); }
-.dark { background: var(--ink); color: #fff; }
-h1, h2, h3 { font-weight: 700; letter-spacing: -.025em; line-height: 1.06; text-wrap: balance; }
-h1 { font-size: clamp(2.05rem, 7.4vw, 3.15rem); }
-@media (min-width: 960px) { h1 { font-size: clamp(2.6rem, 4.1vw, 3.6rem); } }
-h2 { font-size: clamp(1.8rem, 4.4vw, 3rem); max-width: 22ch; }
-h3 { font-size: 1.25rem; letter-spacing: -.015em; line-height: 1.2; }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); position: relative; z-index: 1; }
+section { padding: clamp(60px, 9vw, 108px) 0; position: relative; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.05em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 7.6vw, 3.1rem); font-weight: 900; }
+@media (min-width: 960px) { h1 { font-size: clamp(2.7rem, 4.2vw, 3.7rem); } }
+h2 { font-size: clamp(1.9rem, 4.8vw, 3.1rem); font-weight: 900; }
+h3 { font-size: 1.2rem; letter-spacing: -.03em; line-height: 1.2; font-weight: 700; }
 p { text-wrap: pretty; }
-.eyebrow { display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--t-ink); margin-bottom: 18px; }
-.dark .eyebrow { color: var(--t); }
-.lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 54ch; }
-.dark .lead { color: rgba(255,255,255,.8); }
-.section-head { margin-bottom: clamp(32px, 5vw, 56px); }
-.section-head .lead { margin-top: 18px; }
-mark { background: linear-gradient(transparent 60%, var(--t) 60%, var(--t) 92%, transparent 92%); color: inherit; padding: 0 .06em; }
+.grad { background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--cyan); margin-bottom: 16px; }
+.lead { font-size: clamp(1.02rem, 1.6vw, 1.18rem); color: var(--mut); max-width: 56ch; }
+.head { margin-bottom: clamp(30px, 5vw, 54px); }
+.head.center { text-align: center; }
+.head.center h2, .head.center .lead { margin-left: auto; margin-right: auto; }
+.head h2 { max-width: 20ch; }
+.head .lead { margin-top: 16px; }
+
+/* ---------- Fondo espacial (como la landing de El Propulsor) ---------- */
+.fondo { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff9, transparent 60%), radial-gradient(1px 1px at 78% 12%, #fff9, transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 66%, #fff8, transparent 60%), radial-gradient(1px 1px at 34% 80%, #fff7, transparent 60%),
+    radial-gradient(1.5px 1.5px at 60% 30%, #fff9, transparent 60%), radial-gradient(1px 1px at 6% 72%, #fff8, transparent 60%),
+    radial-gradient(1px 1px at 46% 52%, #fff6, transparent 60%), radial-gradient(1px 1px at 94% 90%, #fff7, transparent 60%),
+    radial-gradient(ellipse 120% 80% at 50% 0%, transparent 35%, rgba(3,4,10,.8) 100%); }
+.fondo i { position: absolute; border-radius: 50%; mix-blend-mode: screen; animation: aurora 26s ease-in-out infinite alternate; }
+.fondo i:nth-child(1) { width: 90vmax; height: 90vmax; left: -35vmax; top: -45vmax; background: radial-gradient(closest-side, rgba(34,211,238,.22), transparent); }
+.fondo i:nth-child(2) { width: 80vmax; height: 80vmax; right: -35vmax; top: -10vmax; background: radial-gradient(closest-side, rgba(168,85,247,.20), transparent); animation-duration: 34s; animation-direction: alternate-reverse; }
+.fondo i:nth-child(3) { width: 70vmax; height: 70vmax; left: 10vmax; bottom: -45vmax; background: radial-gradient(closest-side, rgba(59,130,246,.16), transparent); animation-duration: 40s; }
+.fondo::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 72px 72px; background-position: center top; -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 20%, transparent 75%); }
+@keyframes aurora { to { transform: translate3d(6vmax, 5vmax, 0) scale(1.12); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+
+/* ---------- Marcos metálicos ---------- */
+.marco { --mw: 22px; border: var(--mw) solid transparent; border-image: url(img/propulsor/marco-modal.webp) 100 fill / var(--mw) stretch; filter: drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
+.marco-s { --mw: 14px; }
+.marco-oro { border-image-source: url(img/propulsor/marco-oro.webp); filter: drop-shadow(0 0 18px rgba(255,140,0,.28)) drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
+.chapa { display: inline-block; background: linear-gradient(135deg, #fde68a, #f59e0b 55%, #ff7a00); color: #1a1000; font-weight: 900; font-size: .78rem; letter-spacing: .02em; padding: 6px 14px; border-radius: 999px; }
 
 /* ---------- Botones ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 999px; border: 0; background: var(--t); color: var(--ink); font: 700 1.05rem/1 'Poppins', sans-serif; text-decoration: none; cursor: pointer; transition: transform .2s var(--ease), background .2s; }
-.btn:hover { background: #57d9c2; transform: translateY(-1px); }
-.btn { white-space: nowrap; }
-@media (max-width: 400px) { .btn { padding: 0 18px; font-size: .98rem; } }
-.btn[aria-disabled="true"] { background: #d9d9d9; color: #3d3d3d; cursor: not-allowed; transform: none; pointer-events: none; }
+@keyframes pulso { 0%, 100% { box-shadow: 0 0 0 1px rgba(34,211,238,.5), 0 0 18px rgba(34,211,238,.35), 0 8px 24px rgba(8,145,178,.3); } 50% { box-shadow: 0 0 0 1px rgba(34,211,238,.9), 0 0 34px rgba(34,211,238,.7), 0 8px 34px rgba(8,145,178,.5); } }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 30px; border-radius: 12px; border: 0; background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dim) 100%); color: #0a0a0f; font: 800 1.05rem/1 'Poppins', sans-serif; letter-spacing: -.03em; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .2s var(--ease), filter .2s; animation: pulso 2.4s ease-in-out infinite; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.btn[aria-disabled="true"] { background: #3a3f4a; color: #aab; cursor: not-allowed; animation: none; pointer-events: none; }
 .btn .arrow { transition: transform .2s var(--ease); }
 .btn:hover .arrow { transform: translateX(3px); }
-.buy-meta { font-size: .86rem; color: var(--muted); margin-top: 12px; }
-.dark .buy-meta { color: rgba(255,255,255,.72); }
+.btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); animation: none; }
+.btn.small { min-height: 42px; padding: 0 18px; font-size: .9rem; }
+@media (max-width: 400px) { .btn { padding: 0 18px; font-size: .98rem; } }
+.meta { font-size: .86rem; color: var(--mut); margin-top: 12px; }
 
-/* ---------- Cabecera ---------- */
-.top { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.93); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+/* ---------- Barra superior y cabecera ---------- */
+.bar { position: relative; z-index: 45; background: linear-gradient(90deg, rgba(34,211,238,.18), rgba(168,85,247,.22)); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: center; gap: 8px 16px; flex-wrap: wrap; padding-top: 9px; padding-bottom: 9px; font-size: .84rem; font-weight: 600; text-align: center; }
+.bar b { color: var(--gold); letter-spacing: .1em; }
+.bar img { width: 22px; height: 22px; object-fit: contain; }
+.bar a { color: var(--cyan); font-weight: 800; text-decoration: none; white-space: nowrap; }
+.top { position: sticky; top: 0; z-index: 40; background: rgba(10,10,15,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s; }
 .top.scrolled { border-color: var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
-.brand { font-weight: 700; text-decoration: none; font-size: 1rem; white-space: nowrap; }
-.brand span { color: var(--t-ink); }
-.top .btn { min-height: 42px; padding: 0 18px; font-size: .9rem; }
+.brand { font-weight: 800; letter-spacing: -.04em; text-decoration: none; font-size: 1.05rem; white-space: nowrap; }
+.brand span { color: var(--cyan); }
 .top-acciones { display: flex; align-items: center; gap: 8px; }
-.top .btn.entrar { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.top .btn.entrar:hover { background: rgba(0,0,0,.06); transform: none; }
-@media (max-width: 520px) { .top .entrar .largo { display: none; } .top .btn { padding: 0 14px; font-size: .85rem; } .brand { font-size: .9rem; } }
+@media (max-width: 520px) { .top .entrar .largo { display: none; } .top .btn.small { padding: 0 14px; font-size: .85rem; } .brand { font-size: .9rem; } }
 
 /* ---------- Hero ---------- */
-.hero { padding-top: clamp(32px, 6vw, 80px); }
-.hero .wrap { display: grid; gap: clamp(36px, 5vw, 64px); align-items: start; }
-@media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.1fr .9fr; align-items: center; } }
+.hero { padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(40px, 6vw, 70px); }
+.hero .wrap { display: grid; gap: 36px; align-items: center; }
+@media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.15fr .85fr; gap: 56px; } }
 .hero h1 { margin-bottom: 20px; }
-.promo-pill { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 10px; margin-bottom: 30px; padding: 8px 14px 8px 8px; border-radius: 14px; background: var(--t-soft); border: 1px solid rgba(8,117,106,.25); font-size: .88rem; font-weight: 500; line-height: 1.35; text-decoration: none; }
-.promo-pill b { flex: none; background: var(--ink); color: var(--t); font-size: .72rem; letter-spacing: .1em; padding: 5px 9px; border-radius: 8px; }
-.offer .btn { padding: 0 18px; white-space: nowrap; }
-.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-.chips li { font-size: .88rem; font-weight: 500; padding: 7px 13px; border: 1px solid var(--line); border-radius: 12px; }
+.hero .lead { margin-bottom: 28px; }
+.hero .lead b { color: #fff; }
+.proof { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: .92rem; font-weight: 600; }
+.stars { color: var(--gold); letter-spacing: .12em; }
+.price-line { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.price-line span { font-size: .95rem; color: var(--mut); }
+.price-line .price-now { font-size: clamp(2.6rem, 7vw, 3.4rem); font-weight: 900; letter-spacing: -.05em; line-height: 1; color: #fff; }
+.price-note { margin-top: 8px; font-size: .9rem; color: var(--mut); max-width: 52ch; }
+.price-note b { color: #fff; }
+.price-note a { color: var(--cyan); font-weight: 700; text-underline-offset: 3px; }
+.hero-art { position: relative; display: grid; place-items: center; }
+.hero-art img.isla { width: min(100%, 460px); animation: float 7s ease-in-out infinite; filter: drop-shadow(0 0 60px rgba(34,211,238,.35)); }
+.hero-art .chip-float { display: flex; align-items: center; gap: 8px; position: absolute; padding: 8px 14px; border-radius: 12px; background: rgba(10,15,30,.78); border: 1px solid rgba(34,211,238,.35); backdrop-filter: blur(10px); font-size: .82rem; font-weight: 700; letter-spacing: -.02em; }
+.hero-art .chip-float img { width: 28px; height: 28px; object-fit: contain; }
+.hero-art .c1 { top: 4%; left: 0; } .hero-art .c2 { bottom: 12%; right: 0; } .hero-art .c3 { bottom: 2%; left: 8%; }
+@media (max-width: 959px) { .hero-art { display: none; } }
 
-/* Tarjeta de oferta (hero) */
-.offer { border: 2px solid var(--ink); border-radius: 24px; padding: clamp(22px, 3vw, 30px); background: #fff; box-shadow: 0 30px 60px -36px rgba(0,0,0,.45); }
-.offer-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; }
-.offer-tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--t); }
-.price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-top: 18px; }
-.price-now { font-size: clamp(3rem, 8vw, 3.8rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
-.price-was { font-size: 1.5rem; font-weight: 600; color: #6b6b6b; text-decoration: line-through; text-decoration-color: var(--hot); text-decoration-thickness: 3px; }
-.save { display: inline-block; margin-top: 10px; font-weight: 700; color: #b3270a; background: #ffe9e3; padding: 5px 11px; border-radius: 8px; font-size: .95rem; }
-.price-why { font-size: .9rem; color: var(--muted); margin-top: 8px; }
-.offer-bonus { margin-top: 18px; padding: 16px; border-radius: 16px; background: var(--t-soft); display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
-.offer-bonus .ico { width: 40px; height: 40px; border-radius: 12px; background: var(--t); display: grid; place-items: center; }
-.offer-bonus strong { display: block; font-size: 1rem; line-height: 1.3; }
-.offer-bonus span { font-size: .88rem; color: #2f2f2f; }
-.offer .btn { width: 100%; margin-top: 20px; }
-.deadline { margin-top: 14px; font-size: .9rem; font-weight: 600; text-align: center; }
-.deadline b { color: var(--t-ink); }
+/* ---------- VSL ---------- */
+.vsl { padding-top: 0; }
+.vsl-frame { max-width: 920px; margin: 0 auto; }
+.vsl-screen { position: relative; aspect-ratio: 16 / 9; background: #05060c; border-radius: 6px; overflow: hidden; }
+@media (max-width: 700px) { .vsl-screen { aspect-ratio: 4 / 5; } }
+.slides { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.slides::-webkit-scrollbar { display: none; }
+.slide { position: relative; flex: 0 0 100%; scroll-snap-align: center; display: grid; place-items: center; overflow: hidden; }
+.slide .bg { position: absolute; inset: -10%; width: 120%; height: 120%; object-fit: cover; filter: blur(28px) brightness(.5); }
+.clip { position: relative; height: 92%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 0 70px rgba(34,211,238,.3); border: 1px solid rgba(255,255,255,.15); }
+.clip video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sound { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); white-space: nowrap; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 8px 16px; background: rgba(0,0,0,.7); color: #fff; font: 700 .8rem/1 'Poppins', sans-serif; cursor: pointer; backdrop-filter: blur(6px); }
+.vsl-title { position: absolute; z-index: 2; pointer-events: none; left: 4%; top: 50%; transform: translateY(-50%); max-width: 28%; font-size: clamp(1rem, 2.4vw, 1.9rem); font-weight: 900; letter-spacing: -.05em; line-height: 1.05; }
+@media (max-width: 700px) { .vsl-title { display: none; } }
+.vsl-nav { position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(34,211,238,.6); background: rgba(10,15,30,.8); color: var(--cyan); font-size: 1.3rem; font-weight: 800; cursor: pointer; backdrop-filter: blur(6px); }
+.vsl-nav:hover { background: var(--cyan); color: #0a0a0f; }
+.vsl-nav.prev { right: calc(50% + min(150px, 22vw) + 12px); }
+.vsl-nav.next { left: calc(50% + min(150px, 22vw) + 12px); }
+@media (max-width: 700px) { .vsl-nav { width: 38px; height: 38px; } .vsl-nav.prev { left: 8px; right: auto; } .vsl-nav.next { right: 8px; left: auto; } }
+.dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+.dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; background: rgba(255,255,255,.3); cursor: pointer; padding: 0; }
+.dots button[aria-current="true"] { background: var(--cyan); width: 26px; border-radius: 6px; }
+.vsl-cap { text-align: center; margin-top: 12px; font-size: .88rem; color: var(--mut); }
+.vsl-cap a { color: var(--cyan); font-weight: 700; }
+.ig { position: relative; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; background: #000; overflow: hidden; border-radius: 14px; box-shadow: 0 0 70px rgba(34,211,238,.3); border: 1px solid rgba(255,255,255,.15); }
+@media (max-width: 700px) { .ig { height: auto; width: 62%; } }
+.ig > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 100%; }
+.ig iframe { position: relative; width: 100%; height: 100%; border: 0; background: #fff; }
+.vsl-title { position: absolute; left: 4%; top: 50%; transform: translateY(-50%); max-width: 30%; font-size: clamp(1rem, 2.4vw, 1.9rem); font-weight: 900; letter-spacing: -.05em; line-height: 1.05; }
+@media (max-width: 700px) { .vsl-title { display: none; } }
+.ig-play { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 8px; border: 0; border-radius: 999px; background: #fff; color: #0a0a0f; font: 800 .92rem/1 'Poppins', sans-serif; cursor: pointer; box-shadow: 0 12px 30px -10px rgba(0,0,0,.6); white-space: nowrap; }
+.ig-play i { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--cyan-dim)); display: grid; place-items: center; font-style: normal; }
+.ig-badge { position: absolute; top: 12px; left: 12px; z-index: 1; padding: 6px 11px; border-radius: 999px; background: linear-gradient(135deg, #fde68a, #f59e0b); color: #1a1000; font-size: .7rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
 
-/* ---------- Banda de bonus ---------- */
-.bonus-band { padding: clamp(40px, 6vw, 64px) 0; background: var(--t); }
-.bonus-band .wrap { display: grid; gap: 20px; align-items: center; }
-@media (min-width: 900px) { .bonus-band .wrap { grid-template-columns: auto 1fr auto; gap: 36px; } }
-.bonus-badge { font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: var(--t); padding: 10px 16px; border-radius: 999px; justify-self: start; }
-.bonus-band h2 { font-size: clamp(1.5rem, 3.4vw, 2.3rem); max-width: 26ch; }
-.bonus-band p { margin-top: 10px; max-width: 60ch; font-weight: 500; }
-.bonus-band .btn { background: var(--ink); color: #fff; }
-.bonus-band .btn:hover { background: #2a2a2a; }
+/* ---------- Tira de herramientas ---------- */
+.tools { padding: 26px 0; border-block: 1px solid var(--line); background: rgba(255,255,255,.03); overflow: hidden; }
+.tools-track { display: flex; gap: 14px; width: max-content; animation: marquee 38s linear infinite; }
+.tools:hover .tools-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.tool { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: rgba(10,15,30,.7); font-size: .88rem; font-weight: 800; letter-spacing: .02em; white-space: nowrap; }
+.tool small { font-weight: 600; color: var(--cyan); letter-spacing: .06em; text-transform: uppercase; font-size: .72rem; }
+.crea { padding: 28px 0 0; }
+.crea .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; }
+.crea .lbl { font-size: .8rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--mut); margin-right: 6px; }
+.crea .pill { font-weight: 700; font-size: .92rem; padding: 7px 16px; border-radius: 999px; background: linear-gradient(135deg, rgba(34,211,238,.18), rgba(168,85,247,.2)); border: 1px solid rgba(34,211,238,.3); }
+@media (prefers-reduced-motion: reduce) { .tools-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } }
+
+/* ---------- Tarjetas de programa ---------- */
+.cards { display: grid; gap: 18px; }
+@media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1020px) { .cards.c3 { grid-template-columns: repeat(3, 1fr); } }
+.card { padding: 6px 6px 10px; display: flex; flex-direction: column; gap: 10px; background: rgba(10,15,30,.35); }
+.card img.ico { width: 56px; height: 56px; object-fit: contain; }
+.card .tag { align-self: flex-start; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+.card p { color: var(--mut); font-size: .98rem; line-height: 1.55; }
+.card .where { margin-top: auto; padding-top: 6px; font-size: .84rem; font-weight: 700; color: var(--gold); }
+.card.wide { grid-column: 1 / -1; }
 
 /* ---------- Ejemplos ---------- */
-.examples { display: grid; gap: 20px; }
-/* Ordenador: el destacado ocupa 2×2 y los otros cuatro van a su lado. Móvil y tablet: carrusel lateral. */
-@media (min-width: 1100px) {
-  .examples { grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .example.featured { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; }
-  .example.featured .ig { aspect-ratio: auto; flex: 1; }
-}
-@media (max-width: 1099px) {
-  .examples { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); gap: 14px; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 8px; scrollbar-width: none; }
-  .examples::-webkit-scrollbar { display: none; }
-  .example { flex: 0 0 80%; scroll-snap-align: start; }
-}
-@media (min-width: 760px) and (max-width: 1099px) { .example { flex-basis: 42%; } }
-.example figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; margin-top: 12px; }
-.example .kind { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--t-ink); }
-.example figcaption a { font-size: .86rem; font-weight: 600; text-underline-offset: 3px; }
-.ig { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--ink); border: 1px solid var(--line); aspect-ratio: 4 / 5.6; }
-.ig > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ig > img.tall { object-position: center 20%; }
-.ig > img.bottom { object-position: center 100%; }
-.example.featured .ig-play { bottom: auto; top: 50%; transform: translate(-50%, -50%); }
-.example.featured .ig-play:hover { transform: translate(-50%, calc(-50% - 2px)); }
-.ig-badge { position: absolute; top: 14px; left: 14px; z-index: 1; padding: 7px 12px; border-radius: 999px; background: var(--t); color: var(--ink); font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 8px 20px -8px rgba(0,0,0,.5); }
-.ig iframe { position: relative; width: 100%; height: 100%; border: 0; background: #fff; }
-.ig-play { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 8px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); font: 700 .95rem/1 'Poppins', sans-serif; cursor: pointer; box-shadow: 0 12px 30px -10px rgba(0,0,0,.55); white-space: nowrap; transition: transform .2s var(--ease); }
-.ig-play:hover { transform: translateX(-50%) translateY(-2px); }
-.ig-play i { width: 38px; height: 38px; border-radius: 50%; background: var(--t); display: grid; place-items: center; font-style: normal; }
-@media (prefers-reduced-motion: reduce) { .ig-play { transition: none; } }
-.ig-facade { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; background: var(--ink); color: #fff; text-align: left; border: 0; cursor: pointer; font: inherit; width: 100%; }
-.ig-facade.light { background: var(--t-soft); color: var(--ink); }
-.ig-facade.turq { background: var(--t); color: var(--ink); }
-.ig-facade .hook { font-size: clamp(1.4rem, 2.6vw, 1.8rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; }
-.ig-facade .open { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: .92rem; }
-.ig-facade .open i { width: 44px; height: 44px; border-radius: 50%; background: var(--t); color: var(--ink); display: grid; place-items: center; font-style: normal; }
-.ig-facade.turq .open i, .ig-facade.light .open i { background: var(--ink); color: #fff; }
-.ig-note { margin-top: 18px; font-size: .84rem; color: var(--muted); }
-.ig-note button { font: inherit; color: var(--t-ink); font-weight: 600; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.examples { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+.example.first { grid-column: span 2; width: calc(50% - 8px); justify-self: center; }
+@media (min-width: 900px) { .examples { grid-template-columns: repeat(5, 1fr); } .example.first { grid-column: auto; width: auto; justify-self: stretch; } }
+.example .ig { width: 100%; height: auto; aspect-ratio: 4 / 5.4; box-shadow: none; border-radius: 16px; }
+.example figcaption { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.example .kind { font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
+.example figcaption a { font-size: .84rem; font-weight: 600; text-underline-offset: 3px; color: var(--mut); }
+.ig-note { margin-top: 16px; font-size: .82rem; color: var(--mut); }
 
-/* ---------- Para ti / no para ti ---------- */
-.fit { display: grid; gap: 16px; }
-@media (min-width: 860px) { .fit { grid-template-columns: 1fr 1fr; } }
-.fit-col { border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); }
-.fit-col.yes { background: var(--t-soft); }
-.fit-col.no { background: #fff; border: 1px solid var(--line); }
-.fit-col h3 { margin-bottom: 18px; }
-.fit-col ul { list-style: none; display: grid; gap: 14px; }
-.fit-col li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-weight: 500; }
-.fit-note { margin-top: 28px; font-size: 1.08rem; font-weight: 600; max-width: 62ch; }
+/* ---------- Por dentro ---------- */
+.inside { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gutter) 22px; margin: 0 calc(-1 * var(--gutter)); scrollbar-width: none; }
+.inside::-webkit-scrollbar { display: none; }
+.shot { flex: 0 0 min(82%, 400px); scroll-snap-align: start; }
+.shot .pic { aspect-ratio: 16 / 11; display: grid; place-items: center; border-radius: 4px; background: radial-gradient(ellipse at 50% 60%, rgba(34,211,238,.18), rgba(10,15,30,.9) 70%); overflow: hidden; }
+.shot .pic img { width: 82%; max-height: 92%; object-fit: contain; filter: drop-shadow(0 0 30px rgba(34,211,238,.3)); }
+.shot figcaption { padding: 12px 6px 4px; font-weight: 700; letter-spacing: -.02em; }
+.shot figcaption span { display: block; font-weight: 400; font-size: .86rem; color: var(--mut); letter-spacing: 0; margin-top: 2px; }
 
-/* ---------- Programa ---------- */
-.classes { display: grid; gap: 16px; }
-@media (min-width: 900px) { .classes { grid-template-columns: repeat(3, 1fr); } }
-.class-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 30px); display: flex; flex-direction: column; gap: 12px; }
-.class-card .ico { width: 52px; height: 52px; border-radius: 16px; background: var(--t); display: grid; place-items: center; }
-.class-card h3 { font-size: 1.3rem; }
-.learn { list-style: none; display: grid; gap: 8px; }
-.learn li { position: relative; padding-left: 28px; font-size: .98rem; color: #2b2b2b; line-height: 1.45; }
-.learn li::before { content: ""; position: absolute; left: 0; top: .2em; width: 18px; height: 18px; border-radius: 50%; background: var(--t-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8' fill='none' stroke='%2308756a' stroke-width='3'/%3E%3C/svg%3E") center/12px no-repeat; }
-.class-card .tools { margin-top: auto; padding-top: 6px; }
-.more-classes { margin-top: 16px; text-align: center; color: var(--muted); font-size: .98rem; }
-.class-card p { color: #2b2b2b; font-size: .98rem; }
-.tools { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font-size: .8rem; font-weight: 500; padding: 5px 11px; border-radius: 999px; background: var(--soft); }
-.method { margin-top: 28px; padding: 22px 24px; border-radius: var(--radius); background: var(--ink); color: #fff; display: grid; gap: 8px; }
-@media (min-width: 800px) { .method { grid-template-columns: auto 1fr; gap: 24px; align-items: center; } }
-.method strong { color: var(--t); font-size: 1.1rem; }
-.method p { color: rgba(255,255,255,.82); font-size: .97rem; }
+/* ---------- Incluye ---------- */
+.incl { display: grid; gap: 14px 40px; }
+@media (min-width: 760px) { .incl { grid-template-columns: 1fr 1fr; } }
+.incl li { list-style: none; display: grid; grid-template-columns: 30px 1fr; gap: 12px; font-weight: 600; font-size: 1.04rem; align-items: start; }
+.incl li svg, .check svg { flex: none; }
+.incl li.star { color: var(--gold); }
 
-/* ---------- Qué te llevas ---------- */
-.includes { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-@media (min-width: 700px) { .includes { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { html[data-phase="preventa"] .includes { grid-template-columns: repeat(3, 1fr); } }
-.inc { background: #fff; padding: 26px; }
-.inc h3 { font-size: 1.08rem; margin: 14px 0 6px; }
-.inc p { font-size: .93rem; color: var(--muted); }
-.inc.star { background: var(--t-soft); }
-.inc .ico { width: 42px; height: 42px; border-radius: 12px; background: var(--soft); display: grid; place-items: center; }
-.inc.star .ico { background: var(--t); }
-.tools-note { margin-top: 18px; font-size: .88rem; color: var(--muted); }
+/* ---------- Verdad / problema ---------- */
+.pains { display: grid; gap: 14px; margin-top: 8px; }
+@media (min-width: 760px) { .pains { grid-template-columns: repeat(2, 1fr); } }
+.pain { padding: 18px 22px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: center; font-weight: 600; }
+.pain img { width: 56px; height: 56px; object-fit: contain; filter: drop-shadow(0 0 14px rgba(34,211,238,.35)); }
+.punch { margin-top: clamp(28px, 4vw, 44px); font-size: clamp(1.4rem, 3.4vw, 2.2rem); font-weight: 900; letter-spacing: -.05em; line-height: 1.12; max-width: 24ch; }
+.note-small { margin-top: 14px; font-size: .9rem; color: var(--mut); max-width: 60ch; }
 
-/* ---------- Actualizaciones ---------- */
-.updates .wrap { display: grid; gap: 24px; }
-@media (min-width: 900px) { .updates .wrap { grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; } }
-.updates h2 { max-width: 16ch; }
+/* ---------- Dos personas ---------- */
+.duo { display: grid; gap: 18px; }
+@media (min-width: 820px) { .duo { grid-template-columns: 1fr 1fr; } }
+.duo .card { padding: 10px 10px 16px; }
+.duo .card h3 { font-size: 1.3rem; }
+.duo .a h3 { color: rgba(255,255,255,.7); }
+.punch.center { text-align: center; margin-left: auto; margin-right: auto; max-width: 26ch; }
 
-/* ---------- Sobre nosotras ---------- */
-.about { display: grid; gap: clamp(28px, 5vw, 64px); align-items: center; }
-@media (min-width: 900px) { .about { grid-template-columns: .9fr 1.1fr; } }
-.about figure { border-radius: var(--radius); overflow: hidden; aspect-ratio: 1; background: var(--t-soft); }
-.about figure img { width: 100%; height: 100%; object-fit: cover; }
-.about .lead { margin-top: 18px; }
-.quote { margin-top: 28px; font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; padding-left: 18px; border-left: 4px solid var(--t); }
+/* ---------- Números ---------- */
+.nums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (min-width: 900px) { .nums { grid-template-columns: repeat(4, 1fr); } }
+.num { text-align: center; padding: 22px 10px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.num b { display: block; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900; letter-spacing: -.05em; line-height: 1; background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.num span { display: block; margin-top: 8px; font-size: .86rem; color: var(--mut); line-height: 1.3; }
 
-/* ---------- Precios ---------- */
-.prices { display: grid; gap: 14px; }
-@media (min-width: 900px) { .prices { grid-template-columns: repeat(3, 1fr); align-items: stretch; } }
-.price-card { position: relative; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: #fff; display: flex; flex-direction: column; gap: 4px; }
-.price-card .status { align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--soft); color: #3d3d3d; margin-bottom: 8px; }
-.price-card h3 { font-size: 1.12rem; }
-.price-card .when { font-size: .9rem; color: var(--muted); }
-.price-card .price-row { margin-top: 12px; }
-.price-card .price-now { font-size: clamp(2.3rem, 5vw, 2.8rem); }
-.price-card .price-was { font-size: 1.15rem; }
-.price-card .save { font-size: .85rem; margin-top: 6px; align-self: flex-start; }
-.price-card ul { list-style: none; display: grid; gap: 8px; margin: 16px 0 4px; padding-top: 16px; border-top: 1px solid var(--line); }
-.price-card li { font-size: .92rem; padding-left: 22px; position: relative; }
-.price-card li::before { content: "✓"; position: absolute; left: 0; color: var(--t-ink); font-weight: 700; }
-.price-card li.bonus-line { font-weight: 700; }
-.price-card .ended-note { font-size: .86rem; font-weight: 500; color: #5c564e; margin-top: 8px; }
-.price-card .card-cta { margin-top: auto; padding-top: 18px; display: none; }
-.price-card .card-cta .btn { width: 100%; }
-.price-card.current { border: 2px solid var(--ink); box-shadow: 0 24px 50px -30px rgba(0,0,0,.45); }
-.price-card.current .status { background: var(--t); color: var(--ink); }
-.price-card.current .card-cta { display: block; }
-.price-card.past { background: var(--soft); }
-.price-card.past .price-now, .price-card.past h3 { color: #6b6b6b; }
-.price-card.past .save { display: none; }
-.price-card[data-tier="preventa"].past li.bonus-line { text-decoration: line-through; color: #6b6b6b; }
-.prices-note { margin-top: 24px; font-size: .95rem; color: var(--muted); max-width: 70ch; }
+/* ---------- Bloque grande ---------- */
+.big { text-align: center; padding: clamp(70px, 11vw, 130px) 0; }
+.big h2 { max-width: none; font-size: clamp(2.4rem, 8vw, 5.4rem); line-height: .98; }
+.big p { margin-top: 20px; font-size: clamp(1.05rem, 2vw, 1.35rem); color: var(--mut); }
+
+/* ---------- Lo que NO es ---------- */
+.nots { display: grid; gap: 12px; max-width: 760px; }
+.nots li { list-style: none; display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: start; font-size: 1.12rem; font-weight: 600; padding: 16px 20px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.nots li.yes { background: linear-gradient(135deg, rgba(34,211,238,.16), rgba(168,85,247,.18)); border-color: rgba(34,211,238,.4); font-weight: 800; }
+
+/* ---------- Opiniones ---------- */
+.reviews { display: grid; gap: 16px; }
+@media (min-width: 700px) { .reviews { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1020px) { .reviews { grid-template-columns: repeat(4, 1fr); } }
+.review { padding: 22px; border-radius: 18px; background: rgba(10,15,30,.7); border: 1px solid rgba(34,211,238,.18); display: flex; flex-direction: column; gap: 12px; }
+.review blockquote { font-size: 1rem; line-height: 1.5; font-weight: 500; }
+.review cite { margin-top: auto; font-style: normal; font-size: .82rem; color: var(--mut); }
+.rev-note { margin-top: 20px; font-size: .84rem; color: var(--mut); }
+
+/* ---------- Quiénes ---------- */
+.about { display: grid; gap: clamp(26px, 5vw, 60px); align-items: center; }
+@media (min-width: 900px) { .about { grid-template-columns: 1.15fr .85fr; } }
+.about figure { padding: 4px; }
+.about figure img { width: 100%; height: auto; border-radius: 2px; }
+.quote { margin-top: 24px; font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; padding-left: 18px; border-left: 4px solid var(--cyan); }
+
+/* ---------- Oferta ---------- */
+.offer-box { max-width: 760px; margin: 0 auto; padding: 8px; }
+.offer-in { padding: clamp(14px, 3vw, 28px); text-align: center; }
+
+.offer-in h2 { font-size: clamp(1.8rem, 4.4vw, 2.6rem); max-width: none; }
+.give { text-align: left; margin: 26px auto 22px; max-width: 520px; display: grid; gap: 11px; }
+.give li { list-style: none; display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-weight: 600; font-size: 1rem; }
+.give li.bonus { color: var(--gold); }
+.offer-in .price-line { justify-content: center; margin-top: 8px; }
+.offer-in .btn { width: 100%; max-width: 440px; margin-top: 22px; }
+.offer-in .price-note { margin-left: auto; margin-right: auto; }
+
+
+.offer-in .worth { margin-top: 14px; font-size: 1.05rem; color: var(--mut); }
+.offer-in .worth b { color: var(--gold); font-weight: 900; font-size: 1.25rem; }
+.offer-in .price-line .today { font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em; color: #fff; }
+.worth-box { margin: 22px auto 0; max-width: 560px; text-align: left; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.04); }
+.worth-box summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 18px; font-weight: 700; color: var(--cyan); }
+.worth-box summary::-webkit-details-marker { display: none; }
+.worth-box summary .pm { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--cyan); display: grid; place-items: center; transition: transform .25s var(--ease); }
+.worth-box[open] summary .pm { transform: rotate(45deg); background: var(--cyan); color: #0a0a0f; }
+.worth-body { padding: 4px 18px 18px; }
+.worth-body h3 { margin: 14px 0 4px; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 800; }
+.worth-body ul { list-style: none; }
+.worth-body li { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.worth-body li strong { display: block; font-weight: 700; font-size: .98rem; }
+.worth-body li span { display: block; font-size: .84rem; color: var(--mut); line-height: 1.35; margin-top: 2px; }
+.worth-body li b { font-weight: 800; white-space: nowrap; font-size: .98rem; }
+.worth-total { display: flex; justify-content: space-between; margin-top: 14px; font-weight: 800; font-size: 1.1rem; }
+.worth-total b { color: var(--gold); }
+.worth-note { margin-top: 6px; font-size: .8rem; color: var(--mut); }
+
+/* ---------- Temario ---------- */
+.syl { max-width: 860px; display: grid; gap: 12px; }
+.mod { border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.04); overflow: hidden; }
+.mod summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 18px 22px; font-weight: 800; letter-spacing: -.03em; font-size: 1.08rem; }
+.mod summary::-webkit-details-marker { display: none; }
+.mod summary small { grid-column: 1; font-weight: 500; font-size: .84rem; color: var(--mut); letter-spacing: 0; }
+.mod summary .pm { grid-row: 1 / span 2; grid-column: 2; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--cyan); color: var(--cyan); display: grid; place-items: center; transition: transform .25s var(--ease); }
+.mod[open] summary .pm { transform: rotate(45deg); background: var(--cyan); color: #0a0a0f; }
+.mod ol { list-style: none; border-top: 1px solid var(--line); }
+.mod li { display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 12px; padding: 14px 22px; border-bottom: 1px solid var(--line); font-size: .96rem; }
+.mod li:last-child { border-bottom: 0; }
+.mod li b { color: var(--cyan); font-weight: 800; }
+.mod li strong { display: block; font-weight: 700; }
+.mod li span { color: var(--mut); font-size: .86rem; }
+.mod li em { font-style: normal; font-size: .84rem; color: var(--mut); white-space: nowrap; align-self: center; }
+.syl-total { margin-top: 18px; font-weight: 700; color: var(--mut); }
+.syl-total b { color: #fff; }
 
 /* ---------- FAQ ---------- */
 .faq { max-width: 820px; border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
-.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 20px 0; font-weight: 600; font-size: 1.04rem; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 20px 0; font-weight: 700; font-size: 1.05rem; letter-spacing: -.02em; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary .pm { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; transition: transform .25s var(--ease), background .2s; }
-.faq details[open] summary .pm { transform: rotate(45deg); background: var(--t); border-color: var(--t); }
-.faq .answer { padding: 0 0 22px; color: var(--muted); max-width: 66ch; }
+.faq summary .pm { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--cyan); color: var(--cyan); display: grid; place-items: center; transition: transform .25s var(--ease); }
+.faq details[open] summary .pm { transform: rotate(45deg); background: var(--cyan); color: #0a0a0f; }
+.faq .answer { padding: 0 0 22px; color: var(--mut); max-width: 66ch; }
+.faq .answer a { color: var(--cyan); }
 
 /* ---------- Cierre y pie ---------- */
-.closing h2 { max-width: 16ch; }
-.closing .lead { margin-top: 18px; }
-.closing .cta-row { margin-top: 32px; }
-footer { padding: 36px 0 120px; font-size: .86rem; color: var(--muted); border-top: 1px solid var(--line); }
+.closing { text-align: center; }
+.closing h2 { max-width: 18ch; margin: 0 auto; }
+.closing .lead { margin: 16px auto 0; }
+.closing .cta-row { margin-top: 30px; }
+footer { position: relative; z-index: 1; padding: 36px 0 120px; font-size: .86rem; color: var(--mut); border-top: 1px solid var(--line); background: rgba(5,6,12,.7); }
 footer .wrap { display: grid; gap: 14px; }
 @media (min-width: 760px) { footer { padding-bottom: 36px; } footer .wrap { grid-template-columns: 1fr auto; align-items: center; } }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 footer a { text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---------- Barra móvil fija ---------- */
-.sticky-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #fff; border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; transform: translateY(110%); transition: transform .35s var(--ease); }
+/* ---------- Barra móvil fija y cookies ---------- */
+.sticky-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(10,10,15,.95); backdrop-filter: blur(12px); border-top: 1px solid rgba(34,211,238,.35); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; transform: translateY(110%); transition: transform .35s var(--ease); }
 .sticky-buy.show { transform: translateY(0); }
 .sticky-buy .info { flex: 1; min-width: 0; line-height: 1.25; }
-.sticky-buy .info strong { font-size: 1.15rem; font-weight: 800; }
-.sticky-buy .info s { color: #6b6b6b; text-decoration-color: var(--hot); text-decoration-thickness: 2px; margin-left: 6px; font-size: .9rem; }
-.sticky-buy .info span { display: block; font-size: .76rem; color: var(--muted); }
-.sticky-buy .btn { min-height: 48px; padding: 0 18px; font-size: .92rem; white-space: nowrap; }
+.sticky-buy .info strong { font-size: 1.2rem; font-weight: 900; }
+.sticky-buy .info span { display: block; font-size: .76rem; color: var(--mut); }
+.sticky-buy .btn { min-height: 48px; padding: 0 20px; font-size: .95rem; }
 @media (min-width: 900px) { .sticky-buy { display: none; } }
-
-/* Aviso de cookies (misma preferencia que el resto de laschicasdeisart.com) */
-.cookies { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; max-width: 620px; margin: 0 auto; background: var(--ink); color: #fff; border-radius: 18px; padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; box-shadow: 0 12px 32px rgba(0,0,0,.25); }
+.cookies { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; max-width: 620px; margin: 0 auto; background: rgba(10,15,30,.96); border: 1px solid rgba(34,211,238,.3); color: #fff; border-radius: 18px; padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
 .cookies[hidden] { display: none; }
 .cookies p { flex: 1 1 260px; font-size: .9rem; line-height: 1.5; }
-.cookies a { color: var(--t); }
-.cookies-actions { display: flex; gap: 8px; flex: 0 0 auto; }
-.cookies .btn { min-height: 44px; padding: 0 20px; font-size: .95rem; }
-.cookies .btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); }
-.cookies .btn.ghost:hover { background: rgba(255,255,255,.12); }
-
-/* Tarjeta del bonus: El Propulsor (estética espacial de elpropulsor.laschicasdeisart.com) */
-.propulsor { margin-top: 14px; border-radius: var(--radius); color: #fff; padding: clamp(24px, 4vw, 36px); display: grid; gap: 18px; align-items: center;
-  background: radial-gradient(1px 1px at 12% 18%, #fff8, transparent 60%), radial-gradient(1px 1px at 78% 12%, #fff9, transparent 60%), radial-gradient(1.5px 1.5px at 88% 66%, #fff7, transparent 60%), radial-gradient(1px 1px at 34% 80%, #fff6, transparent 60%), radial-gradient(1.5px 1.5px at 60% 30%, #fff8, transparent 60%), radial-gradient(1px 1px at 6% 72%, #fff7, transparent 60%), radial-gradient(120% 120% at 20% 0%, #1d2a5c 0%, #0b1030 55%, #070a1f 100%); }
-@media (min-width: 760px) { .propulsor { grid-template-columns: auto 1fr; gap: 28px; } }
-.propulsor .rocket { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(135deg, var(--t), #7c5cff); box-shadow: 0 10px 30px -8px #7c5cffaa; }
-.propulsor .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--t); margin-bottom: 8px; }
-.propulsor h3 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); line-height: 1.1; }
-.propulsor .grad { background: linear-gradient(90deg, var(--t), #8b7bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.propulsor p { margin-top: 10px; font-size: .98rem; line-height: 1.55; color: rgba(255,255,255,.82); max-width: 62ch; }
-.propulsor p strong { color: #fff; }
-.propulsor .more { display: inline-block; margin-top: 12px; font-size: .92rem; font-weight: 600; color: var(--t); text-underline-offset: 3px; }
-
-/* Visibilidad por fase */
-[data-show] { display: none !important; }
-html[data-phase="preventa"] [data-show~="preventa"],
-html[data-phase="lanzamiento"] [data-show~="lanzamiento"],
-html[data-phase="final_antes_apertura"] [data-show~="final_antes_apertura"],
-html[data-phase="final_abierto"] [data-show~="final_abierto"],
-html[data-phase="cerrado"] [data-show~="cerrado"] { display: revert !important; }
-html[data-phase="preventa"] .bonus-band[data-show~="preventa"] { display: block !important; }
-html[data-phase="preventa"] .promo-pill[data-show~="preventa"] { display: flex !important; }
+.cookies a { color: var(--cyan); }
+.cookies-actions { display: flex; gap: 8px; }
+.cookies .btn { min-height: 44px; padding: 0 20px; font-size: .95rem; animation: none; }
 
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .btn, .btn .arrow, .sticky-buy, .faq summary .pm { transition: none; }
+  .btn, .hero-art img.isla, .fondo i { animation: none; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="fondo" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- 1 · BARRA SUPERIOR -->
+<div class="bar"><div class="wrap"><img src="img/propulsor/diamante.png" alt="" width="22" height="22"><b>BONUS ACTUAL</b><span>Acceso gratis a El Propulsor 2.0 con tu taller</span><a href="#oferta" data-track="barra_entrar_hoy">ENTRAR HOY →</a></div></div>
 
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="/">Las Chicas de <span>IsART</span></a>
     <div class="top-acciones">
-      <a class="btn entrar" href="https://elpropulsor.laschicasdeisart.com/login" data-track="cabecera_entrar_miembro" rel="noopener">Entrar<span class="largo"> (soy miembro)</span></a>
-      <a class="btn" href="#precio" data-cta-short data-track="cabecera_ver_oferta">Ver precio</a>
+      <a class="btn small ghost" href="https://elpropulsor.laschicasdeisart.com/login" data-track="cabecera_entrar_miembro" rel="noopener">Entrar<span class="largo"> (soy miembro)</span></a>
+      <a class="btn small" href="#oferta" data-track="cabecera_ver_oferta">Ver precio</a>
     </div>
   </div>
 </header>
 
 <main id="contenido">
 
-<!-- HERO -->
+<!-- 2 · PRIMERA PANTALLA -->
 <section class="hero">
   <div class="wrap">
     <div>
-      <a class="promo-pill" href="#oferta" data-show="preventa" data-track="hero_aviso_bonus"><b>BONUS</b><span>Acceso anticipado: 48,50 € en vez de 97 € + directo de dudas con nosotras</span></a>
-      <span class="eyebrow">Taller online · Clases grabadas</span>
-      <h1>Aprende a crear carruseles, vídeos y animaciones con IA <mark>antes de quedarte atrás.</mark></h1>
-      <p class="lead">La IA avanza cada semana. Te enseñamos a usarla para crear en menos tiempo, con calidad profesional y sin perder tu autenticidad. Crees para clientes o para tu propia marca, aunque empieces de cero.</p>
-      <ul class="chips">
-        <li>Carruseles</li><li>Edición de vídeo</li><li>Animación</li><li>Acceso de por vida</li>
-      </ul>
+      <span class="eyebrow">Edición con IA · sin conocimientos técnicos</span>
+      <h1><span class="grad">Edita tus vídeos con IA como un profesional</span>, aunque nunca hayas editado.</h1>
+      <p class="lead">Aprende a editar reels con Claude (cortes, subtítulos, efectos y motion graphics) <b>sin programas complicados ni suscripciones de 50 $ al mes</b>. Y además: reels animados y carruseles con IA. Te damos nuestras skills y todo lo que necesitas para poner nuestro sistema a funcionar para ti.</p>
+      <a class="btn" href="#oferta" data-buy data-track="comprar_hero"><span data-cta-label>Acceder ahora · pago único</span> <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="proof"><span class="stars" aria-hidden="true">★★★★★</span><span>5,0 · 44 valoraciones de alumnas</span></p>
+      <div class="price-line"><span class="price-now">97 €</span><span>pago único, de por vida · IVA incluido</span></div>
+      <p class="price-note">Valor de todo lo que incluye: <b>249,99 €</b>. <a href="#oferta" data-track="hero_ver_desglose">Ver el desglose</a></p>
     </div>
-
-    <aside class="offer" id="oferta" aria-label="Oferta actual">
-      <span class="offer-tag" data-offer-tag><i aria-hidden="true"></i>Acceso anticipado</span>
-      <div class="price-row">
-        <span class="price-now" data-price-now>48,50 €</span>
-        <s class="price-was" data-price-was><span class="sr-only">Precio final desde el 3 de diciembre: </span>97 €</s>
-      </div>
-      <span class="save" data-save>Ahorras 48,50 € (−50 %)</span>
-      <p class="price-why" data-price-why>Descuento por acceso anticipado. Desde el 3 de diciembre el precio será de 97 €.</p>
-      <div class="offer-bonus" data-show="preventa">
-        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 9 8 12 8zm0 0s2-5 4.5-4S15 8 12 8z"/></svg></span>
-        <div><strong>BONUS: directo de dudas con nosotras</strong><span>Solo con el acceso anticipado. Con grabación.</span></div>
-      </div>
-      <a class="btn" href="#precio" data-buy data-track="comprar_hero" rel="noopener"><span data-cta-label>Acceso anticipado · 48,50 €</span></a>
-      <p class="buy-meta" style="text-align:center">IVA incluido · Pago único · Pago seguro con Stripe</p>
-      <p class="deadline" data-deadline></p>
-    </aside>
+    <div class="hero-art" aria-hidden="true">
+      <img class="isla" src="img/propulsor/montaje-isla.png" width="700" height="520" alt="">
+      <span class="chip-float c1"><img src="img/propulsor/tijeras.png" alt="" width="28" height="28">Cortes y silencios</span>
+      <span class="chip-float c2"><img src="img/propulsor/typo.png" alt="" width="28" height="28">Subtítulos palabra a palabra</span>
+      <span class="chip-float c3"><img src="img/propulsor/magia.png" alt="" width="28" height="28">Motion graphics</span>
+    </div>
   </div>
 </section>
 
-<!-- BONUS -->
-<section class="bonus-band" data-show="preventa" aria-labelledby="bonus-t">
+<!-- 3 · EJEMPLOS DE VÍDEOS EDITADOS CON CLAUDE (carrusel en silencio y con reproducción automática). Cuando esté grabado el VSL, va aquí -->
+<section class="vsl" aria-label="Ejemplos de vídeos editados con Claude">
   <div class="wrap">
-    <span class="bonus-badge">Bonus</span>
-    <div>
-      <h2 id="bonus-t">Entra con acceso anticipado y resuelve tus dudas en directo con nosotras.</h2>
-      <p>Una sesión exclusiva para quienes compren hasta el 22 de noviembre. Anunciaremos la fecha en el grupo de WhatsApp. Si no puedes venir, tendrás la grabación.</p>
+    <div class="vsl-frame marco marco-oro reveal">
+      <div class="vsl-screen">
+        <p class="vsl-title"><span class="grad">Esto lo ha editado Claude.</span> Yo solo le dije lo que quería.</p>
+        <button class="vsl-nav prev" type="button" aria-label="Ejemplo anterior" data-track="vsl_anterior">‹</button>
+        <button class="vsl-nav next" type="button" aria-label="Ejemplo siguiente" data-track="vsl_siguiente">›</button>
+        <div class="slides" tabindex="0" aria-label="Carrusel de ejemplos">
+        <div class="slide" data-ig-url="https://www.instagram.com/p/DgN0laURP-M/">
+          <img class="bg" src="video/efectos.jpg" alt="" aria-hidden="true">
+          <div class="clip">
+            <video src="video/efectos.mp4" poster="video/efectos.jpg" muted loop playsinline preload="auto" aria-label="Ejemplo 1 de vídeo editado con Claude"></video>
+            <span class="ig-badge">100 % editado con IA</span>
+            <button class="sound" type="button" data-track="vsl_sonido">Activar sonido</button>
+          </div>
+        </div>
+        <div class="slide" data-ig-url="https://www.instagram.com/p/DgkOqzut5Z5/">
+          <img class="bg" src="video/ejemplo-2.jpg" alt="" aria-hidden="true">
+          <div class="clip">
+            <video src="video/ejemplo-2.mp4" poster="video/ejemplo-2.jpg" muted loop playsinline preload="metadata" aria-label="Ejemplo 2 de vídeo editado con Claude"></video>
+            <span class="ig-badge">100 % editado con IA</span>
+            <button class="sound" type="button" data-track="vsl_sonido">Activar sonido</button>
+          </div>
+        </div>
+        <div class="slide" data-ig-url="https://www.instagram.com/p/DghsIVhxRFg/">
+          <img class="bg" src="video/ejemplo-3.jpg" alt="" aria-hidden="true">
+          <div class="clip">
+            <video src="video/ejemplo-3.mp4" poster="video/ejemplo-3.jpg" muted loop playsinline preload="metadata" aria-label="Ejemplo 3 de vídeo editado con Claude"></video>
+            <span class="ig-badge">100 % editado con IA</span>
+            <button class="sound" type="button" data-track="vsl_sonido">Activar sonido</button>
+          </div>
+        </div>
+        </div>
+      </div>
     </div>
-    <a class="btn" href="#precio" data-buy data-track="comprar_banda_bonus"><span data-cta-label>Acceso anticipado · 48,50 €</span></a>
+    <div class="dots" role="group" aria-label="Elegir ejemplo"><button type="button" aria-label="Ejemplo 1" aria-current="true"></button><button type="button" aria-label="Ejemplo 2"></button><button type="button" aria-label="Ejemplo 3"></button></div>
+    <p class="vsl-cap">Vídeos editados 100 % con IA · <a id="vsl-ig" href="https://www.instagram.com/p/DgN0laURP-M/" target="_blank" rel="noopener" data-track="vsl_instagram">Ver este en Instagram ↗</a></p>
   </div>
 </section>
 
-<!-- EJEMPLOS -->
-<section id="ejemplos" aria-labelledby="ejemplos-t">
+<!-- 9 · EMPECEMOS POR LA VERDAD -->
+<section aria-labelledby="verdad-t" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="head reveal">
+      <span class="eyebrow">Empecemos por la verdad</span>
+      <h2 id="verdad-t">Editar no debería comerse tu tarde.</h2>
+    </div>
+    <div class="pains reveal">
+      <p class="pain"><img src="img/propulsor/time.png" width="56" height="56" alt="" loading="lazy">Editar te come la tarde. Grabar es lo fácil.</p>
+      <p class="pain"><img src="img/propulsor/cabina.png" width="56" height="56" alt="" loading="lazy">Los programas parecen la cabina de un avión.</p>
+      <p class="pain"><img src="img/propulsor/suscripcion.png" width="56" height="56" alt="" loading="lazy">Cada semana sale una IA nueva con su suscripción de 40–50 $.</p>
+      <p class="pain"><img src="img/propulsor/candado.png" width="56" height="56" alt="" loading="lazy">Si dejas de pagar, pierdes el acceso.</p>
+    </div>
+    <p class="punch reveal"><span class="grad">No necesitas pagar 50 $ al mes en suscripciones de IA.</span></p>
+    <p class="note-small reveal">Con un único plan de Claude basta (el Pro cuesta unos 20 $/mes). Lo explicamos al detalle en las <a href="#faq" style="color:var(--cyan)">preguntas frecuentes</a>.</p>
+  </div>
+</section>
+
+<!-- 10 · LO QUE LO CAMBIÓ TODO + 11 · COMPARACIÓN -->
+<section aria-labelledby="cambio-t" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Lo que lo cambió todo</span>
+      <h2 id="cambio-t">Claude como editor.</h2>
+      <p class="lead">Le hablas como a una persona: «quítame los silencios, ponme subtítulos grandes, resalta esta frase». Él ejecuta y tú revisas. Y no empiezas de cero: te damos las skills que usamos nosotras para que tu Claude edite con nuestro sistema desde el primer vídeo.</p>
+    </div>
+    <div class="duo">
+      <article class="marco marco-s card a reveal"><span class="tag">Una persona</span><h3>Usa la IA y se nota que es IA.</h3><p>Copia un prompt, acepta lo primero que sale y publica sin mirar.</p></article>
+      <article class="marco marco-oro card reveal"><span class="tag">La otra</span><h3>Usa la misma IA con criterio y su vídeo parece de marca.</h3><p>Sabe qué pedir, cómo dirigir y cómo corregir hasta que queda como quiere.</p></article>
+    </div>
+    <p class="punch center reveal">La herramienta puede ser la misma. <span class="grad">Lo que cambia es cómo la diriges.</span></p>
+  </div>
+</section>
+
+<!-- 4 · TIRA DE HERRAMIENTAS + 5 · CREA PARA -->
+<div class="tools" aria-label="Herramientas que usamos en el taller">
+  <div class="tools-track">
+    <span class="tool">CLAUDE <small>Tu editor</small></span><span class="tool">CLAUDE CODE <small>Un solo prompt</small></span><span class="tool">CHATGPT <small>Guiones e ideas</small></span><span class="tool">ELEVENLABS <small>Voz</small></span><span class="tool">EDITS <small>Gratis</small></span><span class="tool">CAPCUT <small>Remate final</small></span><span class="tool">CANVA <small>Diseño</small></span>
+    <span class="tool" aria-hidden="true">CLAUDE <small>Tu editor</small></span><span class="tool" aria-hidden="true">CLAUDE CODE <small>Un solo prompt</small></span><span class="tool" aria-hidden="true">CHATGPT <small>Guiones e ideas</small></span><span class="tool" aria-hidden="true">ELEVENLABS <small>Voz</small></span><span class="tool" aria-hidden="true">EDITS <small>Gratis</small></span><span class="tool" aria-hidden="true">CAPCUT <small>Remate final</small></span><span class="tool" aria-hidden="true">CANVA <small>Diseño</small></span>
+  </div>
+</div>
+<div class="crea"><div class="wrap"><span class="lbl">Crea para</span><span class="pill">Instagram</span><span class="pill">TikTok</span><span class="pill">Reels</span><span class="pill">Anuncios</span><span class="pill">Clientes</span></div></div>
+
+<!-- 6 · EL PROGRAMA -->
+<section id="programa" aria-labelledby="programa-t">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">El programa</span>
+      <h2 id="programa-t">Lo que vas a aprender a hacer con IA.</h2>
+      <p class="lead">En cada clase te llevas las skills, los prompts y las checklists que usamos, listos para poner a trabajar en tus propias piezas.</p>
+    </div>
+    <div class="cards">
+      <article class="marco marco-s card reveal">
+        <img class="ico" src="img/propulsor/play.png" width="56" height="56" alt="" loading="lazy">
+        <span class="tag">Clases 5–6 · Nuevo</span>
+        <h3>Edición premium con IA</h3>
+        <p>Edita tus reels en minutos, no horas: cortes, silencios fuera, subtítulos palabra a palabra, ritmo y efectos. Con Claude, sin programas complicados.</p>
+      </article>
+      <article class="marco marco-s card reveal">
+        <img class="ico" src="img/propulsor/typo.png" width="56" height="56" alt="" loading="lazy">
+        <span class="tag">Clases 6–7</span>
+        <h3>Motion graphics con ayuda de la IA</h3>
+        <p>Títulos, textos en movimiento y elementos animados sin abrir After Effects. La IA asiste, tú decides el resultado.</p>
+      </article>
+      <article class="marco marco-s card reveal">
+        <img class="ico" src="img/propulsor/music.png" width="56" height="56" alt="" loading="lazy">
+        <span class="tag">Clase 7</span>
+        <h3>Reels animados con IA</h3>
+        <p>¿No te apetece grabarte? Escribe la idea y conviértela en un reel animado.</p>
+      </article>
+      <article class="marco marco-s card reveal">
+        <img class="ico" src="img/propulsor/doc.png" width="56" height="56" alt="" loading="lazy">
+        <span class="tag">Clases 9–13</span>
+        <h3>Carruseles con IA</h3>
+        <p>Cuatro formas de crearlos (con ChatGPT, con Claude y con tus fotos) más el remate en Canva.</p>
+      </article>
+      <article class="marco marco-s card wide reveal">
+        <img class="ico" src="img/propulsor/analizador.png" width="56" height="56" alt="" loading="lazy">
+        <span class="tag">Clase 8</span>
+        <h3>Conecta más herramientas a tu Claude</h3>
+        <p>Haz que tu Claude trabaje con más apps y todavía haga más por ti.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HECHO POR NOSOTRAS (ejemplos que ya teníamos) -->
+<section aria-labelledby="ejemplos-t" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
       <span class="eyebrow">Hecho por nosotras</span>
       <h2 id="ejemplos-t">Esto es lo que vas a aprender a crear.</h2>
     </div>
     <div class="examples">
-      <figure class="example featured reveal">
-        <div class="ig" data-ig="https://www.instagram.com/p/DgN0laURP-M/embed/">
-          <img class="bottom" src="img/ejemplo-edicion-ia.jpg" width="720" height="1280" alt="Portada del vídeo «8 efectos con Claude»" loading="lazy" decoding="async">
+      <figure class="example first reveal">
+        <div class="ig" data-ig="https://www.instagram.com/p/DgkOqzut5Z5/embed/">
+          <img src="video/ejemplo-2.jpg" width="720" height="1280" alt="Portada de un vídeo editado con Claude" loading="lazy" decoding="async" style="object-position:center 30%">
           <span class="ig-badge">100 % editado con IA</span>
-          <button class="ig-play" type="button" data-track="ejemplo_ver_edicion_ia" aria-label="Reproducir aquí el vídeo «8 efectos con Claude»"><i aria-hidden="true">▶</i>Ver vídeo</button>
+          <button class="ig-play" type="button" data-track="ejemplo_ver_edicion_ia" aria-label="Reproducir aquí un vídeo editado con Claude"><i aria-hidden="true">▶</i>Ver</button>
         </div>
-        <figcaption><span class="kind">Vídeo editado 100 % con IA</span><a href="https://www.instagram.com/p/DgN0laURP-M/" target="_blank" rel="noopener" data-track="ejemplo_instagram_edicion_ia">Abrir en Instagram ↗</a></figcaption>
+        <figcaption><span class="kind">Edición con IA como un profesional</span><a href="https://www.instagram.com/p/DgkOqzut5Z5/" target="_blank" rel="noopener" data-track="ejemplo_instagram_edicion_ia">Abrir en Instagram ↗</a></figcaption>
       </figure>
       <figure class="example reveal">
         <div class="ig" data-ig="https://www.instagram.com/p/DerJ6QEgrkX/embed/">
           <img src="img/ejemplo-carrusel-1.jpg" width="900" height="1125" alt="Portada del carrusel «Se buscan emprendedores sin tiempo»" loading="lazy" decoding="async">
-          <button class="ig-play" type="button" data-track="ejemplo_ver_carrusel_emprendedores" aria-label="Ver aquí el carrusel «Se buscan emprendedores sin tiempo»"><i aria-hidden="true">→</i>Ver carrusel</button>
+          <button class="ig-play" type="button" data-track="ejemplo_ver_carrusel_emprendedores" aria-label="Ver aquí el carrusel «Se buscan emprendedores sin tiempo»"><i aria-hidden="true">→</i>Ver</button>
         </div>
         <figcaption><span class="kind">Carrusel con IA</span><a href="https://www.instagram.com/p/DerJ6QEgrkX/" target="_blank" rel="noopener" data-track="ejemplo_instagram_carrusel_emprendedores">Abrir en Instagram ↗</a></figcaption>
       </figure>
       <figure class="example reveal">
         <div class="ig" data-ig="https://www.instagram.com/reel/DfmN6mCBxKm/embed/">
-          <img class="tall" src="img/ejemplo-video-zenit.jpg" width="720" height="1280" alt="Portada del vídeo «¿Sabes quién es?»" loading="lazy" decoding="async">
-          <button class="ig-play" type="button" data-track="ejemplo_ver_video_zenit" aria-label="Reproducir aquí el vídeo «¿Sabes quién es?»"><i aria-hidden="true">▶</i>Ver vídeo</button>
+          <img src="img/ejemplo-video-zenit.jpg" width="720" height="1280" alt="Portada del vídeo «¿Sabes quién es?»" loading="lazy" decoding="async" style="object-position:center 20%">
+          <button class="ig-play" type="button" data-track="ejemplo_ver_video_zenit" aria-label="Reproducir aquí el vídeo «¿Sabes quién es?»"><i aria-hidden="true">▶</i>Ver</button>
         </div>
         <figcaption><span class="kind">Vídeo con IA y motion graphics</span><a href="https://www.instagram.com/reel/DfmN6mCBxKm/" target="_blank" rel="noopener" data-track="ejemplo_instagram_video_zenit">Abrir en Instagram ↗</a></figcaption>
       </figure>
       <figure class="example reveal">
         <div class="ig" data-ig="https://www.instagram.com/p/DeuierPm4gy/embed/">
           <img src="img/ejemplo-carrusel-2.jpg" width="900" height="1125" alt="Portada del carrusel «¿Terminas el día haciendo balance de todo lo que has comido?»" loading="lazy" decoding="async">
-          <button class="ig-play" type="button" data-track="ejemplo_ver_carrusel_balance" aria-label="Ver aquí el carrusel «¿Terminas el día haciendo balance?»"><i aria-hidden="true">→</i>Ver carrusel</button>
+          <button class="ig-play" type="button" data-track="ejemplo_ver_carrusel_balance" aria-label="Ver aquí el carrusel «¿Terminas el día haciendo balance?»"><i aria-hidden="true">→</i>Ver</button>
         </div>
         <figcaption><span class="kind">Carrusel con IA para cliente</span><a href="https://www.instagram.com/p/DeuierPm4gy/" target="_blank" rel="noopener" data-track="ejemplo_instagram_carrusel_balance">Abrir en Instagram ↗</a></figcaption>
       </figure>
       <figure class="example reveal">
         <div class="ig" data-ig="https://www.instagram.com/reel/DfaeqEEInVw/embed/">
-          <img class="tall" src="img/ejemplo-animacion.jpg" width="720" height="1280" alt="Portada de la animación «Pedro también lo hizo»" loading="lazy" decoding="async">
-          <button class="ig-play" type="button" data-track="ejemplo_ver_animacion_pedro" aria-label="Reproducir aquí la animación «Pedro también lo hizo»"><i aria-hidden="true">▶</i>Ver animación</button>
+          <img src="img/ejemplo-animacion.jpg" width="720" height="1280" alt="Portada de la animación «Pedro también lo hizo»" loading="lazy" decoding="async" style="object-position:center 20%">
+          <button class="ig-play" type="button" data-track="ejemplo_ver_animacion_pedro" aria-label="Reproducir aquí la animación «Pedro también lo hizo»"><i aria-hidden="true">▶</i>Ver</button>
         </div>
         <figcaption><span class="kind">Animación con IA para cliente</span><a href="https://www.instagram.com/reel/DfaeqEEInVw/" target="_blank" rel="noopener" data-track="ejemplo_instagram_animacion_pedro">Abrir en Instagram ↗</a></figcaption>
       </figure>
@@ -425,241 +574,195 @@ html[data-phase="preventa"] .promo-pill[data-show~="preventa"] { display: flex !
   </div>
 </section>
 
-<!-- PARA TI -->
-<section class="alt" aria-labelledby="parati-t">
+<!-- 7 · ASÍ ES POR DENTRO: todo lo que hay en El Propulsor 2.0 -->
+<section aria-labelledby="dentro-t" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Para quién es</span>
-      <h2 id="parati-t">Pensado para aprender sin saber de IA.</h2>
-      <p class="lead">Muchos cursos de IA dan por hecho que ya sabes. Este empieza desde el principio.</p>
+    <div class="head reveal">
+      <span class="eyebrow">Así es por dentro</span>
+      <h2 id="dentro-t">Todo lo que encontrarás en El Propulsor.</h2>
+      <p class="lead">Las clases viven en la Academia, y alrededor tienes una nave entera de herramientas para crear. Va incluido gratis con el taller.</p>
     </div>
-    <div class="fit">
-      <div class="fit-col yes reveal">
-        <h3>Es para ti si…</h3>
-        <ul>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#3ecfb5"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0d0d0d" stroke-width="2.2"/></svg>Sientes que la IA avanza más rápido que tú.</li>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#3ecfb5"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0d0d0d" stroke-width="2.2"/></svg>Creas contenido para clientes o para tu propia marca.</li>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#3ecfb5"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0d0d0d" stroke-width="2.2"/></svg>Nunca has usado la IA para crear, o la usas sin un método.</li>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#3ecfb5"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0d0d0d" stroke-width="2.2"/></svg>Quieres carruseles, vídeos y animaciones con acabado profesional.</li>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#3ecfb5"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0d0d0d" stroke-width="2.2"/></svg>Tienes ganas de practicar, probar y corregir.</li>
-        </ul>
-      </div>
-      <div class="fit-col no reveal">
-        <h3>No es para ti si…</h3>
-        <ul>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0d0d0d"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Buscas una fórmula para hacerte viral.</li>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0d0d0d"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Quieres que la IA lo haga todo sin poner tu criterio.</li>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0d0d0d"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>No vas a dedicar tiempo a practicar.</li>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0d0d0d"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Solo quieres una lista de prompts para copiar.</li>
-        </ul>
-      </div>
+    <div class="cards c3">
+      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/academia.svg" width="56" height="56" alt="" loading="lazy"><h3>La Academia</h3><p>Las 13 clases con su vídeo y, debajo, todos los recursos descargables. Marcas cada clase como vista y ves tu progreso.</p></article>
+      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/pelicula.svg" width="56" height="56" alt="" loading="lazy"><h3>Sala de Montaje</h3><p>Sube lo que has grabado y sale editado: sin silencios, con subtítulos, música y tu marca. Sin línea de tiempo.</p></article>
+      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/animaciones.svg" width="56" height="56" alt="" loading="lazy"><h3>Generador de Animaciones</h3><p>Escribe la idea y sale un reel animado, con voz, música y texto en movimiento. Sin grabarte.</p></article>
+      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/guiones.svg" width="56" height="56" alt="" loading="lazy"><h3>Generador de Guiones</h3><p>Guiones de reels de 1 minuto con tu tono y tu tipo de vídeo.</p></article>
+      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/historias.svg" width="56" height="56" alt="" loading="lazy"><h3>Secuencia de Historias</h3><p>Secuencias de historias de Instagram que conectan y venden.</p></article>
+      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/bio.svg" width="56" height="56" alt="" loading="lazy"><h3>Analizador de Bio</h3><p>Analiza tu bio de Instagram y te dice cómo mejorarla.</p></article>
+      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/oferta.svg" width="56" height="56" alt="" loading="lazy"><h3>Diseñador de Oferta 360</h3><p>Diseña tu oferta perfecta, paso a paso.</p></article>
+      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/biblioteca.svg" width="56" height="56" alt="" loading="lazy"><h3>La Biblioteca Espacial</h3><p>Guías, prompts y plantillas para descargar.</p></article>
+      <article class="marco marco-s card reveal"><img class="ico" src="img/propulsor/creditos.svg" width="56" height="56" alt="" loading="lazy"><h3>Créditos, misiones y ranking</h3><p>Cada clase terminada te da créditos para usar las herramientas. También los ganas con misiones, retos, rachas y el ranking estelar.</p></article>
+    </div>
+    <p class="note-small reveal">Las herramientas funcionan con créditos, y los que ganas al terminar el taller te alcanzan para probarlas y decidir si quieres quedarte a bordo comprando más. Quedarte es opcional.</p>
+  </div>
+</section>
+
+<!-- 12 · LOS NÚMEROS (solo cifras reales). PENDIENTE: «antes y ahora» con cuánto tardáis en editar un reel (datos de Irene y María) -->
+<section aria-labelledby="nums-t" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Los números</span><h2 id="nums-t">El taller en números.</h2></div>
+    <div class="nums reveal">
+      <div class="num"><b>13</b><span>clases grabadas</span></div>
+      <div class="num"><b>1 h 54</b><span>al grano, sin vueltas</span></div>
+      <div class="num"><b>15</b><span>recursos descargables</span></div>
+      <div class="num"><b>17</b><span>alumnas dentro</span></div>
     </div>
   </div>
 </section>
 
-<!-- PROGRAMA -->
-<section id="programa" aria-labelledby="programa-t">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Programa</span>
-      <h2 id="programa-t">Qué vas a aprender a hacer con IA.</h2>
-    </div>
-    <div class="classes">
-      <article class="class-card reveal">
-        <span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M3 7v10M21 7v10"/></svg></span>
-        <h3>Carruseles con IA</h3>
-        <ul class="learn">
-          <li>Elegir el tema y escribir un gancho que atrape.</li>
-          <li>Estructurar el contenido diapositiva a diapositiva.</li>
-          <li>Diseñarlo con un estilo visual coherente.</li>
-          <li>Dejarlo listo para publicar.</li>
-        </ul>
-        <div class="tools"><span class="chip">ChatGPT</span><span class="chip">Canva</span></div>
-      </article>
-      <article class="class-card reveal">
-        <span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z" fill="#0d0d0d"/></svg></span>
-        <h3>Edición de vídeo con IA</h3>
-        <ul class="learn">
-          <li>Preparar la idea y el guion del vídeo con IA.</li>
-          <li>Editar con buen ritmo siguiendo nuestro flujo.</li>
-          <li>Añadir subtítulos y recursos.</li>
-          <li>Terminar la pieza lista para publicar.</li>
-        </ul>
-        <div class="tools"><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Edits o CapCut</span></div>
-      </article>
-      <article class="class-card reveal">
-        <span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span>
-        <h3>Animación con IA</h3>
-        <ul class="learn">
-          <li>Escribir el guion por escenas.</li>
-          <li>Crear los recursos visuales con IA.</li>
-          <li>Generar la voz.</li>
-          <li>Montar la pieza animada final.</li>
-        </ul>
-        <div class="tools"><span class="chip">Claude</span><span class="chip">ElevenLabs</span></div>
-      </article>
-    </div>
-    <p class="more-classes reveal">Y no acaba aquí: iremos sumando nuevas clases al taller.</p>
-    <div class="method reveal">
-      <strong>Mucho más que prompts.</strong>
-      <p>Te explicamos la teoría para que entiendas qué estás haciendo y lo ponemos en práctica paso a paso: qué pedir, cómo dirigir y cómo corregir hasta que la pieza funcione.</p>
-    </div>
+<!-- 13 · LA IA EJECUTA -->
+<section class="big" aria-labelledby="big-t">
+  <div class="wrap reveal">
+    <h2 id="big-t"><span class="grad">La IA ejecuta.</span><br>Tú diriges.</h2>
+    <p>La herramienta genera. El criterio lo pones tú.</p>
   </div>
 </section>
 
-<!-- QUÉ TE LLEVAS -->
-<section class="alt" aria-labelledby="incluye-t">
+<!-- 14 · LO QUE NO ES -->
+<section aria-labelledby="noes-t" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Qué te llevas</span>
-      <h2 id="incluye-t">Todo lo que necesitas para empezar a crear.</h2>
-    </div>
-    <div class="includes reveal">
-      <div class="inc">
-        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z" fill="#0d0d0d"/></svg></span>
-        <h3>Clases grabadas</h3>
-        <p>Teoría y práctica, para verlas a tu ritmo.</p>
-      </div>
-      <div class="inc">
-        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg></span>
-        <h3>Nuestros prompts</h3>
-        <p>Los que usamos en las clases, listos para adaptar.</p>
-      </div>
-      <div class="inc">
-        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><path d="m4 7 2 2 4-4M4 17l2 2 4-4M13 7h7M13 17h7"/></svg></span>
-        <h3>Checklists</h3>
-        <p>Para crear y revisar cada pieza antes de publicarla.</p>
-      </div>
-      <div class="inc">
-        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><path d="M12 21a9 9 0 1 0-9-9M3 12l3-3M3 12l3 3"/></svg></span>
-        <h3>Acceso de por vida</h3>
-        <p>Y con las actualizaciones que vayamos añadiendo.</p>
-      </div>
-      <div class="inc" data-show="preventa">
-        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></span>
-        <h3>Grupo de WhatsApp</h3>
-        <p>Para estar cerca de nosotras desde el primer día.</p>
-      </div>
-      <div class="inc star" data-show="preventa">
-        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg></span>
-        <h3>BONUS · Directo de dudas</h3>
-        <p>Solo con el acceso anticipado. Con grabación.</p>
-      </div>
-    </div>
-    <div class="propulsor reveal" aria-labelledby="propulsor-t">
-      <div class="rocket" aria-hidden="true">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
-      </div>
-      <div>
-        <span class="tag">Bonus incluido</span>
-        <h3 id="propulsor-t">Acceso <span class="grad">GRATIS</span> a El Propulsor 2.0</h3>
-        <p>Este taller es algo más que consumir vídeos y acumular prompts. Aquí venimos a accionar: <strong>consumiendo el contenido y aplicándolo conseguirás créditos</strong> para usar en El Propulsor 2.0.</p>
-        <a class="more" href="https://elpropulsor.laschicasdeisart.com" target="_blank" rel="noopener" data-track="bonus_propulsor">¿Quieres descubrir qué es El Propulsor? →</a>
-      </div>
-    </div>
-    <p class="tools-note">Las herramientas (ChatGPT, Claude, Canva, ElevenLabs, Edits y CapCut) no están incluidas: si necesitas un plan de pago, se contrata aparte.</p>
+    <div class="head reveal"><span class="eyebrow">Lo que NO es</span><h2 id="noes-t">Mejor que lo sepas antes.</h2></div>
+    <ul class="nots reveal">
+      <li><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".14"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>No es una IA ni una suscripción.</li>
+      <li><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".14"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>No es nada técnico: si sabes usar un ordenador, puedes seguirlo. Te lo explicamos clic a clic.</li>
+      <li><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".14"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>No es un botón mágico.</li>
+      <li><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".14"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>No es una lista de prompts para copiar sin entender.</li>
+      <li class="yes"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.4"/></svg>Es nuestro proceso real, paso a paso.</li>
+    </ul>
   </div>
 </section>
 
-<!-- ACTUALIZACIONES -->
-<section class="dark updates" aria-labelledby="updates-t">
+<!-- 15 · OPINIONES (reseñas reales de la plataforma, sin nombres, copiadas tal cual) -->
+<section aria-labelledby="opi-t" style="padding-top:0">
   <div class="wrap">
-    <h2 id="updates-t" class="reveal">La IA no para. El taller tampoco.</h2>
-    <p class="lead reveal">Las herramientas cambian cada semana. Iremos actualizando el taller con las novedades que de verdad merezcan la pena, y como tu acceso es de por vida, las tendrás sin pagar más.</p>
+    <div class="head reveal"><span class="eyebrow">Opiniones</span><h2 id="opi-t">Lo que dicen las alumnas.</h2></div>
+    <div class="reviews">
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Me encanta que vayáis pasito a pasito ✨»</blockquote><cite>Alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Yo lo estoy flipando un muchito. Esto tiene muy buena pinta…»</blockquote><cite>Alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Me gusta ir empezando con cositas que sé hacer sin pelarme la cabeza… Gracias Irene por ir abriendo camino con tanto cariño ✨»</blockquote><cite>Alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Un buen inicio para poder aprender desde la base…»</blockquote><cite>Alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Voy a motivarme con eso de tener mi diseñador en la palma de la mano 💪»</blockquote><cite>Alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Emocionada estoy!!! De ir aprendiendo de vuestra mano siempre ❤️»</blockquote><cite>Alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Gracias chicas solo vosotras podíais hacer algo así ❤️»</blockquote><cite>Alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Esto del orden me gusta porque no soy práctica…»</blockquote><cite>Alumna del taller</cite></figure>
+    </div>
+    <p class="rev-note">Opiniones reales de alumnas, recogidas en la plataforma del taller.</p>
   </div>
 </section>
 
-<!-- SOBRE NOSOTRAS -->
-<section aria-labelledby="nosotras-t">
+<!-- 16 · QUIÉN ESTÁ DETRÁS -->
+<section aria-labelledby="nosotras-t" style="padding-top:0">
   <div class="wrap about">
-    <figure class="reveal">
-      <img src="img/nosotras-3d-900.jpg" width="900" height="900" alt="Irene y María convertidas en muñecos 3D de juguete, abrazadas, sobre fondo turquesa" loading="lazy" decoding="async">
-    </figure>
+    <figure class="marco marco-s reveal"><img src="img/propulsor/fondo.webp" width="1600" height="859" alt="Irene y María con Arto, la mascota de El Propulsor, dentro de la nave" loading="lazy"></figure>
     <div class="reveal">
-      <span class="eyebrow">Sobre nosotras</span>
+      <span class="eyebrow">Quién está detrás</span>
       <h2 id="nosotras-t">Somos Irene y María, Las Chicas de IsART.</h2>
-      <p class="lead">Creamos contenido cada día combinando edición, estrategia e IA. En este taller te enseñamos nuestro proceso real.</p>
+      <p class="lead" style="margin-top:16px">Creamos contenido cada día para nuestra marca y para clientes, combinando edición, estrategia e IA. Somos también las creadoras de La Cápsula Creativa. En este taller te enseñamos nuestro proceso real.</p>
       <p class="quote">La herramienta genera. El criterio lo pones tú.</p>
     </div>
   </div>
 </section>
 
-<!-- PRECIO -->
-<section class="alt" id="precio" aria-labelledby="precio-t">
+<!-- 17 · LA OFERTA: valor de todo lo que incluye (249,99 €) frente al precio (97 €). Los valores por partida son una propuesta: confirmadlos antes de publicar -->
+<section id="oferta" aria-labelledby="oferta-t" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Precio</span>
-      <h2 id="precio-t">Cuanto antes entres, más ahorras.</h2>
+    <div class="offer-box marco marco-oro reveal">
+      <div class="offer-in">
+        <span class="chapa">Pago único · acceso de por vida</span>
+        <h2 id="oferta-t">Taller de edición con IA</h2>
+        <p class="worth">Valor de todo lo que incluye <b>249,99 €</b></p>
+        <div class="price-line"><span class="today">Hoy</span><span class="price-now">97 €</span><span>IVA incluido</span></div>
+        <details class="worth-box">
+          <summary data-track="oferta_ver_desglose">Ver por qué vale 249,99 €<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="worth-body">
+            <h3>El taller</h3>
+            <ul>
+              <li><div><strong>13 clases en vídeo</strong><span>Paso a paso, de tu primer vídeo a los reels animados y los carruseles</span></div><b>119,00 €</b></li>
+              <li><div><strong>Prompts y skills</strong><span>Los que usamos nosotras, para que pongas nuestro sistema a funcionar en tu Claude</span></div><b>29,00 €</b></li>
+              <li><div><strong>Checklists</strong><span>Para revisar cada pieza antes de publicarla</span></div><b>9,00 €</b></li>
+              <li><div><strong>Clases nuevas de por vida</strong><span>Las que vayamos sumando, sin pagar más</span></div><b>19,00 €</b></li>
+            </ul>
+            <h3>El Propulsor 2.0, gratis</h3>
+            <ul>
+              <li><div><strong>Sala de Montaje</strong><span>Sube lo que grabas y sale editado. Con tus créditos la pruebas</span></div><b>24,00 €</b></li>
+              <li><div><strong>Generador de Animaciones</strong><span>Reels animados desde una idea. Con tus créditos la pruebas</span></div><b>24,00 €</b></li>
+              <li><div><strong>Guiones, Historias, Bio y Oferta 360</strong><span>Las cuatro herramientas de contenido, con créditos para probarlas</span></div><b>19,99 €</b></li>
+              <li><div><strong>Mapa, misiones y ranking</strong><span>Créditos por clase, retos, rachas y premios</span></div><b>6,00 €</b></li>
+            </ul>
+            <p class="worth-total"><span>Valor total</span><b>249,99 €</b></p>
+            <p class="worth-note">Valoración orientativa de cada parte si se comprara por separado. Los créditos que ganas con el taller te permiten probar las herramientas; si quieres seguir, puedes comprar más en El Propulsor.</p>
+          </div>
+        </details>
+        <a class="btn" href="#oferta" data-buy data-track="comprar_oferta"><span data-cta-label>Acceder ahora · 97 €</span> <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="meta">Acceso inmediato · Actualizaciones de por vida · Pago seguro con Stripe</p>
+      </div>
     </div>
-    <div class="prices">
-      <article class="price-card" data-tier="preventa">
-        <span class="status" data-status>Acceso anticipado</span>
-        <h3>Acceso anticipado</h3>
-        <p class="when">Hasta el 22 de noviembre</p>
-        <div class="price-row"><span class="price-now">48,50 €</span><s class="price-was"><span class="sr-only">Precio final: </span>97 €</s></div>
-        <span class="save">Ahorras 48,50 €</span>
-        <ul>
-          <li>Taller completo</li>
-          <li class="bonus-line">BONUS: directo de dudas con nosotras</li>
-        </ul>
-        <p class="ended-note" data-ended-note hidden>Acceso anticipado finalizado. El bonus no se incluye en las compras actuales.</p>
-        <div class="card-cta"><a class="btn" href="#precio" data-buy data-track="comprar_tarjeta_preventa"><span data-cta-label>Acceso anticipado · 48,50 €</span></a></div>
-      </article>
-      <article class="price-card" data-tier="lanzamiento">
-        <span class="status" data-status>Próximamente</span>
-        <h3>Precio de lanzamiento</h3>
-        <p class="when">Del 23 de noviembre al 2 de diciembre</p>
-        <div class="price-row"><span class="price-now">67 €</span><s class="price-was"><span class="sr-only">Precio final: </span>97 €</s></div>
-        <span class="save">Ahorras 30 €</span>
-        <ul>
-          <li>Taller completo</li>
-          <li class="bonus-line">BONUS: acceso gratis a El Propulsor 2.0</li>
-        </ul>
-        <div class="card-cta"><a class="btn" href="#precio" data-buy data-track="comprar_tarjeta_lanzamiento"><span data-cta-label>Precio de lanzamiento · 67 €</span></a></div>
-      </article>
-      <article class="price-card" data-tier="final">
-        <span class="status" data-status>Próximamente</span>
-        <h3>Precio final</h3>
-        <p class="when">Desde el 3 de diciembre</p>
-        <div class="price-row"><span class="price-now">97 €</span></div>
-        <ul>
-          <li>Taller completo</li>
-          <li>Acceso gratis a El Propulsor 2.0</li>
-        </ul>
-        <div class="card-cta"><a class="btn" href="#precio" data-buy data-track="comprar_tarjeta_final"><span data-cta-label>Acceder · 97 €</span></a></div>
-      </article>
-    </div>
-    <p class="prices-note">Mismo taller en los tres casos. El directo de dudas es exclusivo del acceso anticipado. IVA incluido.</p>
   </div>
 </section>
 
-<!-- FAQ -->
-<section aria-labelledby="faq-t">
+<!-- 18 · TEMARIO COMPLETO -->
+<section aria-labelledby="temario-t" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Preguntas frecuentes</span>
-      <h2 id="faq-t">Dudas rápidas.</h2>
+    <div class="head reveal">
+      <span class="eyebrow">Temario completo</span>
+      <h2 id="temario-t">Clase a clase.</h2>
     </div>
+    <div class="syl reveal">
+      <details class="mod" open><summary>Módulo 1 · Prepara tu editor<small>4 lecciones · 15 min</small><span class="pm" aria-hidden="true">+</span></summary>
+        <ol>
+          <li><b>1</b><div><strong>Bienvenid@ a bordo</strong><span>Qué vas a conseguir en este taller</span></div><em>2 min</em></li>
+          <li><b>2</b><div><strong>Descarga Claude Code</strong><span>Tu nave de trabajo, lista para despegar</span></div><em>3 min</em></li>
+          <li><b>3</b><div><strong>Prepara el terreno</strong><span>Ordena tus carpetas antes de empezar</span></div><em>4 min</em></li>
+          <li><b>4</b><div><strong>Configura tu editor</strong><span>Convierte Claude Code en tu editor de vídeo</span></div><em>6 min</em></li>
+        </ol></details>
+      <details class="mod"><summary>Módulo 2 · Edición premium con IA<small>2 lecciones · 38 min</small><span class="pm" aria-hidden="true">+</span></summary>
+        <ol>
+          <li><b>5</b><div><strong>Tu primer vídeo</strong><span>Misión de prueba: edita con Claude</span></div><em>18 min</em></li>
+          <li><b>6</b><div><strong>Edición avanzada con Claude</strong><span>Efectos e imágenes con IA</span></div><em>20 min</em></li>
+        </ol></details>
+      <details class="mod"><summary>Módulo 3 · Reels animados y motion graphics con IA<small>1 lección · 13 min</small><span class="pm" aria-hidden="true">+</span></summary>
+        <ol><li><b>7</b><div><strong>Reels animados con Claude</strong><span>Crea tus primeras animaciones</span></div><em>13 min</em></li></ol></details>
+      <details class="mod"><summary>Módulo 4 · Conecta más herramientas a tu Claude<small>1 lección · 19 min</small><span class="pm" aria-hidden="true">+</span></summary>
+        <ol><li><b>8</b><div><strong>Conexiones extra</strong><span>Conecta más herramientas a tu Claude</span></div><em>19 min</em></li></ol></details>
+      <details class="mod"><summary>Módulo 5 · Carruseles con IA<small>4 lecciones · 26 min</small><span class="pm" aria-hidden="true">+</span></summary>
+        <ol>
+          <li><b>9</b><div><strong>3 formas de crear carruseles con IA</strong></div><em>3 min</em></li>
+          <li><b>10</b><div><strong>Carruseles creativos con ChatGPT</strong></div><em>7 min</em></li>
+          <li><b>11</b><div><strong>Carruseles de texto con Claude</strong></div><em>7 min</em></li>
+          <li><b>12</b><div><strong>Carruseles con tus fotos con Claude</strong></div><em>9 min</em></li>
+        </ol></details>
+      <details class="mod"><summary>Bonus · Diseño final con Canva<small>1 lección · 4 min</small><span class="pm" aria-hidden="true">+</span></summary>
+        <ol><li><b>13</b><div><strong>Bonus: afina el diseño con Canva</strong><span>El toque final para tus piezas</span></div><em>4 min</em></li></ol></details>
+    </div>
+  </div>
+</section>
+
+<!-- 19 · PREGUNTAS FRECUENTES -->
+<section id="faq" aria-labelledby="faq-t" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Preguntas frecuentes</span><h2 id="faq-t">Dudas rápidas.</h2></div>
     <div class="faq">
-      <details><summary data-track="faq_cuando_empiezo">¿Cuándo empiezo?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">En cuanto compres. Tras la compra recibirás un email para crear tu usuario y contraseña y entrar en la plataforma, donde tienes todas las clases para verlas a tu ritmo.</p></details>
-      <details><summary data-track="faq_saber_ia">¿Necesito saber de IA?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">No. Empezamos desde el principio. Solo necesitas manejarte con herramientas digitales básicas y tener ganas de practicar.</p></details>
-      <details><summary data-track="faq_en_directo">¿Las clases son en directo?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">No, son grabadas para que las veas a tu ritmo. El directo de dudas es el bonus del acceso anticipado y tendrá grabación.</p></details>
-      <details><summary data-track="faq_duracion">¿Cuánto dura el acceso?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Es de por vida, e incluye las actualizaciones que vayamos añadiendo al taller.</p></details>
-      <details><summary data-track="faq_herramientas">¿Están incluidas las herramientas?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">No. Usamos ChatGPT, Claude, Canva, ElevenLabs, Edits y CapCut. Si necesitas un plan de pago, se contrata aparte.</p></details>
-      <details><summary data-track="faq_pago_unico">¿Es un pago único?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Sí, con IVA incluido. No es una suscripción.</p></details>
+      <details><summary data-track="faq_saber_editar">¿Necesito saber editar?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">No. Empezamos desde cero y te lo explicamos clic a clic. Te damos nuestras skills ya hechas y tú le dices a Claude, con tus palabras, cómo quieres el vídeo.</p></details>
+      <details><summary data-track="faq_que_necesito">¿Qué necesito?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Un ordenador (Mac o Windows) y una cuenta de Claude con plan de pago, porque Claude Code lo necesita; el Pro cuesta unos 20 $/mes y con él basta, sin otras suscripciones de IA. Edits y CapCut tienen versión gratuita. Las demás herramientas que usamos (ChatGPT, Canva, ElevenLabs) no están incluidas: si necesitas un plan de pago, se contrata aparte.</p></details>
+      <details><summary data-track="faq_pago_unico">¿Es pago único?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Sí, con IVA incluido. El taller no es una suscripción.</p></details>
+      <details><summary data-track="faq_duracion">¿Cuánto dura el acceso?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Es de por vida, e incluye las clases nuevas que vayamos sumando.</p></details>
+      <details><summary data-track="faq_en_directo">¿Clases en directo o grabadas?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Grabadas, para que las veas a tu ritmo y cuando quieras.</p></details>
+      <details><summary data-track="faq_propulsor">¿Qué es El Propulsor?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Es nuestra plataforma, donde viven las clases. Cada clase que terminas te da créditos para usar sus herramientas: aprendes y, a la vez, creas. Va incluido gratis con el taller: los créditos que ganas con las clases te alcanzan para probar las herramientas y decidir si quieres seguir a bordo comprando más. <a href="https://elpropulsor.laschicasdeisart.com" target="_blank" rel="noopener" data-track="faq_propulsor_web">Descubre qué es →</a></p></details>
+      <details><summary data-track="faq_movil">¿Sirve desde el móvil?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Para editar con Claude Code necesitas un ordenador. El móvil te sirve para grabar tus vídeos.</p></details>
       <details><summary data-track="faq_devoluciones">¿Hay devoluciones?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">No. Al tratarse de contenido digital no se devuelve el importe una vez realizada la compra, salvo cobro duplicado o que no pudiéramos impartir el taller. Lo tienes todo en las <a href="condiciones/" data-track="faq_condiciones">condiciones de compra</a>.</p></details>
+      <details><summary data-track="faq_atasco">¿Y si me atasco?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Escríbenos a <a href="mailto:laschicasdeisart@gmail.com">laschicasdeisart@gmail.com</a> y te echamos una mano.</p></details>
     </div>
   </div>
 </section>
 
-<!-- CIERRE -->
-<section class="dark closing" aria-labelledby="cierre-t">
+<!-- 20 · BOTÓN FINAL -->
+<section class="closing" aria-labelledby="cierre-t">
   <div class="wrap">
-    <h2 id="cierre-t" class="reveal">Dale a tu próxima idea más posibilidades.</h2>
-    <p class="lead reveal">Carruseles, vídeos y animaciones con IA, con un proceso que puedas repetir.</p>
+    <h2 id="cierre-t" class="reveal">Deja de editar a mano. <span class="grad">Dirige a la IA.</span></h2>
+    <p class="lead reveal">Edición con IA, sin conocimientos técnicos. Pago único, acceso de por vida.</p>
     <div class="cta-row reveal">
-      <a class="btn" href="#precio" data-buy data-track="comprar_cierre"><span data-cta-label>Acceso anticipado · 48,50 €</span> <span class="arrow" aria-hidden="true">→</span></a>
-      <p class="buy-meta" data-close-meta>IVA incluido · Pago único · Acceso de por vida</p>
+      <a class="btn" href="#oferta" data-buy data-track="comprar_cierre"><span data-cta-label>Acceder ahora · 97 €</span> <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="meta">IVA incluido · Pago único · Acceso de por vida</p>
     </div>
   </div>
 </section>
@@ -687,122 +790,27 @@ html[data-phase="preventa"] .promo-pill[data-show~="preventa"] { display: flex !
 </div>
 
 <div class="sticky-buy" id="sticky-buy" aria-hidden="true">
-  <div class="info"><strong data-sticky-price>48,50 €</strong><s data-sticky-was>97 €</s><span data-sticky-tier>Acceso anticipado + bonus</span></div>
-  <a class="btn" href="#precio" data-buy data-track="comprar_barra_movil" tabindex="-1"><span data-sticky-label>Acceso anticipado</span></a>
+  <div class="info"><strong>97 €</strong><span>Pago único · acceso de por vida</span></div>
+  <a class="btn" href="#oferta" data-buy data-track="comprar_barra_movil" tabindex="-1"><span>Acceder ahora</span></a>
 </div>
 
 <script>
 (() => {
   'use strict';
-  /* ===== Configuración =====
-     Enlaces de pago de Stripe, uno por tramo. Cuando un tramo termine,
-     desactivad también su enlace en Stripe (Payment Links → Desactivar). */
-  const PAYMENT_LINKS = {
-    preventa: 'https://buy.stripe.com/3cIaEW1H1aNWajOfbp2ZO00',
-    lanzamiento: 'https://buy.stripe.com/00weVcbhB1dm2Rmgft2ZO01',
-    final: 'https://buy.stripe.com/7sY6oGfxR2hqbnSd3h2ZO02',
-  };
-  // Fechas en hora peninsular (UTC+1 en noviembre y diciembre).
-  const TIERS = [
-    { id: 'preventa', amount: 4850, from: '2026-11-11T00:00:00+01:00', until: '2026-11-23T00:00:00+01:00' },
-    { id: 'lanzamiento', amount: 6700, from: '2026-11-23T00:00:00+01:00', until: '2026-12-03T00:00:00+01:00' },
-    { id: 'final', amount: 9700, from: '2026-12-03T00:00:00+01:00', until: null },
-  ];
-  const FINAL = 9700;
-  const OPENS = Date.parse('2026-12-03T11:00:00+01:00');
-
-  const euro = (c) => (c % 100 === 0 ? String(c / 100) : (c / 100).toFixed(2).replace('.', ',')) + ' €';
+  /* El taller ya está en su precio final: un solo enlace de Stripe. Si cambia el precio o el enlace,
+     hay que actualizar también `tramos` en src/lib/cursos.ts de el-propulsor (si no, no se da acceso). */
+  const PAYMENT_LINK = 'https://buy.stripe.com/7sY6oGfxR2hqbnSd3h2ZO02';
+  const AMOUNT = 97;
   const root = document.documentElement;
   const $$ = (s) => document.querySelectorAll(s);
-  const set = (s, fn) => $$(s).forEach(fn);
 
-  function phaseAt(now) {
-    const cur = TIERS.find((t) => now >= Date.parse(t.from) && (!t.until || now < Date.parse(t.until)));
-    const phase = !cur ? 'cerrado' : cur.id !== 'final' ? cur.id : now < OPENS ? 'final_antes_apertura' : 'final_abierto';
-    return { cur, phase };
-  }
+  $$('[data-buy]').forEach((a) => {
+    const u = new URL(PAYMENT_LINK);
+    u.searchParams.set('client_reference_id', 'tallerIA_final');
+    a.href = u.toString();
+  });
 
-  let current = null; // tramo vigente, para la medición
-  function render(now) {
-    const { cur, phase } = phaseAt(now);
-    current = cur;
-    root.dataset.phase = phase;
-    const link = cur ? PAYMENT_LINKS[cur.id] : null;
-    const label = !cur ? 'Disponible el 11 de noviembre'
-      : phase === 'preventa' ? `Acceso anticipado · ${euro(cur.amount)}`
-      : phase === 'lanzamiento' ? `Precio de lanzamiento · ${euro(cur.amount)}`
-      : phase === 'final_antes_apertura' ? `Comprar · ${euro(cur.amount)}`
-      : `Acceder · ${euro(cur.amount)}`;
-
-    set('[data-buy]', (a) => {
-      if (link) {
-        const u = new URL(link);
-        u.searchParams.set('client_reference_id', `tallerIA_${cur.id}`);
-        a.href = u.toString();
-        a.removeAttribute('aria-disabled');
-      } else {
-        a.href = '#precio';
-        a.setAttribute('aria-disabled', 'true');
-      }
-    });
-    set('[data-cta-label]', (l) => { l.textContent = link ? label : (cur ? 'Disponible en breve' : label); });
-    set('[data-cta-short]', (a) => { a.textContent = cur && cur.amount < FINAL ? 'Ver oferta' : 'Ver precio'; });
-
-    // Tarjeta de oferta del hero
-    if (cur) {
-      const saving = FINAL - cur.amount;
-      const q = (s) => document.querySelector(s);
-      q('[data-price-now]').textContent = euro(cur.amount);
-      q('[data-price-was]').hidden = saving <= 0;
-      q('[data-save]').hidden = saving <= 0;
-      q('[data-save]').textContent = `Ahorras ${euro(saving)} (−${Math.round((saving / FINAL) * 100)} %)`;
-      q('[data-offer-tag]').lastChild.textContent = { preventa: 'Acceso anticipado', lanzamiento: 'Precio de lanzamiento', final: 'Precio final' }[cur.id];
-      q('[data-price-why]').textContent = saving > 0
-        ? `Descuento por ${cur.id === 'preventa' ? 'acceso anticipado' : 'lanzamiento'}. Desde el 3 de diciembre el precio será de 97 €.`
-        : (phase === 'final_antes_apertura' ? 'Las clases se abren hoy a las 11:00 (hora peninsular).' : 'Las clases ya están disponibles.');
-      const days = cur.until ? Math.ceil((Date.parse(cur.until) - now) / 86400000) : 0;
-      const end = { preventa: '22 de noviembre', lanzamiento: '2 de diciembre' }[cur.id];
-      q('[data-deadline]').innerHTML = end ? `Hasta el <b>${end}</b> a las 23:59 · ${days <= 1 ? '<b>último día</b>' : `quedan <b>${days} días</b>`}` : '';
-      q('[data-sticky-price]').textContent = euro(cur.amount);
-      q('[data-sticky-was]').hidden = saving <= 0;
-      q('[data-sticky-tier]').textContent = { preventa: 'Acceso anticipado + bonus', lanzamiento: 'Precio de lanzamiento + El Propulsor 2.0', final: 'Acceso de por vida' }[cur.id];
-      q('[data-sticky-label]').textContent = link ? (cur.id === 'preventa' ? 'Acceso anticipado' : 'Comprar') : 'En breve';
-    }
-
-    const statusText = { vigente: 'Precio actual', finalizado: 'Finalizado', proximo: 'Próximamente' };
-    TIERS.forEach((t) => {
-      const card = document.querySelector(`.price-card[data-tier="${t.id}"]`);
-      const st = !cur ? 'proximo' : t.id === cur.id ? 'vigente' : Date.parse(t.from) > now ? 'proximo' : 'finalizado';
-      card.classList.toggle('current', st === 'vigente');
-      card.classList.toggle('past', st === 'finalizado');
-      card.querySelector('[data-status]').textContent = statusText[st];
-      const ended = card.querySelector('[data-ended-note]');
-      if (ended) ended.hidden = st !== 'finalizado';
-      if (st === 'vigente') card.setAttribute('aria-current', 'true'); else card.removeAttribute('aria-current');
-    });
-  }
-
-  // Hora fiable: la del servidor (cabecera Date de GitHub Pages), no la del dispositivo.
-  // En local se puede simular con ?now=2026-11-25T12:00:00%2B01:00
-  async function serverNow() {
-    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-    const sim = local && new URLSearchParams(location.search).get('now');
-    if (sim && !Number.isNaN(Date.parse(sim))) return Date.parse(sim);
-    try {
-      const t0 = Date.now();
-      const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' });
-      const d = Date.parse(r.headers.get('date'));
-      if (!Number.isNaN(d)) return d + (Date.now() - t0) / 2;
-    } catch {}
-    return Date.now();
-  }
-
-  let offset = 0;
-  render(Date.now());
-  serverNow().then((t) => { offset = t - Date.now(); render(t); });
-  setInterval(() => render(Date.now() + offset), 60000);
-
-  // Ejemplos de Instagram: se cargan solo al pulsar (Instagram puede usar cookies).
+  // Instagram: se carga solo al pulsar (puede usar cookies).
   const loadIg = (box) => {
     if (!box || box.querySelector('iframe')) return;
     const f = document.createElement('iframe');
@@ -816,38 +824,65 @@ html[data-phase="preventa"] .promo-pill[data-show~="preventa"] { display: flex !
     box.querySelectorAll('img, .ig-play, .ig-badge').forEach((el) => el.remove());
     window.scrollTo({ top: y, behavior: 'instant' });
   };
-  $$('.ig-play').forEach((b) => b.addEventListener('click', () => loadIg(b.closest('.ig'))));
+  $$('.example .ig-play').forEach((b) => b.addEventListener('click', () => loadIg(b.closest('.ig'))));
 
-  // Cabecera y barra móvil
+  // Carrusel de ejemplos: arranca solo y en silencio; el sonido solo si la persona lo pide. Suena/se mueve solo el que se ve.
+  const rail = document.querySelector('.slides');
+  const slides = [...rail.children];
+  const clips = slides.map((sl) => sl.querySelector('video'));
+  const dots = [...document.querySelectorAll('.dots button')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let active = 0, onScreen = true;
+  const sync = () => clips.forEach((v, i) => {
+    if (i === active && onScreen && !reduce) v.play().catch(() => {});
+    else { v.pause(); if (i !== active) { v.muted = true; v.currentTime = 0; } }
+    slides[i].querySelector('.sound').textContent = v.muted ? 'Activar sonido' : 'Silenciar';
+  });
+  const go = (i) => rail.scrollTo({ left: ((i + slides.length) % slides.length) * rail.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+  document.querySelector('.vsl-nav.prev').addEventListener('click', () => go(active - 1));
+  document.querySelector('.vsl-nav.next').addEventListener('click', () => go(active + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  slides.forEach((sl, i) => sl.querySelector('.sound').addEventListener('click', () => { clips[i].muted = !clips[i].muted; sync(); }));
+  if (reduce) clips.forEach((v) => { v.controls = true; });
+  if ('IntersectionObserver' in window) {
+    const pick = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      active = slides.indexOf(e.target);
+      dots.forEach((d, j) => d.setAttribute('aria-current', String(j === active)));
+      document.getElementById('vsl-ig').href = e.target.dataset.igUrl;
+      sync();
+    }), { root: rail, threshold: .6 });
+    slides.forEach((sl) => pick.observe(sl));
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(rail);
+  } else { sync(); }
+
+  // Cabecera, barra móvil y aparición
   const top = document.getElementById('top');
   const sticky = document.getElementById('sticky-buy');
-  let heroVisible = true, precioVisible = false;
+  let heroVisible = true, ofertaVisible = false;
   const updateSticky = () => {
-    const show = !heroVisible && !precioVisible && root.dataset.phase !== 'cerrado';
+    const show = !heroVisible && !ofertaVisible;
     sticky.classList.toggle('show', show);
     sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
     sticky.querySelector('[data-buy]').tabIndex = show ? 0 : -1;
   };
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; top.classList.toggle('scrolled', !e.isIntersecting); updateSticky(); }, { rootMargin: '-80px 0px 0px 0px' }).observe(document.querySelector('.offer'));
-    new IntersectionObserver(([e]) => { precioVisible = e.isIntersecting; updateSticky(); }).observe(document.getElementById('precio'));
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; top.classList.toggle('scrolled', !e.isIntersecting); updateSticky(); }, { rootMargin: '-80px 0px 0px 0px' }).observe(document.querySelector('.hero .btn'));
+    new IntersectionObserver(([e]) => { ofertaVisible = e.isIntersecting; updateSticky(); }).observe(document.getElementById('oferta'));
     const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     $$('.reveal').forEach((el) => io.observe(el));
   } else {
     $$('.reveal').forEach((el) => el.classList.add('in'));
   }
 
-  /* ===== Medición =====
-     Microsoft Clarity (visitas, mapas de calor, grabaciones) y Píxel de Meta (anuncios),
-     los mismos que en /lavueltaalcole. Solo se cargan si la persona acepta las cookies;
-     la preferencia se guarda en 'cookie-consent' y vale para todo laschicasdeisart.com.
-     Cada botón lleva data-track="nombre": en Clarity aparece como evento personalizado. */
+  /* ===== Medición (igual que la landing actual) =====
+     Microsoft Clarity y Píxel de Meta, solo si se aceptan las cookies ('cookie-consent'). */
   const CLARITY_ID = 'ykc9vrnes0';
   const PIXEL_ID = '1788439929006625';
   const CONSENT_KEY = 'cookie-consent';
   const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const getConsent = () => { try { return localStorage.getItem(CONSENT_KEY); } catch { return null; } };
-  const value = () => (current ? { value: current.amount / 100, currency: 'EUR' } : {});
+  const value = { value: AMOUNT, currency: 'EUR' };
   let measuring = false;
 
   function startMeasuring() {
@@ -860,17 +895,17 @@ html[data-phase="preventa"] .promo-pill[data-show~="preventa"] { display: flex !
     /* eslint-enable */
     window.fbq('init', PIXEL_ID);
     window.fbq('track', 'PageView');
-    window.fbq('track', 'ViewContent', { content_name: 'Taller IA', ...value() });
+    window.fbq('track', 'ViewContent', { content_name: 'Taller IA', ...value });
     window.clarity('set', 'landing', 'tallerIA');
-    window.clarity('set', 'fase', root.dataset.phase);
+    window.clarity('set', 'fase', 'final_abierto');
   }
 
   function track(name, el) {
     if (!measuring) return;
-    const buy = el.matches('[data-buy]') && el.getAttribute('aria-disabled') !== 'true';
+    const buy = el.matches('[data-buy]');
     if (isLocal) { window.__track.push(buy ? `${name} + InitiateCheckout` : name); return; }
     window.clarity('event', name);
-    if (buy) window.fbq('track', 'InitiateCheckout', { content_name: 'Taller IA', ...value() });
+    if (buy) window.fbq('track', 'InitiateCheckout', { content_name: 'Taller IA', ...value });
   }
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-track]');
