@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edita tus vídeos con IA sin conocimientos técnicos · Taller de Las Chicas de IsART</title>
-<meta name="description" content="Aprende a editar reels con Claude: cortes, subtítulos, efectos y motion graphics, sin programas complicados ni suscripciones de 50 $ al mes. Pago único, acceso de por vida.">
+<title>Edita tus reels con IA jugando dentro de nuestra nave · Taller de Las Chicas de IsART</title>
+<meta name="description" content="Taller de edición con IA dentro de El Propulsor: 13 clases paso a paso, misiones, créditos y ranking. 97 €, pago único, IVA incluido y acceso de por vida.">
 <link rel="canonical" href="https://laschicasdeisart.com/tallerIA/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Las Chicas de IsART">
 <meta property="og:url" content="https://laschicasdeisart.com/tallerIA/">
-<meta property="og:title" content="Edita tus vídeos con IA como un profesional, aunque nunca hayas editado">
-<meta property="og:description" content="Taller de Las Chicas de IsART: edición con IA, sin conocimientos técnicos. Pago único, acceso de por vida y El Propulsor 2.0 de regalo.">
+<meta property="og:title" content="Edita tus reels con IA jugando dentro de nuestra nave">
+<meta property="og:description" content="Taller de edición con IA dentro de El Propulsor: 13 clases paso a paso, misiones, créditos y ranking. 97 €, pago único, IVA incluido y acceso de por vida.">
 <meta property="og:image" content="https://laschicasdeisart.com/tallerIA/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0f">
@@ -94,11 +94,6 @@ p { text-wrap: pretty; }
 .meta { font-size: .86rem; color: var(--mut); margin-top: 12px; }
 
 /* ---------- Barra superior y cabecera ---------- */
-.bar { position: relative; z-index: 45; background: linear-gradient(90deg, rgba(34,211,238,.18), rgba(168,85,247,.22)); border-bottom: 1px solid var(--line); }
-.bar .wrap { display: flex; align-items: center; justify-content: center; gap: 8px 16px; flex-wrap: wrap; padding-top: 9px; padding-bottom: 9px; font-size: .84rem; font-weight: 600; text-align: center; }
-.bar b { color: var(--gold); letter-spacing: .1em; }
-.bar img { width: 22px; height: 22px; object-fit: contain; }
-.bar a { color: var(--cyan); font-weight: 800; text-decoration: none; white-space: nowrap; }
 .top { position: sticky; top: 0; z-index: 40; background: rgba(10,10,15,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s; }
 .top.scrolled { border-color: var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
@@ -109,26 +104,49 @@ p { text-wrap: pretty; }
 @media (max-width: 360px) { .brand { font-size: .8rem; } .top .btn.small { padding: 0 10px; font-size: .78rem; } }
 
 /* ---------- Hero ---------- */
-.hero { padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(40px, 6vw, 70px); }
-.hero .wrap { display: grid; gap: 36px; align-items: center; }
-@media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.15fr .85fr; gap: 56px; } }
-.hero h1 { margin-bottom: 20px; }
-.hero .lead { margin-bottom: 28px; }
+.hero { padding-top: clamp(16px, 4vw, 56px); padding-bottom: clamp(32px, 6vw, 64px); }
+.hero .wrap { display: grid; gap: 14px; grid-template-areas: "top" "buy" "map" "more"; }
+.h-more { grid-area: more; }
+.h-top { grid-area: top; }
+.hero .eyebrow { margin-bottom: 8px; font-size: .64rem; letter-spacing: .08em; }
+.hero h1 { font-size: clamp(1.75rem, 7.8vw, 3.5rem); line-height: 1.04; margin-bottom: 10px; }
+.hero .lead { font-size: .96rem; line-height: 1.45; }
 .hero .lead b { color: #fff; }
-.proof { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: .92rem; font-weight: 600; }
+.h-map { grid-area: map; position: relative; display: block; border-radius: 14px; overflow: hidden; border: 1px solid rgba(34,211,238,.45); box-shadow: 0 0 40px rgba(34,211,238,.25); }
+.h-map img { display: block; width: 100%; height: auto; }
+.h-map span { position: absolute; right: 8px; bottom: 8px; padding: 5px 10px; border-radius: 999px; background: rgba(10,15,30,.85); border: 1px solid rgba(34,211,238,.45); font-size: .72rem; font-weight: 700; color: var(--cyan); }
+.h-buy { grid-area: buy; }
+.h-buy .btn { width: 100%; }
+.h-price { margin-top: 10px; font-size: .86rem; color: var(--mut); text-align: center; }
+.h-price b { color: #fff; font-size: 1.35rem; font-weight: 900; letter-spacing: -.04em; margin-right: 4px; }
+.proof { margin-top: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; font-size: .88rem; font-weight: 600; }
 .stars { color: var(--gold); letter-spacing: .12em; }
 .price-line { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
 .price-line span { font-size: .95rem; color: var(--mut); }
 .price-line .price-now { font-size: clamp(2.6rem, 7vw, 3.4rem); font-weight: 900; letter-spacing: -.05em; line-height: 1; color: #fff; }
-.price-note { margin-top: 8px; font-size: .9rem; color: var(--mut); max-width: 52ch; }
+.price-note { margin-top: 8px; font-size: .86rem; color: var(--mut); text-align: center; }
 .price-note b { color: #fff; }
 .price-note a { color: var(--cyan); font-weight: 700; text-underline-offset: 3px; }
-.hero-art { position: relative; display: grid; place-items: center; }
-.hero-art img.isla { width: min(100%, 460px); animation: float 7s ease-in-out infinite; filter: drop-shadow(0 0 60px rgba(34,211,238,.35)); }
-.hero-art .chip-float { display: flex; align-items: center; gap: 8px; position: absolute; padding: 8px 14px; border-radius: 12px; background: rgba(10,15,30,.78); border: 1px solid rgba(34,211,238,.35); backdrop-filter: blur(10px); font-size: .82rem; font-weight: 700; letter-spacing: -.02em; }
-.hero-art .chip-float img { width: 28px; height: 28px; object-fit: contain; }
-.hero-art .c1 { top: 4%; left: 0; } .hero-art .c2 { bottom: 12%; right: 0; } .hero-art .c3 { bottom: 2%; left: 8%; }
-@media (max-width: 959px) { .hero-art { display: none; } }
+@media (min-width: 960px) {
+  .hero .wrap { grid-template-columns: .9fr 1.1fr; grid-template-areas: "top map" "buy map" "more map"; column-gap: 48px; row-gap: 24px; align-items: center; }
+  .hero .eyebrow { font-size: .76rem; margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(2.6rem, 3.9vw, 3.5rem); margin-bottom: 18px; }
+  .hero .lead { font-size: 1.12rem; }
+  .h-buy .btn { width: auto; }
+  .h-price, .price-note { text-align: left; }
+  .proof { justify-content: flex-start; }
+}
+
+/* ---------- Botones intermedios y comparativa ---------- */
+.cta-mid { margin-top: 34px; text-align: center; }
+.cta-mid .btn { width: 100%; max-width: 420px; }
+.cmp { display: grid; gap: 14px; }
+@media (min-width: 820px) { .cmp { grid-template-columns: repeat(3, 1fr); } }
+.cmp article { padding: 22px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.cmp article.yes { background: linear-gradient(135deg, rgba(34,211,238,.16), rgba(168,85,247,.18)); border-color: rgba(34,211,238,.5); }
+.cmp h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.cmp .big-n { display: block; font-size: 2.4rem; font-weight: 900; letter-spacing: -.05em; line-height: 1.1; margin-bottom: 8px; }
+.cmp p { color: var(--mut); font-size: .95rem; line-height: 1.55; }
 
 /* ---------- VSL ---------- */
 .vsl { padding-top: 0; }
@@ -235,6 +253,7 @@ p { text-wrap: pretty; }
 @media (min-width: 900px) { .nums { grid-template-columns: repeat(4, 1fr); } }
 .num { text-align: center; padding: 22px 10px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
 .num b { display: block; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900; letter-spacing: -.05em; line-height: 1; background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.num b.word { font-size: clamp(1.3rem, 5.4vw, 1.9rem); padding: .35em 0; }
 .num span { display: block; margin-top: 8px; font-size: .86rem; color: var(--mut); line-height: 1.3; }
 
 /* ---------- Bloque grande ---------- */
@@ -348,6 +367,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 .cookies a { color: var(--cyan); }
 .cookies-actions { display: flex; gap: 8px; }
 .cookies .btn { min-height: 44px; padding: 0 20px; font-size: .95rem; animation: none; }
+@media (max-width: 520px) { .cookies { padding: 10px 12px; gap: 8px; } .cookies p { flex-basis: auto; font-size: .76rem; line-height: 1.35; } .cookies .btn { min-height: 40px; font-size: .85rem; } }
 
 
 /* Mapa interactivo de El Propulsor (ordenador + móvil) */
@@ -407,7 +427,6 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 <div class="fondo" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <!-- 1 · BARRA SUPERIOR -->
-<div class="bar"><div class="wrap"><img src="img/propulsor/diamante.png" alt="" width="22" height="22"><b>BONUS ACTUAL</b><span>Acceso gratis a El Propulsor 2.0 con tu taller</span><a href="#oferta" data-track="barra_entrar_hoy">ENTRAR HOY →</a></div></div>
 
 <header class="top" id="top">
   <div class="wrap">
@@ -424,20 +443,22 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 <!-- 2 · PRIMERA PANTALLA -->
 <section class="hero">
   <div class="wrap">
-    <div>
-      <span class="eyebrow">Edición con IA · sin conocimientos técnicos</span>
-      <h1><span class="grad">Edita tus vídeos con IA como un profesional</span>, aunque nunca hayas editado.</h1>
-      <p class="lead">Aprende a editar reels con Claude (cortes, subtítulos, efectos y motion graphics) <b>sin programas complicados ni suscripciones de 50 $ al mes</b>. Y además: reels animados y carruseles con IA. Te damos nuestras skills y todo lo que necesitas para poner nuestro sistema a funcionar para ti.</p>
-      <a class="btn" href="#oferta" data-buy data-track="comprar_hero"><span data-cta-label>Acceder ahora · pago único</span> <span class="arrow" aria-hidden="true">→</span></a>
-      <p class="proof"><span class="stars" aria-hidden="true">★★★★★</span><span>5,0 · 44 valoraciones de alumnas</span></p>
-      <div class="price-line"><span class="price-now">97 €</span><span>pago único, de por vida · IVA incluido</span></div>
-      <p class="price-note">Valor de todo lo que incluye: <b>249,99 €</b>. <a href="#oferta" data-track="hero_ver_desglose">Ver el desglose</a></p>
+    <div class="h-top">
+      <span class="eyebrow">Taller de edición con IA · dentro de El Propulsor</span>
+      <h1>Edita tus reels con IA <span class="grad">jugando dentro de nuestra nave</span></h1>
+      <p class="lead">Te enseñamos a editar con Claude en <b>13 clases paso a paso</b>. Dentro completas <b>misiones</b>, ganas <b>créditos</b> y subes en el <b>ranking</b>.</p>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <img class="isla" src="img/propulsor/montaje-isla.png" width="700" height="520" alt="">
-      <span class="chip-float c1"><img src="img/propulsor/tijeras.png" alt="" width="28" height="28">Cortes y silencios</span>
-      <span class="chip-float c2"><img src="img/propulsor/typo.png" alt="" width="28" height="28">Subtítulos palabra a palabra</span>
-      <span class="chip-float c3"><img src="img/propulsor/magia.png" alt="" width="28" height="28">Motion graphics</span>
+    <a class="h-map" href="#dentro-t" data-track="hero_mapa">
+      <img src="img/propulsor/mapa-hero.webp" width="1240" height="610" alt="Mapa de El Propulsor: la nave central rodeada de islas con las herramientas y la Academia" fetchpriority="high">
+      <span>Explora la nave ↓</span>
+    </a>
+    <div class="h-buy">
+      <a class="btn" href="#oferta" data-buy data-track="comprar_hero"><span data-cta-label>Acceder ahora · 97 €</span> <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="h-price"><b>97 €</b> pago único · IVA incluido · de por vida</p>
+    </div>
+    <div class="h-more">
+      <p class="proof"><span class="stars" aria-hidden="true">★★★★★</span><span>5,0 · 44 valoraciones de alumnas</span></p>
+      <p class="price-note">Valor de todo lo que incluye: <b>249,99 €</b>. <a href="#oferta" data-track="hero_ver_desglose">Ver el desglose</a></p>
     </div>
   </div>
 </section>
@@ -447,7 +468,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   <div class="wrap">
     <div class="vsl-frame marco marco-oro reveal">
       <div class="vsl-screen">
-        <p class="vsl-title"><span class="grad">Esto lo ha editado Claude.</span> Yo solo le dije lo que quería.</p>
+        <p class="vsl-title"><span class="grad">Esto lo ha editado Claude.</span> Nosotras solo le dijimos lo que queríamos.</p>
         <button class="vsl-nav prev" type="button" aria-label="Ejemplo anterior" data-track="vsl_anterior">‹</button>
         <button class="vsl-nav next" type="button" aria-label="Ejemplo siguiente" data-track="vsl_siguiente">›</button>
         <div class="slides" tabindex="0" aria-label="Carrusel de ejemplos">
@@ -480,6 +501,10 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
     </div>
     <div class="dots" role="group" aria-label="Elegir ejemplo"><button type="button" aria-label="Ejemplo 1" aria-current="true"></button><button type="button" aria-label="Ejemplo 2"></button><button type="button" aria-label="Ejemplo 3"></button></div>
     <p class="vsl-cap">Vídeos editados 100 % con IA · <a id="vsl-ig" href="https://www.instagram.com/p/DgN0laURP-M/" target="_blank" rel="noopener" data-track="vsl_instagram">Ver este en Instagram ↗</a></p>
+    <div class="cta-mid">
+      <a class="btn" href="#oferta" data-buy data-track="comprar_videos"><span>Acceder ahora · 97 €</span> <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="meta">Pago único · IVA incluido · acceso de por vida</p>
+    </div>
   </div>
 </section>
 
@@ -496,8 +521,8 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <p class="pain"><img src="img/propulsor/suscripcion.png" width="56" height="56" alt="" loading="lazy">Cada semana sale una IA nueva con su suscripción de 40–50 $.</p>
       <p class="pain"><img src="img/propulsor/candado.png" width="56" height="56" alt="" loading="lazy">Si dejas de pagar, pierdes el acceso.</p>
     </div>
-    <p class="punch reveal"><span class="grad">No necesitas pagar 50 $ al mes en suscripciones de IA.</span></p>
-    <p class="note-small reveal">Con un único plan de Claude basta (el Pro cuesta unos 20 $/mes). Lo explicamos al detalle en las <a href="#faq" style="color:var(--cyan)">preguntas frecuentes</a>.</p>
+    <p class="punch reveal"><span class="grad">Solo necesitas una suscripción: Claude Pro, unos 20 $/mes.</span></p>
+    <p class="note-small reveal">Frente a los 50 $/mes que piden otras herramientas. Lo explicamos en las <a href="#faq" style="color:var(--cyan)">preguntas frecuentes</a>.</p>
   </div>
 </section>
 
@@ -566,6 +591,10 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
         <p>Haz que tu Claude trabaje con más apps y todavía haga más por ti.</p>
       </article>
     </div>
+    <div class="cta-mid">
+      <a class="btn" href="#oferta" data-buy data-track="comprar_programa"><span>Acceder ahora · 97 €</span> <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="meta">Pago único · IVA incluido · acceso de por vida</p>
+    </div>
   </div>
 </section>
 
@@ -624,7 +653,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
     <div class="head reveal">
       <span class="eyebrow">Así es por dentro</span>
       <h2 id="dentro-t">Esta es la nave. Toca y mira qué hay en cada isla.</h2>
-      <p class="lead">Es El Propulsor de verdad, el que usarás con el taller. Funciona en el ordenador y también en el móvil. Va incluido gratis.</p>
+      <p class="lead">Es El Propulsor de verdad: aquí ves las clases, completas misiones y creas. Funciona en el ordenador y en el móvil.</p>
     </div>
     <div class="stage reveal">
       <figure class="laptop">
@@ -683,19 +712,23 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
         <button type="button" class="chip" data-t="creditos" data-track="mapa_lista_creditos"><b>10</b>Tus créditos</button>
         <button type="button" class="chip" data-t="capsula" data-track="mapa_lista_capsula"><b>11</b>La Cápsula Creativa</button>
     </div>
-    <p class="note-small reveal">Las herramientas funcionan con créditos, y los que ganas al terminar el taller te alcanzan para probarlas y decidir si quieres quedarte a bordo comprando más. Quedarte es opcional.</p>
+    <p class="note-small reveal"><b>Con los créditos que ganas en el taller</b> puedes crear guiones y secuencias de historias, analizar tu bio, diseñar tu oferta y probar la Sala de Montaje o el Generador de Animaciones. Si más adelante quieres crear más, puedes comprar créditos: es opcional.</p>
+    <div class="cta-mid">
+      <a class="btn" href="#oferta" data-buy data-track="comprar_nave"><span>Acceder ahora · 97 €</span> <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="meta">Pago único · IVA incluido · acceso de por vida</p>
+    </div>
   </div>
 </section>
 
-<!-- 12 · LOS NÚMEROS (solo cifras reales). PENDIENTE: «antes y ahora» con cuánto tardáis en editar un reel (datos de Irene y María) -->
+<!-- 12 · LO QUE TE LLEVAS (solo cifras reales) -->
 <section aria-labelledby="nums-t" style="padding-top:0">
   <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Los números</span><h2 id="nums-t">El taller en números.</h2></div>
+    <div class="head reveal"><span class="eyebrow">Lo que te llevas</span><h2 id="nums-t">Un sistema para crear, dentro de una nave.</h2></div>
     <div class="nums reveal">
-      <div class="num"><b>13</b><span>clases grabadas</span></div>
-      <div class="num"><b>1 h 54</b><span>al grano, sin vueltas</span></div>
-      <div class="num"><b>15</b><span>recursos descargables</span></div>
-      <div class="num"><b>17</b><span>alumnas dentro</span></div>
+      <div class="num"><b>13</b><span>clases paso a paso</span></div>
+      <div class="num"><b>15</b><span>recursos incluidos: skills, prompts y checklists</span></div>
+      <div class="num"><b class="word">Misiones</b><span>con créditos, rachas y ranking en El Propulsor</span></div>
+      <div class="num"><b class="word">De por vida</b><span>tu acceso, con las clases nuevas que sumemos</span></div>
     </div>
   </div>
 </section>
@@ -722,21 +755,25 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </section>
 
-<!-- 15 · OPINIONES (reseñas reales de la plataforma, sin nombres, copiadas tal cual) -->
+<!-- 15 · OPINIONES (reseñas reales de la plataforma, con nombre de pila o de tripulante, copiadas tal cual) -->
 <section aria-labelledby="opi-t" style="padding-top:0">
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">Opiniones</span><h2 id="opi-t">Lo que dicen las alumnas.</h2></div>
     <div class="reviews">
-      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Me encanta que vayáis pasito a pasito ✨»</blockquote><cite>Alumna del taller</cite></figure>
-      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Yo lo estoy flipando un muchito. Esto tiene muy buena pinta…»</blockquote><cite>Alumna del taller</cite></figure>
-      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Me gusta ir empezando con cositas que sé hacer sin pelarme la cabeza… Gracias Irene por ir abriendo camino con tanto cariño ✨»</blockquote><cite>Alumna del taller</cite></figure>
-      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Un buen inicio para poder aprender desde la base…»</blockquote><cite>Alumna del taller</cite></figure>
-      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Voy a motivarme con eso de tener mi diseñador en la palma de la mano 💪»</blockquote><cite>Alumna del taller</cite></figure>
-      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Emocionada estoy!!! De ir aprendiendo de vuestra mano siempre ❤️»</blockquote><cite>Alumna del taller</cite></figure>
-      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Gracias chicas solo vosotras podíais hacer algo así ❤️»</blockquote><cite>Alumna del taller</cite></figure>
-      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Esto del orden me gusta porque no soy práctica…»</blockquote><cite>Alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Me encanta que vayáis pasito a pasito ✨»</blockquote><cite>Gamora · alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Yo lo estoy flipando un muchito. Esto tiene muy buena pinta…»</blockquote><cite>Esther · alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Me gusta ir empezando con cositas que sé hacer sin pelarme la cabeza… Gracias Irene por ir abriendo camino con tanto cariño ✨»</blockquote><cite>Ane · alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Un buen inicio para poder aprender desde la base…»</blockquote><cite>Helga · alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Fantástico animar a estar actualizados y sin miedo a la IA, aunque partas de cero.»</blockquote><cite>Trifulki · alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Emocionada estoy!!! De ir aprendiendo de vuestra mano siempre ❤️»</blockquote><cite>Miriam · alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Esto del orden me gusta porque no soy práctica…»</blockquote><cite>Zully · alumna del taller</cite></figure>
+      <figure class="review reveal"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Claude me fue indicando todo súper fácil… Sabe mucho la maquineta»</blockquote><cite>Cris · alumna del taller</cite></figure>
     </div>
     <p class="rev-note">Opiniones reales de alumnas, recogidas en la plataforma del taller.</p>
+    <div class="cta-mid">
+      <a class="btn" href="#oferta" data-buy data-track="comprar_opiniones"><span>Acceder ahora · 97 €</span> <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="meta">Pago único · IVA incluido · acceso de por vida</p>
+    </div>
   </div>
 </section>
 
@@ -753,38 +790,51 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </section>
 
+<!-- COMPARATIVA con la alternativa real. -->
+<section aria-labelledby="cmp-t" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Haz cuentas</span><h2 id="cmp-t">Lo que cuesta seguir como hasta ahora.</h2></div>
+    <div class="cmp reveal">
+      <article><h3>Editar a mano</h3><span class="big-n">2–3 horas</span><p>como mínimo, por cada reel. Y en el siguiente, vuelta a empezar.</p></article>
+      <article><h3>Pagar a alguien que edite</h3><span class="big-n">45–70 €</span><p>por cada reel con este nivel profesional. Lo vuelves a pagar cada vez.</p></article>
+      <article class="yes"><h3>El taller</h3><span class="big-n">97 €</span><p>una sola vez, IVA incluido y de por vida. Para editar necesitas además Claude Pro (unos 20 $/mes), tu única suscripción.</p></article>
+    </div>
+  </div>
+</section>
+
 <!-- 17 · LA OFERTA: valor de todo lo que incluye (249,99 €) frente al precio (97 €). Los valores por partida son una propuesta: confirmadlos antes de publicar -->
 <section id="oferta" aria-labelledby="oferta-t" style="padding-top:0">
   <div class="wrap">
     <div class="offer-box marco marco-oro reveal">
       <div class="offer-in">
         <span class="chapa">Pago único · acceso de por vida</span>
-        <h2 id="oferta-t">Taller de edición con IA</h2>
+        <h2 id="oferta-t">Taller de edición con IA dentro de El Propulsor</h2>
         <p class="worth">Valor de todo lo que incluye <b>249,99 €</b></p>
         <div class="price-line"><span class="today">Hoy</span><span class="price-now">97 €</span><span>IVA incluido</span></div>
         <details class="worth-box">
           <summary data-track="oferta_ver_desglose">Ver por qué vale 249,99 €<span class="pm" aria-hidden="true">+</span></summary>
           <div class="worth-body">
-            <h3>El taller</h3>
+            <h3>El Propulsor</h3>
             <ul>
-              <li><div><strong>13 clases en vídeo</strong><span>Paso a paso, de tu primer vídeo a los reels animados y los carruseles</span></div><b>119,00 €</b></li>
-              <li><div><strong>Prompts y skills</strong><span>Los que usamos nosotras, para que pongas nuestro sistema a funcionar en tu Claude</span></div><b>29,00 €</b></li>
-              <li><div><strong>Checklists</strong><span>Para revisar cada pieza antes de publicarla</span></div><b>9,00 €</b></li>
-              <li><div><strong>Clases nuevas de por vida</strong><span>Las que vayamos sumando, sin pagar más</span></div><b>19,00 €</b></li>
+              <li><div><strong>Mapa, misiones, créditos y ranking</strong><span>La nave donde haces el taller: retos, rachas, tu personaje y créditos por cada clase</span></div><b>69,00 €</b></li>
+              <li><div><strong>Sala de Montaje</strong><span>Sube lo que grabas y sale editado</span></div><b>35,00 €</b></li>
+              <li><div><strong>Generador de Animaciones</strong><span>Reels animados desde una idea</span></div><b>35,00 €</b></li>
+              <li><div><strong>Guiones, Historias, Bio y Oferta 360</strong><span>Las cuatro herramientas de contenido</span></div><b>25,99 €</b></li>
             </ul>
-            <h3>El Propulsor 2.0, gratis</h3>
+            <h3>Las clases y los recursos</h3>
             <ul>
-              <li><div><strong>Sala de Montaje</strong><span>Sube lo que grabas y sale editado. Con tus créditos la pruebas</span></div><b>24,00 €</b></li>
-              <li><div><strong>Generador de Animaciones</strong><span>Reels animados desde una idea. Con tus créditos la pruebas</span></div><b>24,00 €</b></li>
-              <li><div><strong>Guiones, Historias, Bio y Oferta 360</strong><span>Las cuatro herramientas de contenido, con créditos para probarlas</span></div><b>19,99 €</b></li>
-              <li><div><strong>Mapa, misiones y ranking</strong><span>Créditos por clase, retos, rachas y premios</span></div><b>6,00 €</b></li>
+              <li><div><strong>13 clases en vídeo</strong><span>Paso a paso, de tu primer vídeo a los reels animados y los carruseles</span></div><b>59,00 €</b></li>
+              <li><div><strong>Prompts y skills</strong><span>Los que usamos nosotras, para que pongas nuestro sistema a funcionar en tu Claude</span></div><b>15,00 €</b></li>
+              <li><div><strong>Checklists</strong><span>Para revisar cada pieza antes de publicarla</span></div><b>4,00 €</b></li>
+              <li><div><strong>Clases nuevas de por vida</strong><span>Las que vayamos sumando, sin pagar más</span></div><b>7,00 €</b></li>
             </ul>
             <p class="worth-total"><span>Valor total</span><b>249,99 €</b></p>
-            <p class="worth-note">Valoración orientativa de cada parte si se comprara por separado. Los créditos que ganas con el taller te permiten probar las herramientas; si quieres seguir, puedes comprar más en El Propulsor.</p>
+            <p class="worth-note">Valoración orientativa de cada parte si se comprara por separado. Con los créditos que ganas en el taller puedes probar las herramientas.</p>
           </div>
         </details>
         <a class="btn" href="#oferta" data-buy data-track="comprar_oferta"><span data-cta-label>Acceder ahora · 97 €</span> <span class="arrow" aria-hidden="true">→</span></a>
         <p class="meta">Acceso inmediato · Actualizaciones de por vida · Pago seguro con Stripe</p>
+        <p class="meta">Además necesitas Claude Pro (unos 20 $/mes): la única suscripción necesaria.</p>
       </div>
     </div>
   </div>
@@ -833,13 +883,13 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
     <div class="head reveal"><span class="eyebrow">Preguntas frecuentes</span><h2 id="faq-t">Dudas rápidas.</h2></div>
     <div class="faq">
       <details><summary data-track="faq_saber_editar">¿Necesito saber editar?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">No. Empezamos desde cero y te lo explicamos clic a clic. Te damos nuestras skills ya hechas y tú le dices a Claude, con tus palabras, cómo quieres el vídeo.</p></details>
-      <details><summary data-track="faq_que_necesito">¿Qué necesito?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Un ordenador (Mac o Windows) y una cuenta de Claude con plan de pago, porque Claude Code lo necesita; el Pro cuesta unos 20 $/mes y con él basta, sin otras suscripciones de IA. Edits y CapCut tienen versión gratuita. Las demás herramientas que usamos (ChatGPT, Canva, ElevenLabs) no están incluidas: si necesitas un plan de pago, se contrata aparte.</p></details>
+      <details><summary data-track="faq_que_necesito">¿Qué necesito?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Un ordenador (Mac o Windows) y una sola suscripción: Claude Pro, unos 20 $/mes, porque Claude Code lo necesita. Con él basta, frente a los 50 $/mes de otras herramientas. Edits y CapCut tienen versión gratuita. Las demás herramientas que usamos (ChatGPT, Canva, ElevenLabs) no están incluidas: si necesitas un plan de pago, se contrata aparte.</p></details>
       <details><summary data-track="faq_pago_unico">¿Es pago único?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Sí, con IVA incluido. El taller no es una suscripción.</p></details>
       <details><summary data-track="faq_duracion">¿Cuánto dura el acceso?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Es de por vida, e incluye las clases nuevas que vayamos sumando.</p></details>
       <details><summary data-track="faq_en_directo">¿Clases en directo o grabadas?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Grabadas, para que las veas a tu ritmo y cuando quieras.</p></details>
-      <details><summary data-track="faq_propulsor">¿Qué es El Propulsor?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Es nuestra plataforma, donde viven las clases. Cada clase que terminas te da créditos para usar sus herramientas: aprendes y, a la vez, creas. Va incluido gratis con el taller: los créditos que ganas con las clases te alcanzan para probar las herramientas y decidir si quieres seguir a bordo comprando más. <a href="https://elpropulsor.laschicasdeisart.com" target="_blank" rel="noopener" data-track="faq_propulsor_web">Descubre qué es →</a></p></details>
+      <details><summary data-track="faq_propulsor">¿Qué es El Propulsor?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Es nuestra plataforma gamificada y donde ocurre el taller: ves las clases, completas misiones, ganas créditos, mantienes tu racha y subes en el ranking. Con los créditos que ganas en el taller puedes usar sus herramientas: guiones, historias, bio, oferta y la Sala de Montaje o las animaciones. Comprar más créditos es opcional, por si quieres seguir creando. <a href="https://elpropulsor.laschicasdeisart.com" target="_blank" rel="noopener" data-track="faq_propulsor_web">Descubre qué es →</a></p></details>
       <details><summary data-track="faq_movil">¿Sirve desde el móvil?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Para editar con Claude Code necesitas un ordenador. El móvil te sirve para grabar tus vídeos.</p></details>
-      <details><summary data-track="faq_devoluciones">¿Hay devoluciones?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">No. Al tratarse de contenido digital no se devuelve el importe una vez realizada la compra, salvo cobro duplicado o que no pudiéramos impartir el taller. Lo tienes todo en las <a href="condiciones/" data-track="faq_condiciones">condiciones de compra</a>.</p></details>
+      <details><summary data-track="faq_devoluciones">¿Hay devoluciones?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Si te atascas, no te dejamos a medias: escríbenos a <a href="mailto:laschicasdeisart@gmail.com">laschicasdeisart@gmail.com</a> y te echamos una mano. Y para que no haya sorpresas: al ser contenido digital, no devolvemos el importe una vez hecha la compra, salvo cobro duplicado o que no pudiéramos impartir el taller. Lo tienes en las <a href="condiciones/" data-track="faq_condiciones">condiciones de compra</a>.</p></details>
       <details><summary data-track="faq_atasco">¿Y si me atasco?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Escríbenos a <a href="mailto:laschicasdeisart@gmail.com">laschicasdeisart@gmail.com</a> y te echamos una mano.</p></details>
     </div>
   </div>
@@ -849,7 +899,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 <section class="closing" aria-labelledby="cierre-t">
   <div class="wrap">
     <h2 id="cierre-t" class="reveal">Deja de editar a mano. <span class="grad">Dirige a la IA.</span></h2>
-    <p class="lead reveal">Edición con IA, sin conocimientos técnicos. Pago único, acceso de por vida.</p>
+    <p class="lead reveal">13 clases dentro de El Propulsor, sin conocimientos técnicos. Pago único, acceso de por vida.</p>
     <div class="cta-row reveal">
       <a class="btn" href="#oferta" data-buy data-track="comprar_cierre"><span data-cta-label>Acceder ahora · 97 €</span> <span class="arrow" aria-hidden="true">→</span></a>
       <p class="meta">IVA incluido · Pago único · Acceso de por vida</p>
@@ -947,7 +997,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   } else { sync(); }
 
   // Mapa interactivo de El Propulsor: puntos del mapa y botones comparten el mismo panel
-  const MAPA = {"montaje": {"n": 1, "name": "Sala de Montaje", "icon": "img/propulsor/pelicula.svg", "cost": "25 créditos por uso", "sub": "Ahora a mitad de créditos (25 en vez de 50).", "text": "Sube lo que has grabado y sale editado: sin silencios, con subtítulos, música y tu marca. Sin línea de tiempo y sin programas de edición."}, "animaciones": {"n": 2, "name": "Generador de Animaciones", "icon": "img/propulsor/animaciones.svg", "cost": "Desde 25 créditos por vídeo", "sub": "Ahora a mitad de créditos (25 en vez de 50).", "text": "Escribe la idea y sale un reel animado, con voz, música y texto en movimiento. Sin grabarte."}, "historias": {"n": 3, "name": "Secuencia de Historias", "icon": "img/propulsor/historias.svg", "cost": "5 créditos por uso", "sub": "", "text": "Crea secuencias de historias de Instagram que conectan y venden."}, "guiones": {"n": 4, "name": "Generador de Guiones", "icon": "img/propulsor/guiones.svg", "cost": "4 créditos por uso", "sub": "", "text": "Guiones de reels de 1 minuto con tu tono y tu tipo de vídeo."}, "oferta": {"n": 5, "name": "Diseñador de Oferta 360", "icon": "img/propulsor/oferta.svg", "cost": "10 créditos por uso", "sub": "", "text": "Diseña tu oferta perfecta, paso a paso."}, "bio": {"n": 6, "name": "Analizador de Bio", "icon": "img/propulsor/bio.svg", "cost": "3 créditos por uso", "sub": "", "text": "Analiza tu bio de Instagram y te dice cómo mejorarla."}, "academia": {"n": 7, "name": "Academia", "icon": "img/propulsor/academia.svg", "cost": "Incluida", "sub": "", "text": "Aquí viven las 13 clases del taller, cada una con su vídeo y, debajo, todos los recursos descargables. Marcas cada clase como vista y ves tu progreso."}, "biblioteca": {"n": 8, "name": "La Biblioteca Espacial", "icon": "img/propulsor/biblioteca.svg", "cost": "Gratis", "sub": "", "text": "Guías, prompts y plantillas para descargar. Eliges un disco y te lo llevas."}, "flowly": {"n": 9, "name": "Flowly", "icon": "img/propulsor/estacion.png", "cost": "App aparte", "sub": "", "text": "En el centro de la nave está Flowly, la app para gestionar tu contenido y el de tus clientes. Desde aquí tienes acceso directo."}, "creditos": {"n": 10, "name": "Tus créditos", "icon": "img/propulsor/creditos.svg", "cost": "Se ganan jugando", "sub": "", "text": "El rayo de arriba es tu saldo de créditos. Cada clase que terminas te da créditos para usar las herramientas, y también los ganas con misiones, retos, rachas y el ranking estelar."}, "capsula": {"n": 11, "name": "La Cápsula Creativa", "icon": "img/propulsor/montaje-isla.png", "cost": "Próximamente", "sub": "", "text": "Una zona nueva de la nave que estamos construyendo. Ahora mismo está en obras espaciales."}};
+  const MAPA = {"montaje": {"n": 1, "name": "Sala de Montaje", "icon": "img/propulsor/pelicula.svg", "cost": "25 créditos por uso", "sub": "Ahora a mitad de créditos (25 en vez de 50).", "text": "Sube lo que has grabado y sale editado: sin silencios, con subtítulos, música y tu marca. Sin línea de tiempo y sin programas de edición."}, "animaciones": {"n": 2, "name": "Generador de Animaciones", "icon": "img/propulsor/animaciones.svg", "cost": "Desde 25 créditos por vídeo", "sub": "Ahora a mitad de créditos (25 en vez de 50).", "text": "Escribe la idea y sale un reel animado, con voz, música y texto en movimiento. Sin grabarte."}, "historias": {"n": 3, "name": "Secuencia de Historias", "icon": "img/propulsor/historias.svg", "cost": "5 créditos por uso", "sub": "", "text": "Crea secuencias de historias de Instagram que conectan y venden."}, "guiones": {"n": 4, "name": "Generador de Guiones", "icon": "img/propulsor/guiones.svg", "cost": "4 créditos por uso", "sub": "", "text": "Guiones de reels de 1 minuto con tu tono y tu tipo de vídeo."}, "oferta": {"n": 5, "name": "Diseñador de Oferta 360", "icon": "img/propulsor/oferta.svg", "cost": "10 créditos por uso", "sub": "", "text": "Diseña tu oferta perfecta, paso a paso."}, "bio": {"n": 6, "name": "Analizador de Bio", "icon": "img/propulsor/bio.svg", "cost": "3 créditos por uso", "sub": "", "text": "Analiza tu bio de Instagram y te dice cómo mejorarla."}, "academia": {"n": 7, "name": "Academia", "icon": "img/propulsor/academia.svg", "cost": "Incluida", "sub": "", "text": "Aquí viven las 13 clases del taller, cada una con su vídeo y, debajo, todos los recursos descargables. Marcas cada clase como vista y ves tu progreso."}, "biblioteca": {"n": 8, "name": "La Biblioteca Espacial", "icon": "img/propulsor/biblioteca.svg", "cost": "Sin créditos", "sub": "", "text": "Guías, prompts y plantillas para descargar. Eliges un disco y te lo llevas."}, "flowly": {"n": 9, "name": "Flowly", "icon": "img/propulsor/estacion.png", "cost": "App aparte", "sub": "", "text": "En el centro de la nave está Flowly, la app para gestionar tu contenido y el de tus clientes. Desde aquí tienes acceso directo."}, "creditos": {"n": 10, "name": "Tus créditos", "icon": "img/propulsor/creditos.svg", "cost": "Se ganan jugando", "sub": "", "text": "El rayo de arriba es tu saldo. Cada clase que terminas te da créditos para usar las herramientas de la nave, y también los ganas con misiones, retos, rachas y el ranking estelar."}, "capsula": {"n": 11, "name": "La Cápsula Creativa", "icon": "img/propulsor/montaje-isla.png", "cost": "Próximamente", "sub": "", "text": "Una zona nueva de la nave que estamos construyendo. Ahora mismo está en obras espaciales."}};
   const pick = (id) => {
     const d = MAPA[id];
     $$('.hot, .chip').forEach((el) => el.classList.toggle('on', el.dataset.t === id));
