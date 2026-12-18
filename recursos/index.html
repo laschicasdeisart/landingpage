@@ -1,88 +1,305 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Las Chicas de IsArt — Recursos</title>
-<meta name="description" content="Déjanos tu email para llevarte el regalito.">
-<meta property="og:title" content="Las Chicas de IsArt — Recursos">
-<meta property="og:description" content="Déjanos tu email para llevarte el regalito.">
+<title>La Biblioteca Espacial · Recursos gratis de Las Chicas de IsART</title>
+<meta name="description" content="Guías, prompts y plantillas para crear contenido con IA. Gratis, dentro de El Propulsor. Y cada semana, un recurso nuevo.">
 <meta property="og:type" content="website">
-<meta name="robots" content="noindex">
-
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Las Chicas de IsART">
+<meta property="og:url" content="https://laschicasdeisart.com/recursos/">
+<meta property="og:title" content="La Biblioteca Espacial: recursos gratis para crear contenido con IA">
+<meta property="og:description" content="Guías, prompts y plantillas listas para descargar. Gratis. Y cada semana, uno nuevo.">
+<meta name="theme-color" content="#0a0a0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Mismo estilo que /tallerIA y El Propulsor: espacio oscuro, cian + violeta, marcos metálicos, Poppins cerrado */
+:root { --bg: #0a0a0f; --cyan: #22d3ee; --cyan-dim: #0891b2; --violet: #a855f7; --gold: #fbbf24; --text: #fff; --mut: rgba(255,255,255,.72); --line: rgba(255,255,255,.12); --wrap: 1120px; --gutter: clamp(18px, 4vw, 44px); --ease: cubic-bezier(.16, 1, .3, 1); }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { background: var(--bg); color: var(--text); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Poppins', system-ui, sans-serif; font-size: 17px; line-height: 1.6; overflow-x: clip; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); position: relative; z-index: 1; }
+section { padding: clamp(26px, 4vw, 44px) 0; position: relative; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.05em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 7vw, 3.4rem); font-weight: 900; margin-bottom: 10px; }
+h2 { font-size: clamp(1.8rem, 4.6vw, 3rem); font-weight: 900; }
+h3 { font-size: 1.1rem; letter-spacing: -.03em; line-height: 1.2; font-weight: 700; }
+p { text-wrap: pretty; }
+.grad { background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.eyebrow { display: inline-block; font-size: .74rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
+.lead { font-size: clamp(1rem, 1.6vw, 1.15rem); color: var(--mut); max-width: 56ch; }
+.lead b { color: #fff; }
+.head { margin-bottom: 18px; text-align: center; }
+.head h2, .head .lead { margin-left: auto; margin-right: auto; }
+.head h2 { max-width: 22ch; }
+.head .lead { margin-top: 8px; }
 
-<link rel="stylesheet" href="css/style.css">
+/* Fondo espacial */
+.fondo { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background: radial-gradient(1px 1px at 12% 18%, #fff9, transparent 60%), radial-gradient(1px 1px at 78% 12%, #fff9, transparent 60%), radial-gradient(1.5px 1.5px at 88% 66%, #fff8, transparent 60%), radial-gradient(1px 1px at 34% 80%, #fff7, transparent 60%), radial-gradient(1.5px 1.5px at 60% 30%, #fff9, transparent 60%), radial-gradient(1px 1px at 6% 72%, #fff8, transparent 60%), radial-gradient(1px 1px at 46% 52%, #fff6, transparent 60%), radial-gradient(1px 1px at 94% 90%, #fff7, transparent 60%), radial-gradient(ellipse 120% 80% at 50% 0%, transparent 35%, rgba(3,4,10,.8) 100%); }
+.fondo i { position: absolute; border-radius: 50%; mix-blend-mode: screen; animation: aurora 26s ease-in-out infinite alternate; }
+.fondo i:nth-child(1) { width: 90vmax; height: 90vmax; left: -35vmax; top: -45vmax; background: radial-gradient(closest-side, rgba(34,211,238,.22), transparent); }
+.fondo i:nth-child(2) { width: 80vmax; height: 80vmax; right: -35vmax; top: -10vmax; background: radial-gradient(closest-side, rgba(168,85,247,.20), transparent); animation-duration: 34s; animation-direction: alternate-reverse; }
+.fondo i:nth-child(3) { width: 70vmax; height: 70vmax; left: 10vmax; bottom: -45vmax; background: radial-gradient(closest-side, rgba(59,130,246,.16), transparent); animation-duration: 40s; }
+.fondo::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 72px 72px; -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 20%, transparent 75%); }
+@keyframes aurora { to { transform: translate3d(6vmax, 5vmax, 0) scale(1.12); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* Marcos metálicos */
+.marco { --mw: 22px; border: var(--mw) solid transparent; border-image: url(../tallerIA/img/propulsor/marco-modal.webp) 100 fill / var(--mw) stretch; filter: drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
+.marco-s { --mw: 14px; }
+.marco-oro { border-image-source: url(../tallerIA/img/propulsor/marco-oro.webp); filter: drop-shadow(0 0 18px rgba(255,140,0,.28)) drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
+.chapa { display: inline-block; background: linear-gradient(135deg, #fde68a, #f59e0b 55%, #ff7a00); color: #1a1000; font-weight: 900; font-size: .78rem; letter-spacing: .02em; padding: 6px 14px; border-radius: 999px; }
+
+/* Botones */
+@keyframes pulso { 0%, 100% { box-shadow: 0 0 0 1px rgba(34,211,238,.5), 0 0 18px rgba(34,211,238,.35), 0 8px 24px rgba(8,145,178,.3); } 50% { box-shadow: 0 0 0 1px rgba(34,211,238,.9), 0 0 34px rgba(34,211,238,.7), 0 8px 34px rgba(8,145,178,.5); } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 30px; border-radius: 12px; border: 0; background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dim) 100%); color: #0a0a0f; font: 800 1.05rem/1 'Poppins', sans-serif; letter-spacing: -.03em; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .2s var(--ease), filter .2s; animation: pulso 2.4s ease-in-out infinite; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); animation: none; }
+.btn.small { min-height: 42px; padding: 0 18px; font-size: .9rem; }
+.meta { font-size: .84rem; color: var(--mut); margin-top: 6px; }
+.cta { margin-top: 20px; text-align: center; }
+.cta .btn { width: 100%; max-width: 420px; }
+
+/* Barra superior */
+.top { position: sticky; top: 0; z-index: 40; background: rgba(10,10,15,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+.brand { display: flex; min-width: 0; margin-left: -14px; }
+.brand img { height: 40px; width: auto; object-fit: contain; }
+.top-acciones { display: flex; gap: 8px; }
+@media (max-width: 520px) { .brand img { height: 30px; } .top .btn.small { padding: 0 12px; font-size: .8rem; min-height: 38px; } .top .ghost { display: none; } }
+
+/* Hero */
+.hero { padding-top: clamp(20px, 4vw, 40px); }
+.hero { padding-bottom: 0; text-align: center; }
+.hero .wrap { max-width: 860px; }
+.hero h1, .hero .h-sub, .hero .lead { margin-left: auto; margin-right: auto; }
+.hero h1 { max-width: 18ch; }
+.hero .eyebrow { display: block; }
+.h-sub { font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 700; line-height: 1.3; margin-bottom: 4px; text-wrap: balance; }
+.gratis { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.4); font-size: .82rem; font-weight: 700; }
+.gratis .chapa { padding: 4px 10px; font-size: .72rem; }
+.h-cta { margin-top: 18px; }
+@media (max-width: 600px) { .h-cta .btn { width: 100%; } }
+
+/* Vídeo de Arto */
+.arto { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #05060c center / cover no-repeat url("https://pub-6ae185c6fb554bb99ca07e1a58b735dc.r2.dev/video%20web%20arto/imagen%20arto%20web%20horizontal.png"); }
+@media (max-width: 720px) { .arto { aspect-ratio: 9 / 16; max-height: 78vh; margin: 0 auto; background-image: url("https://pub-6ae185c6fb554bb99ca07e1a58b735dc.r2.dev/video%20web%20arto/imagen%20arto%20web%20vertical.png"); } }
+.arto video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.play { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px 8px 8px; border: 0; border-radius: 999px; background: #fff; color: #0a0a0f; font: 800 .95rem/1 'Poppins', sans-serif; cursor: pointer; box-shadow: 0 12px 30px -10px rgba(0,0,0,.6); white-space: nowrap; }
+.play i { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--cyan-dim)); display: grid; place-items: center; font-style: normal; }
+.fin { position: absolute; inset: 0; display: grid; place-content: center; gap: 14px; padding: 20px; text-align: center; background: rgba(5,6,12,.78); backdrop-filter: blur(6px); }
+.fin p { font-weight: 800; font-size: 1.2rem; letter-spacing: -.03em; }
+.fin .otra { background: none; border: 0; color: var(--mut); font: 600 .85rem 'Poppins', sans-serif; text-decoration: underline; cursor: pointer; }
+.arto-box { max-width: 900px; margin: 0 auto; }
+@media (max-width: 720px) { .arto-box { max-width: 420px; } }
+.arto-cap { margin-top: 6px; text-align: center; font-size: .85rem; color: var(--mut); }
+
+/* Pared de discos */
+.discos { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 720px) { .discos { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1020px) { .discos { grid-template-columns: repeat(4, 1fr); } }
+.disco { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 12px 10px 14px; border-radius: 18px; background: rgba(10,15,30,.55); border: 1px solid var(--line); transition: transform .3s var(--ease), border-color .3s; }
+.disco:hover { transform: translateY(-4px); border-color: rgba(34,211,238,.5); }
+.disco p { font-size: .8rem; color: var(--mut); line-height: 1.4; }
+.maletin { position: relative; width: 100%; aspect-ratio: 1.861; container-type: inline-size; animation: float 6s ease-in-out infinite; }
+.disco:nth-child(2n) .maletin { animation-delay: -2s; } .disco:nth-child(3n) .maletin { animation-delay: -4s; }
+.maletin > img:first-child { width: 100%; height: 100%; filter: drop-shadow(0 0 16px rgba(34,211,238,.35)); }
+.maletin > span { position: absolute; left: 10%; top: 17%; width: 80%; height: 62%; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; line-height: 1.15; color: #e8f0ff; font-size: clamp(11px, 9cqw, 17px); text-shadow: 0 1px 6px #000; overflow: hidden; }
+.disco.morado .maletin > img:first-child { filter: hue-rotate(80deg) saturate(1.1) drop-shadow(0 0 16px rgba(168,85,247,.4)); }
+.disco.dorado .maletin > img:first-child { filter: hue-rotate(-140deg) saturate(1.4) brightness(1.1) drop-shadow(0 0 16px rgba(251,191,36,.4)); }
+.disco.bloq .maletin > img:first-child { filter: grayscale(.6) brightness(.6); }
+.disco.bloq .maletin > span { color: var(--gold); }
+.maletin .candado { position: absolute; right: 1%; top: -6%; width: 15%; filter: drop-shadow(0 1px 4px #000); }
+.contador { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
+.contador span { font-weight: 700; font-size: .9rem; padding: 7px 16px; border-radius: 999px; background: linear-gradient(135deg, rgba(34,211,238,.18), rgba(168,85,247,.2)); border: 1px solid rgba(34,211,238,.3); }
+
+/* Tipos de recurso */
+.tipos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-bottom: 12px; }
+.tipo { display: inline-flex; align-items: center; gap: 8px; font-size: .95rem; }
+.tipo img { width: 34px; height: 34px; object-fit: contain; }
+@media (min-width: 820px) { .tipos { grid-template-columns: repeat(3, 1fr); } }
+
+/* Pasos */
+.pasos { display: grid; gap: 16px; counter-reset: p; }
+@media (min-width: 640px) { .pasos { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1020px) { .pasos { grid-template-columns: repeat(4, 1fr); } }
+.regalo { max-width: 720px; margin: 14px auto 0; padding: 16px 20px; border-radius: 16px; text-align: center; background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.4); color: var(--mut); }
+.regalo b { color: #fff; }
+.regalo .chapa { margin-right: 6px; vertical-align: 2px; }
+.paso { padding: 16px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.paso::before { counter-increment: p; content: counter(p); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; margin-bottom: 8px; background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #0a0a0f; font-weight: 900; }
+.paso p { color: var(--mut); font-size: .9rem; line-height: 1.45; margin-top: 4px; }
+
+/* Preguntas */
+.faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+.faq details { border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); padding: 16px 20px; }
+.faq summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::after { content: '+'; color: var(--cyan); font-size: 1.3rem; line-height: 1; }
+.faq details[open] summary::after { content: '–'; }
+.faq p { color: var(--mut); margin-top: 10px; font-size: .95rem; }
+
+/* Cierre */
+.cierre .box { text-align: center; padding: clamp(28px, 5vw, 56px) clamp(18px, 4vw, 48px); background: rgba(10,15,30,.5); }
+.cierre .lead { margin: 14px auto 0; }
+footer { position: relative; z-index: 1; padding: 30px 0 40px; text-align: center; font-size: .8rem; color: var(--mut); border-top: 1px solid var(--line); }
+footer a { margin: 0 8px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
 </head>
 <body>
+<div class="fondo" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<div class="bg" aria-hidden="true">
-  <div class="stars" id="stars"></div>
-  <div class="nebula nebula--teal"></div>
-  <div class="nebula nebula--mustard"></div>
-  <div class="nebula nebula--burnt"></div>
-
-  <svg class="capsule" viewBox="0 0 400 560" aria-hidden="true">
-    <defs>
-      <linearGradient id="capsuleBody" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#f3efe7" stop-opacity="0.16"/>
-        <stop offset="55%" stop-color="#f3efe7" stop-opacity="0.05"/>
-        <stop offset="100%" stop-color="#1b9986" stop-opacity="0.12"/>
-      </linearGradient>
-      <linearGradient id="capsuleWindow" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#1b9986" stop-opacity="0.5"/>
-        <stop offset="100%" stop-color="#080c0b" stop-opacity="0.6"/>
-      </linearGradient>
-    </defs>
-    <path d="M200 8 C 300 8 340 90 340 210 L 340 430 C 340 500 280 552 200 552 C 120 552 60 500 60 430 L 60 210 C 60 90 100 8 200 8 Z"
-          fill="url(#capsuleBody)" stroke="#f3efe7" stroke-opacity="0.18" stroke-width="1.5"/>
-    <circle cx="200" cy="220" r="86" fill="url(#capsuleWindow)" stroke="#f3efe7" stroke-opacity="0.25" stroke-width="2"/>
-    <circle cx="200" cy="220" r="86" fill="none" stroke="#c8922a" stroke-opacity="0.3" stroke-width="10"/>
-    <line x1="60" y1="340" x2="340" y2="340" stroke="#f3efe7" stroke-opacity="0.12" stroke-width="1.5"/>
-    <line x1="60" y1="380" x2="340" y2="380" stroke="#f3efe7" stroke-opacity="0.1" stroke-width="1.5"/>
-    <path d="M60 260 L 10 300 L 10 360 L 60 380" fill="none" stroke="#d4622a" stroke-opacity="0.28" stroke-width="4"/>
-    <path d="M340 260 L 390 300 L 390 360 L 340 380" fill="none" stroke="#d4622a" stroke-opacity="0.28" stroke-width="4"/>
-  </svg>
-</div>
-
-<!-- Portada a pantalla completa: imagen de Arto + botón. Es lo primero que se ve. -->
-<div class="arto-fullscreen" id="intro-poster">
-  <button type="button" class="play-pill" id="play-btn">Cuéntame Arto</button>
-</div>
-
-<!-- Vídeo a pantalla completa, sin reproductor visible. Oculto hasta que se toca el botón. -->
-<video id="intro-video" class="intro-video-full" playsinline webkit-playsinline preload="metadata" hidden></video>
-
-<!-- Pantalla final: la misma imagen de Arto a pantalla completa, sin nada encima. -->
-<div class="arto-fullscreen" id="final-screen" hidden></div>
-
-<main class="shell">
-  <div class="card" id="email-card" hidden>
-
-    <section id="screen-form">
-      <p class="lede">Así que no seas agarrao' y déjanos tu email para llevarte el regalito.</p>
-
-      <form id="email-form" novalidate>
-        <div class="honeypot-field">
-          <label>No rellenes esto si eres humana/o: <input name="bot-field"></label>
-        </div>
-
-        <div class="field">
-          <input type="email" id="email" name="email" class="field-input" placeholder="tu@email.com" autocomplete="email" required>
-          <p class="field-error" id="error-email" role="alert"></p>
-        </div>
-
-        <button type="submit" class="btn btn-primary" id="btn-submit">Quiero mi regalito</button>
-      </form>
-
-      <button type="button" class="replay-link" id="replay-link">Volver a reproducir el vídeo</button>
-    </section>
-
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://elpropulsor.laschicasdeisart.com/" aria-label="El Propulsor"><img src="../tallerIA/img/propulsor/logo.png" alt="El Propulsor"></a>
+    <div class="top-acciones">
+      <a class="btn ghost small" href="https://elpropulsor.laschicasdeisart.com/login">Ya tengo cuenta</a>
+      <a class="btn small" href="https://elpropulsor.laschicasdeisart.com/registro">Entrar gratis</a>
+    </div>
   </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="gratis"><span class="chapa">GRATIS</span> Sin tarjeta · sin trampa</span>
+      <span class="eyebrow">La Biblioteca Espacial de El Propulsor</span>
+      <h1>Biblioteca de recursos <span class="grad">GRATIS</span> para crear contenido con IA.</h1>
+      <p class="h-sub">Guías, prompts y plantillas listas para descargar. Y cada semana, una nueva.</p>
+      <p class="lead">Crea tu cuenta gratis en El Propulsor y llévate lo que necesites, cuando quieras.</p>
+      <div class="h-cta">
+        <a class="btn" href="https://elpropulsor.laschicasdeisart.com/registro">Quiero mis recursos gratis <span aria-hidden="true">→</span></a>
+        <p class="meta">Solo email y contraseña. En un minuto estás dentro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="discos">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Lo que ya te está esperando</span>
+        <h2>Cada maletín guarda un recurso. <span class="grad">Y la pared no deja de llenarse.</span></h2>
+      </div>
+      <!-- Iconos: guarda los PNG de ChatGPT como img/icono-guias.png, img/icono-prompts.png e img/icono-plantillas.png (si no están, no se ve hueco) -->
+      <div class="tipos">
+        <div class="tipo"><img src="img/icono-guias.png" alt="" onerror="this.remove()"><b>Guías paso a paso</b></div>
+        <div class="tipo"><img src="img/icono-prompts.png" alt="" onerror="this.remove()"><b>Prompts que funcionan</b></div>
+        <div class="tipo"><img src="img/icono-plantillas.png" alt="" onerror="this.remove()"><b>Plantillas listas</b></div>
+      </div>
+      <div class="contador"><span>13 recursos listos</span><span>3 a punto de abrirse</span><span>+1 nuevo cada semana</span></div>
+
+      <!-- shortcut: lista escrita a mano (copiada de la Biblioteca el 18-12-2026, 3.ª vez). Al subir un recurso nuevo en /admin/biblioteca, cambia aquí un «Secreto» por él. -->
+      <div class="discos">
+        <article class="disco"><div class="maletin"><img src="img/disco.webp" alt=""><span>Tráiler de El Propulsor</span></div><p>La bienvenida a la nave: qué hay dentro y cómo moverte.</p></article>
+        <article class="disco morado"><div class="maletin"><img src="img/disco.webp" alt=""><span>Cómo instalar Claude Code</span></div><p>Vídeo paso a paso para instalarlo sin saber programar.</p></article>
+        <article class="disco dorado"><div class="maletin"><img src="img/disco.webp" alt=""><span>Anatomía de un prompt</span></div><p>La estructura para pedirle a la IA mejores resultados.</p></article>
+        <article class="disco"><div class="maletin"><img src="img/disco.webp" alt=""><span>Tu experto en Ganchos</span></div><p>Crea a «Títulos Imán», tu asistente que escribe los títulos de tus reels.</p></article>
+        <article class="disco morado"><div class="maletin"><img src="img/disco.webp" alt=""><span>Tu colega Sincero</span></div><p>Crea a «Ojo Sincero»: te dice qué es tuyo y qué es prestado en tu vídeo.</p></article>
+        <article class="disco dorado"><div class="maletin"><img src="img/disco.webp" alt=""><span>Qué IA usamos para cada cosa</span></div><p>Cuál usamos para editar, imágenes, vídeos e Instagram, con prompts.</p></article>
+        <article class="disco"><div class="maletin"><img src="img/disco.webp" alt=""><span>Portadas PRO con ChatGPT</span></div><p>Cómo crear portadas que paran el scroll usando ChatGPT.</p></article>
+        <article class="disco morado"><div class="maletin"><img src="img/disco.webp" alt=""><span>Limpia tu ordenador con Claude</span></div><p>Vídeo + guía con los mensajes listos para copiar y pegar.</p></article>
+        <article class="disco dorado"><div class="maletin"><img src="img/disco.webp" alt=""><span>Cómo editar vídeos</span></div><p>Sube tus clips y recibe tu reel editado: subtítulos, música y portada.</p></article>
+        <article class="disco"><div class="maletin"><img src="img/disco.webp" alt=""><span>Conecta Muse con tu Instagram</span></div><p>Paso a paso en 15-20 minutos y tus 3 primeros trabajos.</p></article>
+        <article class="disco morado"><div class="maletin"><img src="img/disco.webp" alt=""><span>Ventajas de DOT, MUSE y GROK BOT</span></div><p>Qué hace cada asistente y cuándo usar cada uno.</p></article>
+        <article class="disco dorado"><div class="maletin"><img src="img/disco.webp" alt=""><span>100 comandos MUSE</span></div><p>Cien órdenes listas para copiar y pegar.</p></article>
+        <article class="disco"><div class="maletin"><img src="img/disco.webp" alt=""><span>Puntos, rangos e insignias</span></div><p>Qué puntúa y los premios en créditos para el top 3 del mes.</p></article>
+        <article class="disco bloq"><div class="maletin"><img src="img/disco.webp" alt=""><span>10 hooks infalibles</span><img class="candado" src="img/candado.svg" alt="Bloqueado"></div><p>Próximamente. Muy pronto en la Biblioteca.</p></article>
+        <article class="disco bloq"><div class="maletin"><img src="img/disco.webp" alt=""><span>3 IAs para automatizar</span><img class="candado" src="img/candado.svg" alt="Bloqueado"></div><p>Próximamente. Muy pronto en la Biblioteca.</p></article>
+        <article class="disco bloq"><div class="maletin"><img src="img/disco.webp" alt=""><span>5 prompts para mejorar los resultados</span><img class="candado" src="img/candado.svg" alt="Bloqueado"></div><p>Próximamente. Muy pronto en la Biblioteca.</p></article>
+      </div>
+
+      <div class="cta">
+        <a class="btn" href="https://elpropulsor.laschicasdeisart.com/registro">Abrir la Biblioteca gratis <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Cómo entrar</span>
+        <h2>Cuatro pasos y <span class="grad">la Biblioteca es tuya.</span></h2>
+      </div>
+      <div class="pasos">
+        <article class="paso"><h3>Crea tu cuenta gratis</h3><p>Solo tu email y una contraseña. Sin tarjeta.</p></article>
+        <article class="paso"><h3>Confirma tu email</h3><p>Te llega un enlace al correo. Lo tocas y ya eres tripulante.</p></article>
+        <article class="paso"><h3>Crea tu personaje</h3><p>Elige quién vas a ser dentro de la nave. Es tu identidad en El Propulsor.</p></article>
+        <article class="paso"><h3>Entra en la Biblioteca</h3><p>Elige un maletín, descárgalo y vuelve cuando quieras a por los nuevos.</p></article>
+      </div>
+      <p class="regalo"><span class="chapa">REGALO</span> Además, por crear tu personaje te damos <b>créditos gratis</b> para probar la <b>Sala de Montaje</b>, nuestro editor de vídeo profesional.</p>
+      <div class="cta">
+        <a class="btn" href="https://elpropulsor.laschicasdeisart.com/registro">Crear mi cuenta gratis <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="arto-sec">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Te lo cuenta Arto</span>
+        <h2>Conoce la nave <span class="grad">en un minuto.</span></h2>
+      </div>
+      <div class="arto-box">
+        <div class="marco">
+          <div class="arto" id="arto">
+            <video id="arto-video" playsinline webkit-playsinline preload="none" hidden></video>
+            <button type="button" class="play" id="arto-play"><i aria-hidden="true">▶</i> Cuéntame, Arto</button>
+            <div class="fin" id="arto-fin" hidden>
+              <p>¿Lista para entrar en la Biblioteca?</p>
+              <a class="btn" href="https://elpropulsor.laschicasdeisart.com/registro">Entrar gratis <span aria-hidden="true">→</span></a>
+              <button type="button" class="otra" id="arto-otra">Ver el vídeo otra vez</button>
+            </div>
+          </div>
+        </div>
+        <p class="arto-cap">Arto, nuestro guía, te enseña la nave en un minuto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Dudas rápidas</span><h2>Antes de subir a bordo</h2></div>
+      <div class="faq">
+        <details><summary>¿De verdad es gratis?</summary><p>Sí. La Biblioteca es gratis y lo va a seguir siendo. No te pedimos tarjeta para entrar.</p></details>
+        <details><summary>¿Por qué tengo que registrarme?</summary><p>Porque la Biblioteca vive dentro de El Propulsor, nuestra nave. Con tu cuenta entras cuando quieras, guardas tu progreso y ves los recursos nuevos en cuanto llegan.</p></details>
+        <details><summary>¿Cada cuánto hay recursos nuevos?</summary><p>Cada semana añadimos uno. La Biblioteca de hoy es la más pequeña que vas a ver.</p></details>
+        <details><summary>¿Necesito saber de IA?</summary><p>No. Los recursos están pensados para que los uses aunque empieces hoy.</p></details>
+      </div>
+      <div class="cta"><a class="btn" href="https://elpropulsor.laschicasdeisart.com/registro">Entrar en la Biblioteca gratis <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
 </main>
 
-<script src="js/script.js"></script>
+<footer>
+  <p>Las Chicas de IsART · <a href="../aviso-legal/">Aviso legal</a><a href="../politica-privacidad/">Privacidad</a><a href="../politica-cookies/">Cookies</a></p>
+</footer>
+
+<script>
+(function () {
+  var V = "https://pub-6ae185c6fb554bb99ca07e1a58b735dc.r2.dev/video%20web%20arto/";
+  var video = document.getElementById("arto-video");
+  var play = document.getElementById("arto-play");
+  var fin = document.getElementById("arto-fin");
+  video.src = V + (matchMedia("(max-width: 720px)").matches ? "arto%20web%20vertical.mp4" : "Arto%20web%20horizontal.mp4");
+  function start() {
+    play.hidden = true; fin.hidden = true; video.hidden = false; video.controls = true;
+    video.currentTime = 0;
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { video.hidden = true; play.hidden = false; });
+  }
+  play.addEventListener("click", start);
+  document.getElementById("arto-otra").addEventListener("click", start);
+  video.addEventListener("ended", function () { video.controls = false; fin.hidden = false; });
+})();
+</script>
 </body>
 </html>
