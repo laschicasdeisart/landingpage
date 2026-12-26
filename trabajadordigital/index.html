@@ -373,16 +373,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObs
 })();
 </script>
 <script>
-/* El vídeo solo se descarga y arranca al verlo; quien pide menos movimiento lo pone a mano */
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver((e) => e.forEach((x) => x.isIntersecting ? x.target.play().catch(() => {}) : x.target.pause()), { threshold: .4 }).observe(document.querySelector('.real video'));
-/* Ejemplos del chat */
-(() => {
-  const t = [...document.querySelectorAll('[role=tab]')];
-  const ver = (n) => t.forEach((b, i) => { const on = i === n; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById('p' + i).classList.toggle('on', on); });
-  t.forEach((b, i) => { b.onclick = () => ver(i); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = (i + d + t.length) % t.length; ver(n); t[n].focus(); } }; });
-})();
-</script>
-<script>
 (() => {
   'use strict';
   /* ===== CONFIGURACIÓN (lo único que hay que tocar) =====
