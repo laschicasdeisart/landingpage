@@ -260,7 +260,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
       <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Se lo pides por Telegram, hasta con un audio.</li>
       <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Le corriges una vez y puede guardarlo como norma.</li></ul></div>
   </div>
-  <figure class="real"><video src="img/telegram-real.mp4" poster="img/telegram-real.jpg" width="804" height="746" muted loop playsinline controls preload="none" aria-label="Conversación real por Telegram: le piden una idea para una hora concreta y una lista con una nota de voz, y responde"></video>
+  <figure class="real"><video src="img/telegram-real.mp4?v=2" poster="img/telegram-real.jpg?v=2" width="804" height="922" muted loop playsinline controls preload="none" aria-label="Conversación real por Telegram: le piden una idea para una hora concreta y una lista con una nota de voz, y responde"></video>
     <figcaption><h3>Míralo en un móvil de verdad</h3><p>Le pides algo para las 12 y te pregunta antes de programarlo. Le mandas un audio y te contesta. Le dices cómo quieres que sea y cambia.</p><small>Es el trabajador de prueba de María.</small></figcaption></figure>
 </div></section>
 
@@ -362,6 +362,16 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   <a class="btn" href="#oferta" data-buy data-track="comprar_barra_movil" tabindex="-1"><span>Lo quiero</span></a>
 </div>
 
+<script>
+/* El vídeo solo se descarga y arranca al verlo; quien pide menos movimiento lo pone a mano */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver((e) => e.forEach((x) => x.isIntersecting ? x.target.play().catch(() => {}) : x.target.pause()), { threshold: .4 }).observe(document.querySelector('.real video'));
+/* Ejemplos del chat */
+(() => {
+  const t = [...document.querySelectorAll('[role=tab]')];
+  const ver = (n) => t.forEach((b, i) => { const on = i === n; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById('p' + i).classList.toggle('on', on); });
+  t.forEach((b, i) => { b.onclick = () => ver(i); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = (i + d + t.length) % t.length; ver(n); t[n].focus(); } }; });
+})();
+</script>
 <script>
 /* El vídeo solo se descarga y arranca al verlo; quien pide menos movimiento lo pone a mano */
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver((e) => e.forEach((x) => x.isIntersecting ? x.target.play().catch(() => {}) : x.target.pause()), { threshold: .4 }).observe(document.querySelector('.real video'));
