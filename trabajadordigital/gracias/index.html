@@ -20,8 +20,8 @@ header { padding-top:24px; padding-bottom:16px; }
 .brand { font-weight:700; text-decoration:none; }
 .brand span { color:var(--t-ink); }
 main { flex:1; padding-top:clamp(20px,6vw,56px); padding-bottom:56px; }
-.hero-img { width:140px; height:140px; border-radius:24px; overflow:hidden; background:var(--t-soft); margin-bottom:24px; }
-.hero-img img { width:100%; height:100%; object-fit:cover; display:block; }
+.hero-img { width:min(100%,420px); border-radius:24px; overflow:hidden; background:var(--t-soft); margin-bottom:24px; }
+.hero-img img { width:100%; height:auto; display:block; }
 h1 { font-size:clamp(2rem,6vw,3rem); line-height:1.08; letter-spacing:-.025em; margin-bottom:14px; }
 .lead { font-size:1.1rem; color:var(--muted); max-width:52ch; }
 .steps { list-style:none; margin-top:32px; display:grid; gap:14px; }
@@ -46,22 +46,11 @@ footer { padding-top:24px; padding-bottom:32px; font-size:.85rem; color:var(--mu
 <body>
 <header><a class="brand" href="/">Las Chicas de <span>IsART</span></a></header>
 <main>
-  <div class="hero-img"><img src="../img/nosotras-3d-900.jpg" width="140" height="140" alt=""></div>
+  <div class="hero-img"><img src="../img/nosotras-nave.jpg" width="1200" height="644" alt=""></div>
   <h1>¡Ya estás dentro!</h1>
   <p class="lead">Gracias por confiar en nosotras. Stripe te enviará el justificante de pago a tu email.</p>
 
   <ol class="steps">
-    <li class="step bonus" data-r="a,b">
-      <span class="n" aria-hidden="true">★</span>
-      <div>
-        <span class="tag">Para empezar hoy</span>
-        <strong data-r="a">Descarga tus dos regalos</strong>
-        <strong data-r="b">Descarga tu regalo</strong>
-        <p>Guárdalos ahora en tu ordenador. Son para practicar antes de que empiece el taller.</p>
-        <a class="btn btn-prop" href="regalos-7k2m9x/12-encargos-listos-para-delegar.pdf" download data-track="gracias_regalo_encargos">12 encargos listos para delegar</a>
-        <a class="btn btn-prop" href="regalos-7k2m9x/que-escriba-como-tu.pdf" download data-r="a" data-track="gracias_regalo_voz" style="margin-top:10px">Que escriba como tú</a>
-      </div>
-    </li>
     <li class="step main" data-r="a,b">
       <span class="n" aria-hidden="true">1</span>
       <div>
@@ -94,7 +83,7 @@ footer { padding-top:24px; padding-bottom:32px; font-size:.85rem; color:var(--mu
     </li>
   </ol>
 
-  <p class="small">¿Algún problema con tu compra? Escríbenos a <a href="mailto:hola@laschicasdeisart.com">hola@laschicasdeisart.com</a> con el email que usaste al pagar.</p>
+  <p class="small">¿Algún problema con tu compra? Escríbenos a <a href="mailto:laschicasdeisart@gmail.com">laschicasdeisart@gmail.com</a> con el email que usaste al pagar.</p>
 </main>
 <footer>
   <span>© 2026 IS ART SHOP SOLUTIONS S.L.</span>

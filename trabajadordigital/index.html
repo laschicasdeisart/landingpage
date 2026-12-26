@@ -95,7 +95,6 @@ p { text-wrap: pretty; }
 .real video { width: 100%; height: auto; border-radius: 14px; display: block; background: #0b0b12; }
 .real p { color: var(--mut); margin-top: 8px; } .real small { display: block; font-size: 1rem; margin-top: 10px; color: var(--mut); }
 @media (min-width: 820px) { .real { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 34px; } }
-.pronto { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-style: normal; font-weight: 800; line-height: 1; }
 .promesa { text-align: left; max-width: 480px; margin: 0 auto 22px; }
 .promesa b { display: block; } .promesa span { color: var(--mut); }
 .cierre { font-weight: 700; font-size: 1.2rem; margin-bottom: 22px; }
@@ -192,13 +191,13 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
     <h1>Crea tu primer trabajador digital</h1>
     <p class="sub">Deja de hacerlo todo tú. Escríbele desde el móvil a tu empleado de IA y ahorra tiempo en guiones, correos, historias y propuestas.</p>
     <div class="precio"><b data-precio>67 €</b>
-      <span data-tiers="0">El 1 de enero sube a 97 € y pierdes un regalo</span>
+      <span data-tiers="0">El 1 de enero sube a 97 €</span>
       <span data-tiers="1">El 25 de enero sube a 147 €</span>
-      <span data-tiers="2">El 1 de febrero sube a 197 € y se acaban los regalos</span>
+      <span data-tiers="2">El 1 de febrero sube a 197 € y te quedas sin los directos</span>
       <span data-tiers="3">Pago único. Acceso un año</span>
     </div>
     <a class="btn" href="#oferta" data-buy data-track="comprar_hero"><span data-cta>Quiero mi plaza</span> <span class="arrow" aria-hidden="true">→</span></a>
-    <p class="nota" data-tiers="0,1,2"><b><span data-tiers="0">Las guías de regalo, hoy.</span><span data-tiers="1,2">La guía de regalo, hoy.</span> Las clases, el 1 de febrero.</b> Pago único. Necesitas un Mac y Claude Pro.</p>
+    <p class="nota" data-tiers="0,1,2"><b>Las clases se abren el 1 de febrero.</b> Pago único. Necesitas un Mac y Claude Pro.</p>
     <p class="nota" data-tiers="3"><b>Empiezas hoy mismo.</b> Pago único. Necesitas un Mac y Claude Pro.</p>
   </div>
   <div>
@@ -228,23 +227,23 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
         </div>
       </div>
     </div>
-    <p class="pie">Extractos de entregas reales, con un negocio de ejemplo.<br>Cada una tardó menos de 20 segundos.<br><b>Muy pronto, también editor de vídeo.</b></p>
+    <p class="pie">Extractos de entregas reales, con un negocio de ejemplo.<br>Cada una tardó menos de 20 segundos.</p>
   </div>
 </div></section>
 
 <!-- 2 · EL PRECIO SUBE -->
 <section aria-labelledby="precio-t"><div class="wrap estrecho">
-  <h2 id="precio-t">Cuanto antes entras, menos pagas y más te llevas</h2>
-  <p style="margin:-10px 0 18px">El taller y tu trabajador digital son los mismos. Cambian el precio y los regalos.</p>
+  <h2 id="precio-t">Cuanto antes entras, menos pagas</h2>
+  <p style="margin:-10px 0 18px">El taller y tu trabajador digital son los mismos. Cambia el precio, y los directos de regalo son solo hasta el 31 de enero.</p>
   <ul class="tramos">
-    <li class="tramo" data-tramo="0"><div><span class="ya">Hoy</span><b class="eur">67 €</b><p class="cuando">Hasta el 31 de diciembre</p></div><ul><li class="tiene"><span aria-hidden="true">✓</span><span>2 directos con Irene y María</span></li><li class="tiene"><span aria-hidden="true">✓</span><span>Guía «12 encargos»</span></li><li class="tiene"><span aria-hidden="true">✓</span><span>Guía «Que escriba como tú»</span></li></ul></li>
-    <li class="tramo" data-tramo="1"><div><span class="ya">Hoy</span><b class="eur">97 €</b><p class="cuando">Del 1 al 24 de enero</p></div><ul><li class="tiene"><span aria-hidden="true">✓</span><span>2 directos con Irene y María</span></li><li class="tiene"><span aria-hidden="true">✓</span><span>Guía «12 encargos»</span></li><li class="pierde"><span aria-hidden="true">✕</span><span><span class=sr>Sin </span>Guía «Que escriba como tú»</span></li></ul></li>
-    <li class="tramo" data-tramo="2"><div><span class="ya">Hoy</span><b class="eur">147 €</b><p class="cuando">Del 25 al 31 de enero</p></div><ul><li class="tiene"><span aria-hidden="true">✓</span><span>2 directos con Irene y María</span></li><li class="tiene"><span aria-hidden="true">✓</span><span>Guía «12 encargos»</span></li><li class="pierde"><span aria-hidden="true">✕</span><span><span class=sr>Sin </span>Guía «Que escriba como tú»</span></li></ul></li>
-    <li class="tramo" data-tramo="3"><div><span class="ya">Hoy</span><b class="eur">197 €</b><p class="cuando">Desde el 1 de febrero</p></div><ul><li class="pierde"><span aria-hidden="true">✕</span><span><span class=sr>Sin </span>2 directos con Irene y María</span></li><li class="pierde"><span aria-hidden="true">✕</span><span><span class=sr>Sin </span>Guía «12 encargos»</span></li><li class="pierde"><span aria-hidden="true">✕</span><span><span class=sr>Sin </span>Guía «Que escriba como tú»</span></li></ul></li>
+    <li class="tramo" data-tramo="0"><div><span class="ya">Hoy</span><b class="eur">67 €</b><p class="cuando">Hasta el 31 de diciembre</p></div><ul><li class="tiene"><span aria-hidden="true">✓</span><span>2 directos con Irene y María</span></li></ul></li>
+    <li class="tramo" data-tramo="1"><div><span class="ya">Hoy</span><b class="eur">97 €</b><p class="cuando">Del 1 al 24 de enero</p></div><ul><li class="tiene"><span aria-hidden="true">✓</span><span>2 directos con Irene y María</span></li></ul></li>
+    <li class="tramo" data-tramo="2"><div><span class="ya">Hoy</span><b class="eur">147 €</b><p class="cuando">Del 25 al 31 de enero</p></div><ul><li class="tiene"><span aria-hidden="true">✓</span><span>2 directos con Irene y María</span></li></ul></li>
+    <li class="tramo" data-tramo="3"><div><span class="ya">Hoy</span><b class="eur">197 €</b><p class="cuando">Desde el 1 de febrero</p></div><ul><li class="pierde"><span aria-hidden="true">✕</span><span><span class=sr>Sin </span>2 directos con Irene y María</span></li></ul></li>
   </ul>
-  <p class="remate" data-tiers="0">Si esperas a febrero pagas 130 € más y te quedas sin los tres regalos.</p>
-  <p class="remate" data-tiers="1">Si esperas a febrero pagas 100 € más y te quedas sin regalos.</p>
-  <p class="remate" data-tiers="2">Si esperas a febrero pagas 50 € más y te quedas sin regalos.</p>
+  <p class="remate" data-tiers="0">Si esperas a febrero pagas 130 € más y te quedas sin los dos directos.</p>
+  <p class="remate" data-tiers="1">Si esperas a febrero pagas 100 € más y te quedas sin los dos directos.</p>
+  <p class="remate" data-tiers="2">Si esperas a febrero pagas 50 € más y te quedas sin los dos directos.</p>
 </div></section>
 
 <!-- 3 · DOLOR Y PROMESA -->
@@ -269,7 +268,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   <h2 id="como-t">Lo creas en tres pasos, sin programar</h2>
   <ol class="tres">
     <li class="caja"><b><span class="n">1.</span> Lo instalas</b><p>Pegas una frase en la aplicación de Claude y se instala solo.</p></li>
-    <li class="caja"><b><span class="n">2.</span> Lo entrenas</b><p>Le cuentas qué vendes, a quién y cómo hablas. Son pantallas con botones.</p></li>
+    <li class="caja"><b><span class="n">2.</span> Te enseñamos a entrenarlo</b><p>Le cuentas qué vendes, a quién y cómo hablas. Son pantallas con botones seleccionables, pensadas para personas que no saben programar.</p></li>
     <li class="caja"><b><span class="n">3.</span> Le escribes</b><p>Le mandas encargos desde el móvil o se los programas: «Todos los lunes a las 9, prepárame la semana».</p></li>
   </ol>
   <div class="caja" style="margin-top:14px"><h3 style="margin-bottom:8px">Hace lo que le toca. Y nada más.</h3><p style="color:var(--mut)">Solo te contesta a ti. No envía correos, no publica y no borra tus archivos. Te entrega el trabajo y tú decides. Como cualquiera, puede equivocarse: revísalo antes de usarlo.</p></div>
@@ -280,15 +279,12 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   <span class="chapa" data-chapa></span>
   <h2 id="oferta-t">Esto es lo que te llevas</h2>
   <ul class="lista">
-    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Tu trabajador digital, para siempre</b><span>Con nueve habilidades: guiones, historias, correos, propuestas, tareas, documentos, clases, informes y audios.</span></div></li>
-    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>El taller: 11 clases grabadas</b><span>Paso a paso y a tu ritmo, con un año de acceso.</span></div></li>
-    <li><i class="pronto" aria-hidden="true">+</i><div><b>Muy pronto: editor de vídeo</b><span>Lo estamos configurando. Aún no está disponible.</span></div></li>
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Tu trabajador digital, para siempre</b><span>Con 9 habilidades, personalizable.</span></div></li>
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>El taller: 11 clases cortas grabadas</b><span>Paso a paso y a tu ritmo, con un año de acceso.</span></div></li>
   </ul>
   <div class="regalos" data-tiers="0,1,2">
-    <h3 data-tiers="0">Tus tres regalos por entrar ahora</h3><h3 data-tiers="1,2">Tus dos regalos por entrar ahora</h3>
+    <h3>De regalo por entrar ahora</h3>
     <ul class="lista">
-      <li data-tiers="0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Guía «Que escriba como tú»</b><span>Para que tu trabajador suene a ti. Solo hasta el 31 de diciembre. La descargas hoy.</span></div></li>
-      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Guía «12 encargos listos para delegar»</b><span>Copias, pegas y pruebas. La descargas hoy.</span></div></li>
       <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Dos directos de preguntas con Irene y María</b><span>3 y 9 de febrero, a las 19:00 (Madrid). Se quedan grabados.</span></div></li>
     </ul>
   </div>
@@ -299,13 +295,13 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   <p class="nota" data-sube style="color:var(--gold);font-weight:700;text-align:center"></p>
   <div class="requisitos"><b>Antes de pagar, comprueba que tienes:</b>
     <ul class="lista"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Un Mac con macOS 13 o más nuevo</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Telegram en el móvil</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Un plan Claude Pro. Se paga aparte: unos 20 $ al mes más impuestos</li></ul>
-    <p><b>¿Tienes Windows o un Mac con Intel?</b> Aún no lo hemos comprobado ahí. <a href="mailto:hola@laschicasdeisart.com">Escríbenos antes de comprar</a>.</p>
+    <p><b>¿Tienes Windows o un Mac con Intel?</b> <a href="mailto:laschicasdeisart@gmail.com">Escríbenos antes de comprar</a>.</p>
     <p>No hay devoluciones. <a href="condiciones/">Lee las condiciones</a>.</p></div>
 </div></div></section>
 
 <!-- 6 · CONFIANZA -->
 <section aria-labelledby="quien-t"><div class="wrap quien">
-  <img src="img/nosotras-3d-900.jpg" width="900" height="900" loading="lazy" alt="Irene y María, Las Chicas de IsART">
+  <img src="img/nosotras-nave.jpg" width="1200" height="644" loading="lazy" alt="María e Irene con traje espacial, junto a Arto, en su nave">
   <div><h2 id="quien-t">Te enseñamos Irene y María</h2>
     <p>Trabajamos cada día con nuestra propia oficina de agentes de IA. Este taller es nuevo; el anterior, de edición con IA, tiene <b>5,0 de media en 44 valoraciones</b>:</p>
     <blockquote>«Claude me fue indicando todo súper fácil…»<cite>Cris · taller de edición con IA</cite></blockquote>
@@ -317,7 +313,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 <section aria-labelledby="dudas-t"><div class="wrap estrecho">
   <h2 id="dudas-t">Dudas rápidas</h2>
   <details><summary>¿Cuánto tiempo necesito?</summary><div>Tú marcas el ritmo. Son 11 clases grabadas: puedes hacer una, parar y seguir otro día. Tienes un año.</div></details>
-  <details><summary>¿Por qué pagar ahora si empieza en febrero?</summary><div><span data-tiers="0,1,2">Porque ahora es más barato y lleva regalos. Lo que es para descargar lo tienes hoy, para ir practicando. El 1 de febrero te llegan por correo las clases y tu trabajador digital.</span><span data-tiers="3">El taller ya está abierto: recibes el acceso por correo tras la compra.</span></div></details>
+  <details><summary>¿Por qué pagar ahora si empieza en febrero?</summary><div><span data-tiers="0,1,2">Porque ahora es más barato y te llevas de regalo dos directos de preguntas con nosotras. El 1 de febrero te llegan por correo las clases y tu trabajador digital.</span><span data-tiers="3">El taller ya está abierto: recibes el acceso por correo tras la compra.</span></div></details>
   <details><summary>¿Tengo que saber de tecnología?</summary><div>No. Pegas una frase y sigues pantallas con botones. Si algo falla, hay un botón, «Algo no va», que lo revisa y te dice qué hacer. No hacemos instalaciones en tu ordenador.</div></details>
   <details><summary>¿Qué más tengo que pagar?</summary><div>Solo Claude Pro, si no lo tienes: unos 20 $ al mes más impuestos, directamente a Claude. Telegram es gratis y no hace falta contratar nada más. El precio lo pone Claude y puede cambiar.</div></details>
   <details><summary>¿Funciona con el ordenador apagado?</summary><div>No. Le escribes desde el móvil, pero trabaja en tu ordenador, que tiene que estar encendido y despierto. Si estaba apagado, lee tus mensajes al volver, siempre que no pasen más de 24 horas.</div></details>
@@ -339,7 +335,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 </main>
 <footer>
   <div class="wrap">
-    <p>© 2026 IS ART SHOP SOLUTIONS S.L. · <a href="mailto:hola@laschicasdeisart.com">hola@laschicasdeisart.com</a> · <a href="mailto:laschicasdeisart@gmail.com">laschicasdeisart@gmail.com</a></p>
+    <p>© 2026 IS ART SHOP SOLUTIONS S.L. · <a href="mailto:laschicasdeisart@gmail.com">laschicasdeisart@gmail.com</a></p>
     <nav aria-label="Información legal">
       <a href="condiciones/" data-track="pie_condiciones">Condiciones de compra</a>
       <a href="/aviso-legal/">Aviso legal</a>
@@ -380,7 +376,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObs
   const TRAMOS = [
     { hasta: '2027-01-01T00:00:00+01:00', precio: 67,  link: 'https://buy.stripe.com/8x2dR8adx09i8bG3sH2ZO04', chapa: 'Preventa · hasta el 31 de diciembre', finTxt: 'el 31 de diciembre' },
     { hasta: '2027-01-25T00:00:00+01:00', precio: 97,  link: 'https://buy.stripe.com/9B67sKclF3lubnS0gv2ZO05', chapa: 'Preventa · hasta el 24 de enero',     finTxt: 'el 24 de enero' },
-    { hasta: '2027-02-01T00:00:00+01:00', precio: 147, link: 'https://buy.stripe.com/dRm28q71l4pyfE84wL2ZO06', chapa: 'Últimos días con regalos',           finTxt: 'el 31 de enero' },
+    { hasta: '2027-02-01T00:00:00+01:00', precio: 147, link: 'https://buy.stripe.com/dRm28q71l4pyfE84wL2ZO06', chapa: 'Últimos días con los directos',      finTxt: 'el 31 de enero' },
     { hasta: null,                        precio: 197, link: 'https://buy.stripe.com/aFa14mclFf4c1Nifbp2ZO07', chapa: 'Pago único · acceso un año',          finTxt: '' },
   ];
   const PLAZOS_KLARNA = true; // Klarna está activado en la cuenta de Stripe (sale si el país y el importe lo permiten)
