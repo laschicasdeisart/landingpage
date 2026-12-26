@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Ya estás dentro! · Crea tu primer trabajador digital</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0d0d0d; --t:#3ecfb5; --t-soft:#dff6f1; --t-ink:#08756a; --soft:#f5f2ee; --muted:#4d4d4d; --line:rgba(13,13,13,.12); }
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Poppins',system-ui,sans-serif; color:var(--ink); background:#fff; line-height:1.6; font-size:17px; min-height:100vh; display:flex; flex-direction:column; }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--t-ink); outline-offset:3px; border-radius:6px; }
+header, main, footer { width:100%; max-width:720px; margin:0 auto; padding-left:16px; padding-right:16px; }
+header { padding-top:24px; padding-bottom:16px; }
+.brand { font-weight:700; text-decoration:none; }
+.brand span { color:var(--t-ink); }
+main { flex:1; padding-top:clamp(20px,6vw,56px); padding-bottom:56px; }
+.hero-img { width:140px; height:140px; border-radius:24px; overflow:hidden; background:var(--t-soft); margin-bottom:24px; }
+.hero-img img { width:100%; height:100%; object-fit:cover; display:block; }
+h1 { font-size:clamp(2rem,6vw,3rem); line-height:1.08; letter-spacing:-.025em; margin-bottom:14px; }
+.lead { font-size:1.1rem; color:var(--muted); max-width:52ch; }
+.steps { list-style:none; margin-top:32px; display:grid; gap:14px; }
+.step { display:grid; grid-template-columns:44px 1fr; gap:14px; padding:20px; border:1px solid var(--line); border-radius:18px; }
+.step.main { border:2px solid var(--ink); }
+.step .n { width:44px; height:44px; border-radius:50%; background:var(--soft); display:grid; place-items:center; font-weight:800; }
+.step.main .n { background:var(--t); }
+.step strong { display:block; font-size:1.05rem; line-height:1.3; margin-bottom:4px; }
+.step p { font-size:.95rem; color:var(--muted); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:12px 22px; text-align:center; line-height:1.25; border-radius:999px; background:#25d366; color:#0d0d0d; font-weight:700; text-decoration:none; margin-top:14px; }
+.btn[aria-disabled="true"] { background:#d9d9d9; pointer-events:none; }
+.step.bonus { color:#fff; border:0; background:radial-gradient(1px 1px at 14% 20%, #fff8, transparent 60%), radial-gradient(1.5px 1.5px at 82% 30%, #fff7, transparent 60%), radial-gradient(1px 1px at 62% 82%, #fff6, transparent 60%), radial-gradient(120% 90% at 50% 0%, #1d2a5c 0%, #0b1030 60%, #070a1f 100%); }
+.step.bonus .n { background:linear-gradient(135deg, var(--t), #7c5cff); color:#0d0d0d; }
+.step.bonus .tag { display:block; font-size:.7rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--t); margin-bottom:4px; }
+.step.bonus p { color:rgba(255,255,255,.82); }
+.btn.btn-prop { background:var(--t); }
+.small { font-size:.9rem; color:var(--muted); margin-top:28px; }
+footer { padding-top:24px; padding-bottom:32px; font-size:.85rem; color:var(--muted); border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px 18px; }
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Las Chicas de <span>IsART</span></a></header>
+<main>
+  <div class="hero-img"><img src="../img/nosotras-3d-900.jpg" width="140" height="140" alt=""></div>
+  <h1>¡Ya estás dentro!</h1>
+  <p class="lead">Gracias por confiar en nosotras. Stripe te enviará el justificante de pago a tu email.</p>
+
+  <ol class="steps">
+    <li class="step bonus" data-r="a,b">
+      <span class="n" aria-hidden="true">★</span>
+      <div>
+        <span class="tag">Para empezar hoy</span>
+        <strong data-r="a">Descarga tus dos regalos</strong>
+        <strong data-r="b">Descarga tu regalo</strong>
+        <p>Guárdalos ahora en tu ordenador. Son para practicar antes de que empiece el taller.</p>
+        <a class="btn btn-prop" href="regalos-7k2m9x/12-encargos-listos-para-delegar.pdf" download data-track="gracias_regalo_encargos">12 encargos listos para delegar</a>
+        <a class="btn btn-prop" href="regalos-7k2m9x/que-escriba-como-tu.pdf" download data-r="a" data-track="gracias_regalo_voz" style="margin-top:10px">Que escriba como tú</a>
+      </div>
+    </li>
+    <li class="step main" data-r="a,b">
+      <span class="n" aria-hidden="true">1</span>
+      <div>
+        <strong>El 1 de febrero se abre el acceso</strong>
+        <p>Ese día te enviaremos por email la entrada al taller en la Academia de El Propulsor y tu trabajador digital. Te llegará al email que usaste al pagar: revisa también la carpeta de spam o promociones.</p>
+      </div>
+    </li>
+    <li class="step main" data-r="c">
+      <span class="n" aria-hidden="true">1</span>
+      <div>
+        <strong>Recibirás un email para entrar</strong>
+        <p>En cuanto tramitemos tu compra te enviaremos un email para entrar en el taller, dentro de la Academia de El Propulsor. Te llegará al email que usaste al pagar: revisa también la carpeta de spam o promociones.</p>
+      </div>
+    </li>
+    <li class="step main" data-r="a,b">
+      <span class="n" aria-hidden="true">2</span>
+      <div>
+        <strong>De regalo: apunta los dos directos</strong>
+        <p>Miércoles 3 y martes 9 de febrero, a las 19:00 (hora de Madrid). Si no puedes venir, las explicaciones quedan grabadas.</p>
+      </div>
+    </li>
+    <li class="step bonus">
+      <span class="n" aria-hidden="true">★</span>
+      <div>
+        <span class="tag">Donde haces el taller</span>
+        <strong>Tu nave: El Propulsor</strong>
+        <p>Si ya tienes cuenta, el taller aparecerá en tu Academia con el email de tu compra. Si no, te la creamos nosotras.</p>
+        <a class="btn btn-prop" href="https://elpropulsor.laschicasdeisart.com" target="_blank" rel="noopener" data-track="gracias_propulsor">Descúbrelo</a>
+      </div>
+    </li>
+  </ol>
+
+  <p class="small">¿Algún problema con tu compra? Escríbenos a <a href="mailto:hola@laschicasdeisart.com">hola@laschicasdeisart.com</a> con el email que usaste al pagar.</p>
+</main>
+<footer>
+  <span>© 2026 IS ART SHOP SOLUTIONS S.L.</span>
+  <a href="/trabajadordigital/condiciones/">Condiciones de compra</a>
+  <a href="/politica-privacidad/">Privacidad</a>
+</footer>
+<script>
+(() => { const r = new URLSearchParams(location.search).get('r'); const t = ['a','b','c'].includes(r) ? r : 'b'; document.querySelectorAll('[data-r]').forEach((el) => { el.hidden = !el.dataset.r.split(',').includes(t); }); })();
+</script>
+<script>
+/* Medición de la compra: solo si la persona aceptó las cookies en la landing
+   (preferencia 'cookie-consent' de laschicasdeisart.com). Mismos IDs que /tallerIA. */
+(() => {
+  let ok = false;
+  try { ok = localStorage.getItem('cookie-consent') === 'accepted'; } catch {}
+  if (!ok || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  /* eslint-disable */
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script','ykc9vrnes0');
+  /* eslint-enable */
+  window.fbq('init', '1788439929006625');
+  window.fbq('track', 'PageView');
+  window.clarity('set', 'landing', 'trabajadordigital');
+  // Una sola compra por visita, aunque se recargue la página.
+  let seen = false;
+  try { seen = sessionStorage.getItem('trabajadordigital_compra') === '1'; sessionStorage.setItem('trabajadordigital_compra', '1'); } catch {}
+  if (!seen) {
+    const now = Date.now();
+    const amount = now < Date.parse('2027-01-01T00:00:00+01:00') ? 67 : now < Date.parse('2027-01-25T00:00:00+01:00') ? 97 : now < Date.parse('2027-02-01T00:00:00+01:00') ? 147 : 197;
+    window.fbq('track', 'Purchase', { content_name: 'Trabajador digital', value: amount, currency: 'EUR' });
+    window.clarity('event', 'compra_completada');
+  }
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-track]');
+    if (el) window.clarity('event', el.dataset.track);
+  }, true);
+})();
+</script>
+</body>
+</html>
