@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Crea tu primer trabajador digital · Taller de Las Chicas de IsART</title>
-<meta name="description" content="Un trabajador con IA al que le escribes desde el móvil: guiones, correos, historias, propuestas. Lo entrenas una vez y te entrega el trabajo para revisar.">
+<meta name="description" content="Un trabajador con IA al que le escribes desde el móvil: edita tus vídeos, los programa en tu Instagram y prepara guiones, correos y propuestas.">
 <link rel="canonical" href="https://laschicasdeisart.com/trabajadordigital/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://laschicasdeisart.com/trabajadordigital/">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Las Chicas de IsART">
 <meta property="og:title" content="Crea tu primer trabajador digital">
-<meta property="og:description" content="Escríbele desde el móvil y te entrega el trabajo hecho.">
+<meta property="og:description" content="Escríbele desde el móvil: edita tus vídeos y los programa en tu Instagram.">
 <meta name="theme-color" content="#0a0a0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,6 +88,12 @@ p { text-wrap: pretty; }
 .botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-weight: 700; text-align: center; }
 .botones span { padding: 10px 4px; border-radius: 12px; background: rgba(255,255,255,.1); }
 .pie { margin-top: 10px; font-size: 1rem; color: var(--mut); text-align: center; }
+
+/* Vídeo e Instagram */
+.video { display: grid; gap: 28px; }
+.video .lista { gap: 18px; } .video .lista b { display: block; font-size: 1.15rem; line-height: 1.3; } .video .lista span { color: var(--mut); }
+.charla { padding: 16px; display: grid; gap: 12px; font-size: 1rem; line-height: 1.42; }
+@media (min-width: 940px) { .video { grid-template-columns: 1.15fr .85fr; gap: 52px; align-items: center; } }
 
 /* Precio por fechas */
 .tramos { display: grid; gap: 10px; }
@@ -189,7 +195,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 <section class="hero"><div class="wrap">
   <div>
     <h1>Crea tu primer trabajador digital</h1>
-    <p class="sub">Deja de hacerlo todo tú. Escríbele desde el móvil a tu empleado de IA y ahorra tiempo en guiones, correos, historias y propuestas.</p>
+    <p class="sub">Deja de hacerlo todo tú. Escríbele desde el móvil a tu empleado de IA: edita tus vídeos, los programa en tu Instagram y te prepara guiones, correos y propuestas.</p>
     <div class="precio"><b data-precio>67 €</b>
       <span data-tiers="0">El 1 de enero sube a 97 €</span>
       <span data-tiers="1">El 25 de enero sube a 147 €</span>
@@ -231,7 +237,31 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   </div>
 </div></section>
 
-<!-- 2 · EL PRECIO SUBE -->
+<!-- 2 · LO QUE MÁS LLAMA LA ATENCIÓN: VÍDEO E INSTAGRAM -->
+<section aria-labelledby="video-t"><div class="wrap video">
+  <div>
+    <h2 id="video-t">Tú grabas. Tu trabajador edita el vídeo y lo publica en tu Instagram.</h2>
+    <ul class="lista">
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Edita con tu estilo</b><span>Quita silencios y frases repetidas. Pone subtítulos, música y portada. Aprende de tus reels o de cómo ya editas con Claude.</span></div></li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Te lo manda al móvil</b><span>Con el texto de la publicación ya escrito. ¿Quieres un cambio? Se lo dices y hace otra versión.</span></div></li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Lo publica o lo programa</b><span>Eliges el día y la hora desde Telegram. Nada sale en tu Instagram sin tu sí.</span></div></li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Lee y ordena tus carpetas</b><span>Solo las que tú elijas. Te enseña los cambios antes de hacerlos y se pueden deshacer.</span></div></li>
+    </ul>
+  </div>
+  <div><div class="movil" role="img" aria-label="Ejemplo de conversación: pides que edite un vídeo, lo recibes y lo programas en Instagram">
+    <header><i>L</i><div>Lola<small>Tu trabajadora · Telegram</small></div></header>
+    <div class="charla">
+      <p class="yo">Edita el vídeo de la receta de tarta</p>
+      <div class="bot"><p><b>🎬 Tarta sin horno</b><br>He quitado la toma repetida y los silencios. Te mando el vídeo, la portada y el texto.</p></div>
+      <p class="botones"><span>✏️ Corregir</span><span>📲 Programar</span></p>
+      <p class="yo">Prográmalo para el viernes a las 18:30</p>
+      <div class="bot"><p><b>📲 ¿Lo programo?</b><br>Viernes a las 18:30</p></div>
+      <p class="yo">✅ Sí, prográmalo</p>
+    </div></div>
+    <p class="pie">Ejemplo de conversación.</p></div>
+</div></section>
+
+<!-- 3 · EL PRECIO SUBE -->
 <section aria-labelledby="precio-t"><div class="wrap estrecho">
   <h2 id="precio-t">Cuanto antes entras, menos pagas</h2>
   <p style="margin:-10px 0 18px">El taller y tu trabajador digital son los mismos. Cambia el precio, y los directos de regalo son solo hasta el 31 de enero.</p>
@@ -246,7 +276,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   <p class="remate" data-tiers="2">Si esperas a febrero pagas 50 € más y te quedas sin los dos directos.</p>
 </div></section>
 
-<!-- 3 · DOLOR Y PROMESA -->
+<!-- 4 · DOLOR Y PROMESA -->
 <section aria-labelledby="dolor-t"><div class="wrap">
   <h2 id="dolor-t">Deja de corregir a la IA. Entrénala de verdad.</h2>
   <div class="duo">
@@ -263,7 +293,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
     <figcaption><h3>Míralo en un móvil de verdad</h3><p>Le pides algo para las 12 y te pregunta antes de programarlo. Le mandas un audio y te contesta. Le dices cómo quieres que sea y cambia.</p><small>Es el trabajador de prueba de María.</small></figcaption></figure>
 </div></section>
 
-<!-- 4 · CÓMO FUNCIONA Y LÍMITES -->
+<!-- 5 · CÓMO FUNCIONA Y LÍMITES -->
 <section aria-labelledby="como-t"><div class="wrap">
   <h2 id="como-t">Lo creas en tres pasos, sin programar</h2>
   <ol class="tres">
@@ -271,16 +301,17 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
     <li class="caja"><b><span class="n">2.</span> Te enseñamos a entrenarlo</b><p>Le cuentas qué vendes, a quién y cómo hablas. Son pantallas con botones seleccionables, pensadas para personas que no saben programar.</p></li>
     <li class="caja"><b><span class="n">3.</span> Le escribes</b><p>Le mandas encargos desde el móvil o se los programas: «Todos los lunes a las 9, prepárame la semana».</p></li>
   </ol>
-  <div class="caja" style="margin-top:14px"><h3 style="margin-bottom:8px">Hace lo que le toca. Y nada más.</h3><p style="color:var(--mut)">Solo te contesta a ti. No envía correos, no publica y no borra tus archivos. Te entrega el trabajo y tú decides. Como cualquiera, puede equivocarse: revísalo antes de usarlo.</p></div>
+  <div class="caja" style="margin-top:14px"><h3 style="margin-bottom:8px">Hace lo que le toca. Y nada más.</h3><p style="color:var(--mut)">Solo te contesta a ti. No envía correos, no borra tus archivos y no publica nada sin tu sí. Te entrega el trabajo y tú decides. Como cualquiera, puede equivocarse: revísalo antes de usarlo.</p></div>
 </div></section>
 
-<!-- 5 · OFERTA -->
+<!-- 6 · OFERTA -->
 <section id="oferta" aria-labelledby="oferta-t"><div class="wrap estrecho"><div class="oferta">
   <span class="chapa" data-chapa></span>
   <h2 id="oferta-t">Esto es lo que te llevas</h2>
   <ul class="lista">
-    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Tu trabajador digital, para siempre</b><span>Con 9 habilidades, personalizable.</span></div></li>
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Tu trabajador digital, para siempre</b><span>Escribe, edita tus vídeos y los programa en tu Instagram. Con 9 habilidades, personalizable.</span></div></li>
     <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>El taller: 11 clases cortas grabadas</b><span><span data-tiers="0,1,2" style="display:inline;color:#fff;font-weight:700">Se abren el 1 de febrero. </span>Paso a paso y a tu ritmo, con un año de acceso.</span></div></li>
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Novedad: vídeos e Instagram, paso a paso</b><span>Con una clase dedicada a programar tus vídeos y su guía en PDF.</span></div></li>
   </ul>
   <div class="regalos" data-tiers="0,1,2">
     <h3>De regalo por entrar ahora</h3>
@@ -294,11 +325,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   <div class="reloj" id="reloj" role="group" aria-label="Tiempo que queda a este precio"><div><b data-d>0</b><span>días</span></div><div><b data-h>0</b><span>horas</span></div><div><b data-m>0</b><span>min</span></div></div>
   <p class="nota" data-sube style="color:var(--gold);font-weight:700;text-align:center"></p>
   <div class="requisitos"><b>Antes de pagar, comprueba que tienes:</b>
-    <ul class="lista"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Un ordenador con Windows 10 u 11, o un Mac con macOS 13 o más nuevo</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Telegram en el móvil</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Un plan Claude Pro. Se paga aparte: unos 20 $ al mes más impuestos</li></ul>
+    <ul class="lista"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Un ordenador con Windows 10 u 11, o un Mac con macOS 13 o más nuevo</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Telegram en el móvil</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Un plan Claude Pro. Se paga aparte: unos 20 $ al mes más impuestos</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div>Para que edite vídeos: 8 GB de memoria. Si es un Mac, con chip de Apple (M1 o posterior)</div></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div>Para publicar en Instagram: una cuenta profesional, que es gratis, y una de Facebook</div></li></ul>
     <p>No hay devoluciones. <a href="condiciones/">Lee las condiciones</a>.</p></div>
 </div></div></section>
 
-<!-- 6 · CONFIANZA -->
+<!-- 7 · CONFIANZA -->
 <section aria-labelledby="quien-t"><div class="wrap quien">
   <img src="img/nosotras-nave.jpg" width="1200" height="644" loading="lazy" alt="María e Irene con traje espacial, junto a Arto, en su nave">
   <div><h2 id="quien-t">Te enseñamos Irene y María</h2>
@@ -308,17 +339,18 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   </div>
 </div></section>
 
-<!-- 7 · DUDAS. -->
+<!-- 8 · DUDAS. -->
 <section aria-labelledby="dudas-t"><div class="wrap estrecho">
   <h2 id="dudas-t">Dudas rápidas</h2>
-  <details><summary>¿Cuánto tiempo necesito?</summary><div>Tú marcas el ritmo. Son 11 clases grabadas: puedes hacer una, parar y seguir otro día. Tienes un año.</div></details>
+  <details><summary>¿Cuánto tiempo necesito?</summary><div>Tú marcas el ritmo. Son 11 clases grabadas, más la parte de vídeos e Instagram: puedes hacer una, parar y seguir otro día. Tienes un año.</div></details>
   <details><summary>¿Por qué pagar ahora si empieza en febrero?</summary><div><span data-tiers="0,1,2">Porque ahora es más barato y te llevas de regalo dos directos de preguntas con nosotras. El 1 de febrero te llegan por correo las clases y tu trabajador digital.</span><span data-tiers="3">El taller ya está abierto: recibes el acceso por correo tras la compra.</span></div></details>
   <details><summary>¿Tengo que saber de tecnología?</summary><div>No. Pegas una frase y sigues pantallas con botones. Si algo falla, hay un botón, «Algo no va», que lo revisa y te dice qué hacer. No hacemos instalaciones en tu ordenador.</div></details>
   <details><summary>¿Qué más tengo que pagar?</summary><div>Solo Claude Pro, si no lo tienes: unos 20 $ al mes más impuestos, directamente a Claude. Telegram es gratis y no hace falta contratar nada más. El precio lo pone Claude y puede cambiar.</div></details>
-  <details><summary>¿Funciona con el ordenador apagado?</summary><div>No. Le escribes desde el móvil, pero trabaja en tu ordenador, que tiene que estar encendido y despierto. Si estaba apagado, lee tus mensajes al volver, siempre que no pasen más de 24 horas.</div></details>
-  <details><summary>¿Qué no hace?</summary><div>No se conecta a otros programas ni contesta a tus clientes por su cuenta. Prepara textos y documentos para que tú los revises.</div></details>
+  <details><summary>¿Funciona con el ordenador apagado?</summary><div>No. Le escribes desde el móvil, pero trabaja en tu ordenador, que tiene que estar encendido y despierto. Si estaba apagado, lee tus mensajes al volver, siempre que no pasen más de 24 horas. Para publicar un vídeo programado también tiene que estar encendido a esa hora; si no lo estaba, lo publica al volver y, si han pasado más de tres horas, te pregunta antes.</div></details>
+  <details><summary>¿Cómo se conecta con mi Instagram?</summary><div>Una sola vez, en siete pasos que ves en pantalla. La conexión es tuya y se guarda en tu ordenador: nosotras no la vemos. Al terminar, tu trabajador comprueba que funciona sin publicar nada. Por ahora, una cuenta de Instagram por trabajador.</div></details>
+  <details><summary>¿Qué no hace?</summary><div>No contesta a tus clientes ni envía correos por su cuenta. Fuera de tu ordenador, solo se conecta con Telegram, con Claude y, si tú quieres, con tu Instagram. Edita vídeos en los que hablas; no crea animaciones ni graba por ti.</div></details>
   <details><summary>¿Hay devoluciones?</summary><div>No, al ser contenido digital, salvo cobro duplicado o que no pudiéramos impartir el taller. Por eso te pedimos que compruebes antes los requisitos. Está todo en las <a href="condiciones/">condiciones de compra</a>.</div></details>
-  <details><summary>Ver el temario completo</summary><div><h3>1. Elige</h3>Mira qué vas a tener · ¿A quién contratarías?<h3>2. Prepara</h3>Instálalo con una frase · Llévatelo a Telegram · Recibe tu primera entrega<h3>3. Personaliza</h3>Preséntale tu negocio · Enséñale a hacerlo como tú<h3>4. Prueba y corrige</h3>Haz el primer encargo · Que la corrección se quede<h3>5. Programa y verifica</h3>Programa la entrega · ¿Ha trabajado sin ti?</div></details>
+  <details><summary>Ver el temario completo</summary><div><h3>1. Elige</h3>Mira qué vas a tener · ¿A quién contratarías?<h3>2. Prepara</h3>Instálalo con una frase · Llévatelo a Telegram · Recibe tu primera entrega<h3>3. Personaliza</h3>Preséntale tu negocio · Enséñale a hacerlo como tú<h3>4. Prueba y corrige</h3>Haz el primer encargo · Que la corrección se quede<h3>5. Programa y verifica</h3>Programa la entrega · ¿Ha trabajado sin ti?<h3>Novedad: vídeos e Instagram</h3>Dale una carpeta · Tu primer vídeo editado · Enséñale tu estilo · Programa tus vídeos en Instagram</div></details>
 </div></section>
 
 <section class="fin"><div class="wrap estrecho">
