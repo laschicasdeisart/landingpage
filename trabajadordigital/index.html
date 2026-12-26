@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Crea tu primer trabajador digital · Taller de Las Chicas de IsART</title>
-<meta name="description" content="Crea un trabajador digital que conoce tu negocio, mándale encargos por Telegram y recibe el borrador hecho. Taller grabado dentro de El Propulsor, a tu ritmo.">
+<meta name="description" content="Un trabajador con IA al que le escribes desde el móvil: guiones, correos, historias, propuestas. Lo entrenas una vez y te entrega el trabajo para revisar.">
 <link rel="canonical" href="https://laschicasdeisart.com/trabajadordigital/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://laschicasdeisart.com/trabajadordigital/">
@@ -15,554 +15,328 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Las Chicas de IsART">
 <meta property="og:title" content="Crea tu primer trabajador digital">
-<meta property="og:description" content="¿Qué tarea te gustaría encontrarte hecha el lunes cuando abras el ordenador?">
+<meta property="og:description" content="Escríbele desde el móvil y te entrega el trabajo hecho.">
 <meta name="theme-color" content="#0a0a0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* Estilo visual de El Propulsor (el mismo de /tallerIA/): espacio oscuro, cian + violeta, marcos metálicos, Poppins */
-:root {
-  --bg: #0a0a0f; --cyan: #22d3ee; --cyan-dim: #0891b2; --violet: #a855f7; --gold: #fbbf24;
-  --text: #fff; --mut: rgba(255,255,255,.74); --line: rgba(255,255,255,.12);
-  --wrap: 1120px; --gutter: clamp(18px, 4vw, 44px); --ease: cubic-bezier(.16, 1, .3, 1);
-}
+:root { --bg: #0a0a0f; --cyan: #22d3ee; --gold: #fbbf24; --text: #fff; --mut: rgba(255,255,255,.8); --line: rgba(255,255,255,.16); --caja: #12172a; --gutter: clamp(18px, 4vw, 44px); --ease: cubic-bezier(.16, 1, .3, 1); }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-html { background: var(--bg); color: var(--text); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; -webkit-font-smoothing: antialiased; }
-body { font-family: 'Poppins', system-ui, sans-serif; font-size: 17px; line-height: 1.6; overflow-x: clip; }
+html { background: var(--bg); color: var(--text); scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+body { font: 400 18px/1.5 'Poppins', system-ui, sans-serif; overflow-x: clip; background: radial-gradient(ellipse 90% 620px at 50% 0, rgba(34,211,238,.16), transparent) no-repeat; }
 img { display: block; max-width: 100%; }
-a { color: inherit; }
+a { color: inherit; text-underline-offset: 3px; }
+ul, ol { list-style: none; }
 :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
 .skip { position: absolute; left: -999px; top: 8px; background: #fff; color: #000; padding: 10px 14px; border-radius: 8px; z-index: 100; }
 .skip:focus { left: 8px; }
-.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); position: relative; z-index: 1; }
-section { padding: clamp(56px, 8vw, 100px) 0; position: relative; }
-section.pt0 { padding-top: 0; }
-h1, h2, h3 { font-weight: 800; letter-spacing: -.05em; line-height: 1.06; text-wrap: balance; }
-h2 { font-size: clamp(1.9rem, 4.8vw, 3.1rem); font-weight: 900; }
-h3 { font-size: 1.2rem; letter-spacing: -.03em; line-height: 1.2; font-weight: 700; }
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 var(--gutter); }
+.estrecho { max-width: 820px; }
+section { padding: clamp(34px, 5vw, 60px) 0; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.025em; line-height: 1.14; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 9vw, 3.7rem); line-height: 1.06; }
+h2 { font-size: clamp(1.75rem, 5vw, 2.6rem); margin-bottom: 22px; }
+h3 { font-size: 1.2rem; }
 p { text-wrap: pretty; }
-.grad { background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.eyebrow { display: inline-block; font-size: .9rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 14px; }
-.lead { font-size: clamp(1.06rem, 1.6vw, 1.2rem); color: var(--mut); max-width: 58ch; }
-.lead b, .lead strong { color: #fff; }
-.head { margin-bottom: clamp(28px, 5vw, 50px); }
-.head h2 { max-width: 21ch; }
-.head .lead { margin-top: 16px; }
-.head.center { text-align: center; }
-.head.center h2, .head.center .lead { margin-left: auto; margin-right: auto; }
+.i { width: 24px; height: 24px; flex: none; margin-top: 2px; }
+.lista { display: grid; gap: 12px; }
+.lista li { display: flex; gap: 12px; align-items: flex-start; }
+.caja { background: var(--caja); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
 
-/* Fondo espacial */
-.fondo { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-  background:
-    radial-gradient(1px 1px at 12% 18%, #fff9, transparent 60%), radial-gradient(1px 1px at 78% 12%, #fff9, transparent 60%),
-    radial-gradient(1.5px 1.5px at 88% 66%, #fff8, transparent 60%), radial-gradient(1px 1px at 34% 80%, #fff7, transparent 60%),
-    radial-gradient(1.5px 1.5px at 60% 30%, #fff9, transparent 60%), radial-gradient(1px 1px at 6% 72%, #fff8, transparent 60%),
-    radial-gradient(ellipse 120% 80% at 50% 0%, transparent 35%, rgba(3,4,10,.8) 100%); }
-.fondo i { position: absolute; border-radius: 50%; mix-blend-mode: screen; animation: aurora 26s ease-in-out infinite alternate; }
-.fondo i:nth-child(1) { width: 90vmax; height: 90vmax; left: -35vmax; top: -45vmax; background: radial-gradient(closest-side, rgba(34,211,238,.22), transparent); }
-.fondo i:nth-child(2) { width: 80vmax; height: 80vmax; right: -35vmax; top: -10vmax; background: radial-gradient(closest-side, rgba(168,85,247,.20), transparent); animation-duration: 34s; animation-direction: alternate-reverse; }
-.fondo i:nth-child(3) { width: 70vmax; height: 70vmax; left: 10vmax; bottom: -45vmax; background: radial-gradient(closest-side, rgba(59,130,246,.16), transparent); animation-duration: 40s; }
-.fondo::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 72px 72px; background-position: center top; -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 20%, transparent 75%); }
-@keyframes aurora { to { transform: translate3d(6vmax, 5vmax, 0) scale(1.12); } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 0 26px; border-radius: 14px; border: 0; background: var(--cyan); color: #0a0a0f; font: 800 1.12rem/1.15 'Poppins', sans-serif; text-decoration: none; text-align: center; cursor: pointer; box-shadow: 0 8px 28px rgba(34,211,238,.3); transition: transform .2s var(--ease), filter .2s; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn.small { white-space: nowrap; min-height: 46px; padding: 0 16px; font-size: 1rem; box-shadow: none; }
+.btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.5); }
 
-/* Marcos y chapas */
-.marco { --mw: 22px; border: var(--mw) solid transparent; border-image: url(img/propulsor/marco-modal.webp) 100 fill / var(--mw) stretch; filter: drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
-.marco-s { --mw: 14px; }
-.marco-oro { border-image-source: url(img/propulsor/marco-oro.webp); filter: drop-shadow(0 0 18px rgba(255,140,0,.28)) drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
-.chapa { display: inline-block; background: linear-gradient(135deg, #fde68a, #f59e0b 55%, #ff7a00); color: #1a1000; font-weight: 900; font-size: .9rem; padding: 6px 14px; border-radius: 999px; }
-
-/* Botones */
-@keyframes pulso { 0%, 100% { box-shadow: 0 0 0 1px rgba(34,211,238,.5), 0 0 18px rgba(34,211,238,.35), 0 8px 24px rgba(8,145,178,.3); } 50% { box-shadow: 0 0 0 1px rgba(34,211,238,.9), 0 0 34px rgba(34,211,238,.7), 0 8px 34px rgba(8,145,178,.5); } }
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 0 28px; border-radius: 12px; border: 0; background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dim) 100%); color: #0a0a0f; font: 800 1.08rem/1.15 'Poppins', sans-serif; letter-spacing: -.03em; text-decoration: none; text-align: center; cursor: pointer; transition: transform .2s var(--ease), filter .2s; animation: pulso 2.4s ease-in-out infinite; }
-.btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
-.btn .arrow { transition: transform .2s var(--ease); }
-.btn:hover .arrow { transform: translateX(3px); }
-.btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); animation: none; }
-.btn.small { min-height: 44px; padding: 0 16px; font-size: .95rem; }
-.meta { font-size: .92rem; color: var(--mut); margin-top: 12px; }
-.meta b { color: #fff; }
-
-/* Aviso de precio y cabecera */
-.aviso { position: relative; z-index: 41; background: linear-gradient(90deg, #f59e0b, #ff7a00); color: #1a1000; text-align: center; font-weight: 800; font-size: .95rem; line-height: 1.3; padding: 9px 14px; }
-.aviso a { text-underline-offset: 3px; }
-.top { position: sticky; top: 0; z-index: 40; background: rgba(10,10,15,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.aviso { background: var(--gold); color: #1a1000; text-align: center; font-weight: 700; font-size: 1rem; line-height: 1.3; padding: 10px 14px; }
+.top { position: sticky; top: 0; z-index: 40; background: rgba(10,10,15,.94); border-bottom: 1px solid transparent; }
 .top.scrolled { border-color: var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 10px; }
-.brand { display: flex; min-width: 0; margin-left: -14px; }
-.brand img { width: auto; height: 40px; object-fit: contain; }
-.top-acciones { display: flex; align-items: center; gap: 8px; }
-@media (max-width: 520px) { .top .ghost .largo { display: none; } .top .btn.small { padding: 0 12px; } .brand img { height: 30px; } }
+.brand img { width: auto; height: 30px; }
+.top-acciones { display: flex; gap: 8px; }
 
-/* Hero */
-.hero { padding-top: clamp(22px, 4vw, 56px); padding-bottom: clamp(40px, 6vw, 72px); }
-.hero .wrap { display: grid; gap: 20px; grid-template-areas: "top" "buy" "win" "more"; }
-.h-top { grid-area: top; } .h-buy { grid-area: buy; } .h-win { grid-area: win; min-width: 0; } .h-more { grid-area: more; }
-.hero h1 { font-size: clamp(2.1rem, 8.4vw, 3.6rem); font-weight: 900; line-height: 1.03; margin-bottom: 14px; }
-.h-sub { font-size: clamp(1.15rem, 2.2vw, 1.4rem); font-weight: 700; line-height: 1.3; margin-bottom: 10px; text-wrap: balance; }
-.h-buy .btn { width: 100%; }
-.h-price { margin-top: 12px; font-size: .95rem; color: var(--mut); text-align: center; }
-.h-price b { color: #fff; font-size: 1.45rem; font-weight: 900; letter-spacing: -.04em; margin-right: 4px; }
-.sube { margin-top: 8px; font-size: .95rem; font-weight: 700; color: var(--gold); text-align: center; }
-.ticks { list-style: none; display: grid; gap: 8px; margin-top: 16px; font-weight: 600; font-size: 1rem; }
-.ticks li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
-.ticks svg { margin-top: 3px; }
-@media (min-width: 960px) {
-  .hero .wrap { grid-template-columns: 1fr 1fr; grid-template-areas: "top win" "buy win" "more win"; column-gap: 52px; row-gap: 22px; align-items: center; }
-  .h-buy .btn { width: auto; }
-  .h-price, .sube { text-align: left; }
-}
+.hero { padding-top: clamp(24px, 4vw, 52px); }
+.hero .wrap { display: grid; gap: 26px; }
+.sub { font-size: clamp(1.2rem, 3vw, 1.4rem); font-weight: 600; line-height: 1.35; margin: 14px 0 20px; }
+.precio { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.precio b { font-size: 3.2rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+.precio span { color: var(--gold); font-weight: 700; line-height: 1.3; }
+.hero .btn { width: 100%; }
+.nota { margin-top: 14px; font-size: 1rem; color: var(--mut); }
+.nota b { color: #fff; }
+@media (min-width: 940px) { .hero .wrap { grid-template-columns: 1.02fr .98fr; gap: 52px; align-items: center; } }
 
-/* Ventana de ejemplo (la carpeta del trabajador) */
-.win { border-radius: 16px; overflow: hidden; background: #0d1020; border: 1px solid rgba(34,211,238,.45); box-shadow: 0 0 46px rgba(34,211,238,.22); }
-.win-bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: #161a30; border-bottom: 1px solid var(--line); font-size: .92rem; font-weight: 600; color: var(--mut); }
-.win-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3f5c; flex: none; }
-.win-bar span { margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.win-doc { padding: 16px 16px 18px; display: grid; gap: 12px; font-size: .98rem; line-height: 1.5; }
-.win-doc p { max-width: 88%; }
-.win-doc .yo { justify-self: end; padding: 12px 14px; border-radius: 12px; background: var(--cyan); color: #0a0a0f; font-weight: 600; }
-.win-doc .bot { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.win-doc .bot span { padding: 11px 6px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.06); text-align: center; font-weight: 700; }
-.win-doc .a { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
-.win-doc .ojo { padding: 12px 14px; border-radius: 12px; background: rgba(251,191,36,.12); border: 1px solid rgba(251,191,36,.45); color: #fde68a; font-weight: 600; }
-.win-nota { margin-top: 10px; font-size: .9rem; color: var(--mut); text-align: center; }
+/* Chat con entregas reales */
+.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.chips button { min-height: 48px; padding: 0 6px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.35); background: transparent; color: #fff; font: 700 1rem/1.1 'Poppins', sans-serif; cursor: pointer; }
+.chips button[aria-selected=true] { background: #fff; color: #0a0a0f; border-color: #fff; }
+.movil { border-radius: 22px; overflow: hidden; background: #0e1424; border: 1px solid rgba(34,211,238,.5); box-shadow: 0 0 50px rgba(34,211,238,.2); }
+.movil header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #1a2138; font-weight: 700; line-height: 1.2; }
+.movil header i { width: 42px; height: 42px; border-radius: 50%; background: var(--cyan); color: #0a0a0f; display: grid; place-items: center; font-style: normal; font-weight: 800; }
+.movil header small { display: block; font-size: 1rem; font-weight: 500; color: var(--mut); }
+.paneles { display: grid; }
+.panel { grid-area: 1 / 1; padding: 16px; display: grid; gap: 12px; align-content: start; font-size: 1rem; line-height: 1.42; visibility: hidden; }
+.panel.on { visibility: visible; }
+.yo, .bot { padding: 12px 15px; border-radius: 16px; }
+.yo { justify-self: end; max-width: 90%; background: var(--cyan); color: #0a0a0f; font-weight: 600; border-bottom-right-radius: 4px; }
+.bot { max-width: 96%; background: #222a45; border-bottom-left-radius: 4px; display: grid; gap: 8px; }
+.panel.on > * { animation: sale .45s var(--ease) backwards; }
+.panel.on > :nth-child(2) { animation-delay: .45s; } .panel.on > :nth-child(3) { animation-delay: .8s; }
+@keyframes sale { from { opacity: 0; transform: translateY(10px); } }
+.botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-weight: 700; text-align: center; }
+.botones span { padding: 10px 4px; border-radius: 12px; background: rgba(255,255,255,.1); }
+.pie { margin-top: 10px; font-size: 1rem; color: var(--mut); text-align: center; }
 
-/* Bloques */
-.pains { display: grid; gap: 12px; }
-@media (min-width: 760px) { .pains { grid-template-columns: repeat(2, 1fr); } }
-.pain { padding: 18px 20px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); font-weight: 600; font-size: 1.04rem; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
-.punch { margin-top: clamp(26px, 4vw, 42px); font-size: clamp(1.45rem, 3.4vw, 2.2rem); font-weight: 900; letter-spacing: -.05em; line-height: 1.14; max-width: 24ch; }
-.cards { display: grid; gap: 16px; }
-@media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1020px) { .cards.c3 { grid-template-columns: repeat(3, 1fr); } }
-.card { padding: 22px; border-radius: 18px; background: rgba(10,15,30,.6); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
-.card .n { font-size: 2rem; font-weight: 900; letter-spacing: -.05em; line-height: 1; background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.card .tag { font-size: .9rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
-.card p { color: var(--mut); font-size: 1rem; line-height: 1.55; }
-.card.yes { background: linear-gradient(135deg, rgba(34,211,238,.16), rgba(168,85,247,.18)); border-color: rgba(34,211,238,.5); }
-.card.yes p { color: #fff; }
-.cta-mid { margin-top: 34px; text-align: center; }
-.cta-mid .btn { width: 100%; max-width: 440px; }
+/* Precio por fechas */
+.tramos { display: grid; gap: 10px; }
+.real { margin: 14px 0 0; display: grid; gap: 18px; padding: 18px; border-radius: 20px; background: var(--caja); border: 1px solid var(--line); }
+.real video { width: 100%; height: auto; border-radius: 14px; display: block; background: #0b0b12; }
+.real p { color: var(--mut); margin-top: 8px; } .real small { display: block; font-size: 1rem; margin-top: 10px; color: var(--mut); }
+@media (min-width: 820px) { .real { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 34px; } }
+.pronto { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-style: normal; font-weight: 800; line-height: 1; }
+.promesa { text-align: left; max-width: 480px; margin: 0 auto 22px; }
+.promesa b { display: block; } .promesa span { color: var(--mut); }
+.cierre { font-weight: 700; font-size: 1.2rem; margin-bottom: 22px; }
+.tramo { display: grid; grid-template-columns: 128px 1fr; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--caja); border: 1px solid var(--line); }
+.tramo .eur { display: block; font-size: 2.1rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; white-space: nowrap; }
+.tramo .cuando { font-size: 1rem; font-weight: 600; line-height: 1.25; margin-top: 4px; }
+.tramo ul { display: grid; gap: 5px; font-size: 1rem; line-height: 1.25; }
+.tramo ul li { display: grid; grid-template-columns: 20px 1fr; gap: 6px; font-weight: 600; }
+.tramo .tiene > :first-child { color: var(--cyan); font-weight: 800; }
+.tramo .pierde { color: rgba(255,255,255,.62); font-weight: 400; }
+.tramo .pierde > :last-child { text-decoration: line-through; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tramo .ya { display: none; }
+.tramo.ahora { border: 2px solid var(--gold); background: #2a2210; }
+.tramo.ahora .eur { color: var(--gold); font-size: 2.6rem; }
+.tramo.ahora .ya { display: inline-block; background: var(--gold); color: #1a1000; border-radius: 999px; padding: 1px 12px; font-size: 1rem; font-weight: 800; margin-bottom: 4px; }
+@media (min-width: 640px) { .tramo { grid-template-columns: 240px 1fr; padding: 16px 24px; } }
+.tramo.pasado { display: none; }
+.remate { margin-top: 16px; font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
 
-/* Semana */
-.dias { display: grid; gap: 10px; max-width: 860px; }
-.dia { display: grid; grid-template-columns: 74px 1fr; gap: 14px; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); align-items: start; }
-.dia b { font-weight: 800; color: var(--cyan); font-size: .98rem; line-height: 1.3; }
-.dia strong { display: block; font-weight: 700; }
-.dia span { color: var(--mut); font-size: .98rem; }
-/* En ordenador los pasos van en fila, para aprovechar el ancho */
-@media (min-width: 1020px) {
-  .dias { max-width: none; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-  .dia { grid-template-columns: 1fr; gap: 8px; padding: 20px 18px; align-content: start; }
-  .dia b { font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; }
-  .dia strong { font-size: 1.08rem; line-height: 1.25; margin-bottom: 6px; }
-}
-.dia.vivo { background: linear-gradient(135deg, rgba(251,191,36,.14), rgba(255,122,0,.1)); border-color: rgba(251,191,36,.5); }
-.dia.vivo b { color: var(--gold); }
+.duo { display: grid; gap: 14px; }
+.duo h3 { margin-bottom: 14px; }
+.caja.si { border-color: var(--cyan); background: #0d2430; }
+.tres { display: grid; gap: 14px; }
+.tres .caja b { display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+.tres .caja p { color: var(--mut); }
+.tres .n { color: var(--cyan); }
+@media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } .tres { grid-template-columns: repeat(3, 1fr); } .caja { padding: 24px; } }
 
-/* Dudas con respuesta */
-.miedos { display: grid; gap: 14px; }
-@media (min-width: 820px) { .miedos { grid-template-columns: repeat(2, 1fr); } }
-.miedo { padding: 22px; border-radius: 18px; background: rgba(10,15,30,.6); border: 1px solid rgba(34,211,238,.2); }
-.miedo h3 { margin-bottom: 8px; }
-.miedo p { color: var(--mut); }
+.oferta { border: 2px solid var(--gold); border-radius: 24px; background: var(--caja); padding: clamp(20px, 4vw, 40px); }
+.chapa { display: inline-block; background: var(--gold); color: #1a1000; font-weight: 800; font-size: 1rem; line-height: 1.3; padding: 5px 14px; border-radius: 999px; margin-bottom: 14px; }
+.oferta .lista b { display: block; line-height: 1.3; }
+.oferta .lista span { font-size: 1rem; color: var(--mut); display: block; line-height: 1.4; }
+.regalos { margin: 20px 0; padding: 18px; border-radius: 16px; background: #2a2210; }
+.regalos h3 { color: var(--gold); margin-bottom: 14px; }
+.total { font-size: 4rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-top: 6px; }
+.oferta .btn { width: 100%; margin-top: 18px; }
+.reloj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; text-align: center; }
+.reloj div { padding: 10px 4px; border-radius: 12px; background: rgba(251,191,36,.14); }
+.reloj b { display: block; font-size: 1.7rem; font-weight: 800; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.reloj span { font-size: 1rem; }
+.requisitos { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 1rem; color: var(--mut); }
+.requisitos b { color: #fff; } .requisitos ul { margin: 12px 0; color: #fff; } .requisitos p { margin-top: 8px; }
 
-.big { text-align: center; padding: clamp(64px, 10vw, 120px) 0; }
-.big h2 { font-size: clamp(2.4rem, 8vw, 5.2rem); line-height: .98; }
-.big p { margin-top: 20px; font-size: clamp(1.08rem, 2vw, 1.35rem); color: var(--mut); }
+.quien { display: grid; gap: 22px; align-items: center; }
+.quien img { width: 100%; height: auto; border-radius: 18px; }
+.quien blockquote { margin-top: 14px; font-weight: 600; line-height: 1.4; }
+.quien cite { display: block; font-style: normal; font-weight: 400; font-size: 1rem; color: var(--mut); }
+@media (min-width: 760px) { .quien { grid-template-columns: .8fr 1.2fr; gap: 40px; } }
 
-.nots { display: grid; gap: 12px; }
-.nots li { list-style: none; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; font-size: 1.05rem; font-weight: 600; padding: 15px 18px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
-.nots li.yes { background: linear-gradient(135deg, rgba(34,211,238,.14), rgba(168,85,247,.16)); border-color: rgba(34,211,238,.4); }
-.duo { display: grid; gap: 22px; }
-@media (min-width: 860px) { .duo { grid-template-columns: 1fr 1fr; } }
-.duo h3 { margin-bottom: 12px; font-size: 1.3rem; }
-
-.about { display: grid; gap: clamp(26px, 5vw, 60px); align-items: center; }
-@media (min-width: 900px) { .about { grid-template-columns: 1.1fr .9fr; } }
-.about figure { padding: 4px; }
-.about figure img { width: 100%; height: auto; }
-.quote { margin-top: 22px; font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; padding-left: 18px; border-left: 4px solid var(--cyan); }
-
-/* Tramos de precio */
-.tramos { display: grid; gap: 12px; }
-@media (min-width: 860px) { .tramos { grid-template-columns: repeat(4, 1fr); } }
-.tramo { padding: 20px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
-.tramo .cuando { font-size: .92rem; font-weight: 700; color: var(--mut); }
-.tramo .eur { display: block; font-size: 2.5rem; font-weight: 900; letter-spacing: -.05em; line-height: 1.1; margin: 4px 0 6px; }
-.tramo p { font-size: .96rem; color: var(--mut); line-height: 1.45; }
-.tramo.pasado { opacity: .45; }
-.tramo.ahora { background: linear-gradient(135deg, rgba(34,211,238,.18), rgba(168,85,247,.2)); border-color: var(--cyan); box-shadow: 0 0 34px rgba(34,211,238,.25); }
-.tramo.ahora .cuando { color: var(--cyan); }
-.tramo.ahora p { color: #fff; }
-.tramo .ya { display: none; margin-bottom: 8px; }
-.tramo.ahora .ya { display: inline-block; }
-
-/* Oferta */
-.offer-box { max-width: 780px; margin: 0 auto; padding: 8px; }
-.offer-in { padding: clamp(14px, 3vw, 28px); text-align: center; }
-.offer-in h2 { font-size: clamp(1.8rem, 4.4vw, 2.6rem); margin-top: 14px; }
-.give { text-align: left; margin: 24px auto 20px; max-width: 560px; display: grid; gap: 12px; }
-.give li { list-style: none; display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-weight: 600; font-size: 1.02rem; }
-.give li.bonus { color: var(--gold); }
-.give li small { display: block; font-weight: 500; font-size: .92rem; color: var(--mut); }
-.price-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 14px; }
-.price-line span { font-size: 1rem; color: var(--mut); }
-.price-line .today { font-weight: 800; font-size: 1.1rem; color: #fff; }
-.price-line .price-now { font-size: clamp(3rem, 9vw, 4rem); font-weight: 900; letter-spacing: -.05em; line-height: 1; color: #fff; }
-.offer-in .btn { width: 100%; max-width: 460px; margin-top: 20px; }
-.reloj { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
-.reloj div { min-width: 68px; padding: 10px 6px; border-radius: 12px; background: rgba(251,191,36,.12); border: 1px solid rgba(251,191,36,.45); }
-.reloj b { display: block; font-size: 1.6rem; font-weight: 900; letter-spacing: -.04em; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
-.reloj span { font-size: .9rem; color: var(--mut); }
-
-/* Temario y FAQ */
-.syl { max-width: 860px; display: grid; gap: 12px; }
-.mod { border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.04); overflow: hidden; }
-.mod summary, .faq summary { list-style: none; cursor: pointer; }
-.mod summary::-webkit-details-marker, .faq summary::-webkit-details-marker { display: none; }
-.mod summary { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 18px 20px; font-weight: 800; letter-spacing: -.03em; font-size: 1.08rem; }
-.mod summary small { grid-column: 1; font-weight: 500; font-size: .92rem; color: var(--mut); letter-spacing: 0; }
-.pm { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--cyan); color: var(--cyan); display: grid; place-items: center; transition: transform .25s var(--ease); }
-.mod summary .pm { grid-row: 1 / span 2; grid-column: 2; }
-details[open] > summary .pm { transform: rotate(45deg); background: var(--cyan); color: #0a0a0f; }
-.mod ol { list-style: none; border-top: 1px solid var(--line); }
-.mod li { display: grid; grid-template-columns: 38px 1fr; gap: 4px 10px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
-.mod li:last-child { border-bottom: 0; }
-.mod li b { color: var(--cyan); font-weight: 800; }
-.mod li strong { display: block; font-weight: 700; }
-.mod li span { color: var(--mut); font-size: .95rem; }
-.faq { max-width: 820px; border-top: 1px solid var(--line); }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary { display: flex; justify-content: space-between; gap: 18px; align-items: center; padding: 20px 0; font-weight: 700; font-size: 1.08rem; letter-spacing: -.02em; }
-.faq .answer { padding: 0 0 22px; color: var(--mut); max-width: 66ch; }
-.faq .answer a { color: var(--cyan); }
-
-.closing { text-align: center; }
-.closing h2 { max-width: 19ch; margin: 0 auto; }
-.closing .lead { margin: 16px auto 0; }
-.closing .btn { margin-top: 28px; width: 100%; max-width: 460px; }
-footer { position: relative; z-index: 1; padding: 36px 0 130px; font-size: .92rem; color: var(--mut); border-top: 1px solid var(--line); background: rgba(5,6,12,.7); }
-footer .wrap { display: grid; gap: 14px; }
+details { border-bottom: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 17px 0; font-weight: 700; font-size: 1.08rem; line-height: 1.3; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; font-size: 1.7rem; font-weight: 500; line-height: 1; color: var(--cyan); }
+details[open] summary::after { content: '–'; }
+details > div { padding: 0 0 20px; color: var(--mut); }
+details a { color: var(--cyan); }
+details h3 { color: #fff; font-size: 1.05rem; margin: 14px 0 4px; }
+.fin { text-align: center; }
+.fin .btn { width: 100%; max-width: 460px; }
+footer { padding: 30px 0 130px; font-size: 1rem; color: var(--mut); border-top: 1px solid var(--line); }
+footer .wrap { display: grid; gap: 12px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-footer a { text-underline-offset: 3px; }
-@media (min-width: 900px) { footer { padding-bottom: 36px; } }
 
-.sticky-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(10,10,15,.96); backdrop-filter: blur(12px); border-top: 1px solid rgba(34,211,238,.35); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; transform: translateY(110%); transition: transform .35s var(--ease); }
-.sticky-buy.show { transform: translateY(0); }
-.sticky-buy .info { flex: 1; min-width: 0; line-height: 1.25; }
-.sticky-buy .info strong { font-size: 1.3rem; font-weight: 900; }
-.sticky-buy .info span { display: block; font-size: .9rem; color: var(--gold); font-weight: 600; }
-.sticky-buy .btn { min-height: 50px; padding: 0 20px; font-size: 1rem; }
-@media (min-width: 900px) { .sticky-buy { display: none; } }
-.cookies { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; max-width: 620px; margin: 0 auto; background: rgba(10,15,30,.97); border: 1px solid rgba(34,211,238,.3); border-radius: 18px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
-.cookies p { flex: 1 1 240px; font-size: .92rem; line-height: 1.45; }
-.cookies a { color: var(--cyan); }
+.sticky-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #0a0a0f; border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; transform: translateY(110%); transition: transform .35s var(--ease); }
+.sticky-buy.show { transform: none; }
+.sticky-buy .info { flex: 1; line-height: 1.2; }
+.sticky-buy strong { font-size: 1.45rem; font-weight: 800; }
+.sticky-buy .info span { display: block; font-size: 1rem; color: var(--gold); font-weight: 600; }
+.sticky-buy .btn { min-height: 52px; padding: 0 20px; }
+@media (min-width: 900px) { .sticky-buy { display: none; } footer { padding-bottom: 36px; } }
+.cookies { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; max-width: 620px; margin: 0 auto; background: #12172a; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; box-shadow: 0 12px 32px rgba(0,0,0,.6); }
+.cookies p { flex: 1 1 240px; font-size: 1rem; line-height: 1.35; }
 .cookies-actions { display: flex; gap: 8px; }
-.cookies .btn { min-height: 44px; padding: 0 18px; font-size: .95rem; animation: none; }
-
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .btn, .fondo i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .panel.on > * { animation: none; } .btn, .sticky-buy { transition: none; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<div class="fondo" aria-hidden="true"><i></i><i></i><i></i></div>
-
-<!-- AVISO DE PRECIO: el texto lo pone el script según la fecha -->
-<p class="aviso" id="aviso"><span data-aviso></span> <a href="#oferta" data-track="aviso_ver_oferta">Ver la oferta</a></p>
-
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="brand" href="https://elpropulsor.laschicasdeisart.com/" data-track="cabecera_propulsor"><img src="img/propulsor/logo.png" width="420" height="77" alt="El Propulsor"></a>
-    <div class="top-acciones">
-      <a class="btn small ghost" href="https://elpropulsor.laschicasdeisart.com/login" data-track="cabecera_entrar_miembro" rel="noopener">Entrar<span class="largo"> (soy miembro)</span></a>
-      <a class="btn small" href="#oferta" data-track="cabecera_ver_oferta">Ver precio</a>
-    </div>
+<p class="aviso" id="aviso"><span data-aviso></span></p>
+<header class="top" id="top"><div class="wrap">
+  <a class="brand" href="https://elpropulsor.laschicasdeisart.com/" data-track="cabecera_propulsor"><img src="img/propulsor/logo.png" width="420" height="77" alt="El Propulsor"></a>
+  <div class="top-acciones">
+    <a class="btn small ghost" href="https://elpropulsor.laschicasdeisart.com/login" data-track="cabecera_entrar_miembro" rel="noopener">Entrar</a>
+    <a class="btn small" href="#oferta" data-track="cabecera_ver_oferta">Ver oferta</a>
   </div>
-</header>
+</div></header>
 
 <main id="contenido">
 
-<!-- 1 · PRIMERA PANTALLA -->
-<section class="hero">
-  <div class="wrap">
-    <div class="h-top">
-      <span class="eyebrow">Taller · dentro de El Propulsor · febrero de 2027</span>
-      <h1>Crea tu primer <span class="grad">trabajador digital.</span></h1>
-      <p class="h-sub">¿Qué tarea te gustaría encontrarte hecha el lunes cuando abras el ordenador?</p>
+<!-- 1 · QUÉ ES, CUÁNTO CUESTA Y VERLO FUNCIONAR -->
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Crea tu primer trabajador digital</h1>
+    <p class="sub">Deja de hacerlo todo tú. Escríbele desde el móvil a tu empleado de IA y ahorra tiempo en guiones, correos, historias y propuestas.</p>
+    <div class="precio"><b data-precio>67 €</b>
+      <span data-tiers="0">El 1 de enero sube a 97 € y pierdes un regalo</span>
+      <span data-tiers="1">El 25 de enero sube a 147 €</span>
+      <span data-tiers="2">El 1 de febrero sube a 197 € y se acaban los regalos</span>
+      <span data-tiers="3">Pago único. Acceso un año</span>
     </div>
-    <div class="h-buy">
-        <a class="btn" href="#oferta" data-buy data-track="comprar_hero"><span data-cta>Quiero mi trabajador digital</span> <span class="arrow" aria-hidden="true">→</span></a>
-        <p class="h-price"><b data-precio>67 €</b> pago único · IVA incluido · <a href="#oferta" data-track="hero_ver_oferta" style="color:var(--cyan);font-weight:700;text-underline-offset:3px">ver qué incluye</a></p>
-        <p class="sube" data-sube></p>
+    <a class="btn" href="#oferta" data-buy data-track="comprar_hero"><span data-cta>Quiero mi plaza</span> <span class="arrow" aria-hidden="true">→</span></a>
+    <p class="nota" data-tiers="0,1,2"><b><span data-tiers="0">Las guías de regalo, hoy.</span><span data-tiers="1,2">La guía de regalo, hoy.</span> Las clases, el 1 de febrero.</b> Pago único. Necesitas un Mac y Claude Pro.</p>
+    <p class="nota" data-tiers="3"><b>Empiezas hoy mismo.</b> Pago único. Necesitas un Mac y Claude Pro.</p>
+  </div>
+  <div>
+    <div class="chips" role="tablist" aria-label="Ejemplos de encargos">
+      <button role="tab" id="t0" aria-controls="p0" aria-selected="true" data-track="ejemplo_reel">Un reel</button>
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" data-track="ejemplo_correo">Un correo</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" data-track="ejemplo_semana">Mi semana</button>
     </div>
-    <div class="h-win">
-      <div class="win" role="img" aria-label="Ejemplo de conversación en Telegram: le mandas una consulta a tu trabajador digital, te devuelve el borrador, te avisa de que revises el aforo y te ofrece los botones Me gusta y Corregir">
-          <div class="win-bar"><i></i><i></i><i></i><span>Telegram · Lola, tu trabajadora digital</span></div>
-          <div class="win-doc chat">
-            <p class="yo">Me ha llegado esto: «Somos cuatro. ¿Nos guardáis el sábado?» Prepárame la respuesta.</p>
-            <p class="a">«¡Hola! Qué bien que queráis venir los cuatro. Para mirarlo bien, ¿qué sábado tenéis en mente?»</p>
-            <p class="ojo">No he confirmado la reserva. Revisa el aforo antes de contestar.</p>
-            <p class="bot"><span>✅ Me gusta</span><span>✏️ Corregir</span></p>
-          </div>
+    <!-- Extractos literales de entregas del trabajador (26-12-2026, estudio de yoga de ejemplo). Tiempos medidos: 17, 10 y 9 s -->
+    <div class="movil">
+      <header><i>L</i><div>Lola<small>Tu trabajadora · Telegram</small></div></header>
+      <div class="paneles">
+        <div class="panel on" role="tabpanel" id="p0" aria-labelledby="t0">
+          <p class="yo">Un reel de 30 segundos para que la gente pruebe una clase suelta</p>
+          <div class="bot"><p><b>Gancho</b><br>«Si te duele la espalda, no necesitas un compromiso largo para empezar.»</p><p><b>Guion</b><br>«No tienes que apuntarte a nada largo. Puedes empezar con una clase suelta, por 14 euros. Vienes, la pruebas y decides si te encaja.»</p><p>Dime cómo se reserva y completo el hueco.</p></div>
+          <p class="botones"><span>✅ Me gusta</span><span>✏️ Corregir</span></p>
         </div>
-        <p class="win-nota">Ejemplo de práctica del taller, con datos ficticios.</p>
-    </div>
-    <div class="h-more">
-      <p class="lead">Creas un trabajador que <b>conoce tu negocio y vive en tu ordenador</b>. Le mandas el encargo por Telegram, desde el móvil, y te devuelve el borrador. También puede preparártelo solo, a la hora que le digas. <b>Sin programar y sin volver a explicarle tu negocio desde cero.</b></p>
-      <ul class="ticks">
-        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.4"/></svg>Taller grabado: lo haces a tu ritmo, paso a paso</li>
-        <li data-tiers="0,1,2"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.4"/></svg>De regalo: dos directos de preguntas con Irene y María</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.4"/></svg>Un año de clases y un trabajador digital que te quedas</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 2 · EL PROBLEMA -->
-<section class="pt0" aria-labelledby="verdad-t">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">¿Te suena?</span><h2 id="verdad-t">Usas la IA todos los días. Y cada día empiezas de cero.</h2></div>
-    <div class="pains reveal">
-      <div class="pain"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".14"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Cada vez que le pides algo, le vuelves a contar a qué te dedicas.</div>
-      <div class="pain"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".14"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Te contesta con frases que tú no dirías jamás, y acabas reescribiéndolo.</div>
-      <div class="pain"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".14"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Lo de la semana pasada salió bien, pero no sabes repetirlo igual.</div>
-      <div class="pain"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".14"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Oyes hablar de «agentes» y suena a algo para gente que programa.</div>
-    </div>
-    <p class="punch reveal">No te falta otra herramienta. <span class="grad">Te falta dejarle el trabajo explicado una vez.</span></p>
-  </div>
-</section>
-
-<!-- 3 · QUÉ ES -->
-<section class="pt0" aria-labelledby="quees-t">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Qué es un trabajador digital</span><h2 id="quees-t">Tres cosas. Nada más.</h2><p class="lead">No es un robot que atiende a tus clientes. Es una IA que trabaja para ti, con nombre, puesto y tus instrucciones.</p></div>
-    <div class="cards c3 reveal">
-      <article class="card"><span class="n">1</span><h3>Un puesto</h3><p>Eliges de qué se encarga: contenido, clientes, organización, clases, datos o papeleo. Y puedes combinarlos.</p></article>
-      <article class="card"><span class="n">2</span><h3>Tus instrucciones</h3><p>Tus servicios, tus precios y tu manera de hacer las cosas. Se lo cuentas una vez y lo recuerda.</p></article>
-      <article class="card"><span class="n">3</span><h3>Un chat de Telegram</h3><p>Le escribes como a alguien de tu equipo. Te entrega el borrador, lo lees y le dices qué cambiar.</p></article>
-    </div>
-    <div class="cta-mid reveal">
-      <a class="btn" href="#oferta" data-buy data-track="comprar_quees"><span data-cta>Quiero mi trabajador digital</span> <span class="arrow" aria-hidden="true">→</span></a>
-      <p class="meta"><b data-precio>67 €</b> · pago único · IVA incluido · <span data-sube-corto></span></p>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · PUESTOS -->
-<section class="pt0" aria-labelledby="puestos-t">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Elige tu primer puesto</span><h2 id="puestos-t">Seis trabajos que puedes delegar.</h2><p class="lead">Un cuestionario corto te recomienda por cuál empezar. Luego le puedes dar más.</p></div>
-    <div class="cards c3 reveal">
-      <article class="card"><span class="tag">Contenido</span><p>De tres dudas de tu público a tres ideas de publicación, con su gancho y su invitación.</p></article>
-      <article class="card"><span class="tag">Comercial</span><p>De consultas que se parecen a borradores de respuesta, sin inventar fechas ni precios.</p></article>
-      <article class="card"><span class="tag">Organización</span><p>De tareas sueltas a prioridades ordenadas, con lo que bloquea a lo demás bien marcado.</p></article>
-      <article class="card"><span class="tag">Formación</span><p>De tus notas a una lección corta, con un ejemplo y un ejercicio que se puede corregir.</p></article>
-      <article class="card"><span class="tag">Análisis</span><p>De una tabla de datos a un informe claro, sin sacar conclusiones que los datos no dan.</p></article>
-      <article class="card"><span class="tag">Administración</span><p>De una reunión a una lista de acuerdos, con quién hace qué y qué sigue pendiente.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- 5 · CÓMO FUNCIONA: pasos sin fechas (vale igual para quien compra en preventa o meses después). Los directos son un regalo y van en la oferta, no aquí. -->
-<section class="pt0" id="programa" aria-labelledby="pasos-t">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Cómo funciona</span><h2 id="pasos-t">Cinco pasos. A tu ritmo.</h2><p class="lead">Clases grabadas dentro de El Propulsor. Las ves cuando quieras, y cada paso termina cuando compruebas que te ha funcionado.</p></div>
-    <div class="dias reveal">
-      <div class="dia"><b>Paso 1</b><div><strong>Eliges la tarea</strong><span>Contestas cuatro preguntas y te recomienda un puesto.</span></div></div>
-      <div class="dia"><b>Paso 2</b><div><strong>Lo instalas con una frase</strong><span>La copias, la pegas en la aplicación de Claude y lo instala por ti.</span></div></div>
-      <div class="dia"><b>Paso 3</b><div><strong>Le presentas tu negocio</strong><span>Nombre, carácter, servicios y precios. Rellenas unas pantallas, sin archivos ni comandos.</span></div></div>
-      <div class="dia"><b>Paso 4</b><div><strong>Primer encargo y corrección</strong><span>Le escribes desde el móvil, recibes el trabajo y le enseñas a hacerlo a tu manera.</span></div></div>
-      <div class="dia"><b>Paso 5</b><div><strong>Lo programas</strong><span>«Todos los lunes a las 9, prepárame la semana.» Y te llega al móvil.</span></div></div>
-    </div>
-    <p class="meta reveal" style="max-width:860px">El acceso se abre el 1 de febrero de 2027. Desde ese día, empiezas cuando quieras.</p>
-  </div>
-</section>
-
-<!-- 6 · MIEDOS -->
-<section class="pt0" aria-labelledby="miedos-t">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Lo que te estás preguntando</span><h2 id="miedos-t">Mejor te lo decimos ya.</h2></div>
-    <div class="miedos reveal">
-      <article class="miedo"><h3>«Yo no sé programar»</h3><p>No hace falta. Pegas una frase en la aplicación de Claude y se instala. El resto son pantallas con botones, y te lo enseñamos clic a clic.</p></article>
-      <article class="miedo"><h3>«Ya uso la IA. ¿Qué compro aquí?»</h3><p>Un trabajador ya preparado y las clases para hacerlo tuyo. Recuerda tu negocio, aprende tus métodos, guarda tus documentos y te escribe cuando ha terminado.</p></article>
-      <article class="miedo"><h3>«¿Tendré que pagar veinte herramientas?»</h3><p>No. Solo tu plan de Claude (Pro o superior), que pagas directamente a Claude. Telegram es gratis y no hay que contratar ningún servidor.</p></article>
-      <article class="miedo"><h3>«¿Y si se equivoca o toca mis cosas?»</h3><p>Solo ve lo que tú le mandas y solo te contesta a ti. No envía correos, no publica y no borra tus archivos. Puede equivocarse, por eso siempre revisas tú. Y lo paras escribiendo «pausa».</p></article>
-      <article class="miedo"><h3>«Otro curso que dejaré a medias»</h3><p>Aquí no se acumulan vídeos: son cinco pasos, y cada uno termina con algo que ya funciona.</p></article>
-      <article class="miedo"><h3>«¿De verdad voy a ahorrar tiempo?»</h3><p>Lo mides tú: cuánto tardabas antes y cuánto ahora, contando la revisión. Si revisar cuesta más que hacerlo, te enseñamos a acotar el encargo.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="big" aria-labelledby="big-t">
-  <div class="wrap reveal">
-    <h2 id="big-t"><span class="grad">La IA prepara.</span><br>Tú decides.</h2>
-    <p>El borrador te llega al móvil. La última palabra es tuya.</p>
-  </div>
-</section>
-
-<!-- 7 · PARA QUIÉN -->
-<section class="pt0" aria-labelledby="quien-t">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Para quién es</span><h2 id="quien-t">Es para ti si ya repites una tarea.</h2></div>
-    <div class="duo reveal">
-      <div>
-        <h3>Sí es para ti si…</h3>
-        <ul class="nots">
-          <li class="yes"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.4"/></svg>Hay algo que haces cada semana y sabes distinguir cuándo está bien hecho.</li>
-          <li class="yes"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.4"/></svg>Trabajas por tu cuenta, con clientes o estás montando tu primer proyecto.</li>
-          <li class="yes"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.4"/></svg>Tienes un Mac y te vale con recibir un borrador para revisar.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Mejor espera si…</h3>
-        <ul class="nots">
-          <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".14"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Solo tienes móvil: el trabajador vive en un ordenador.</li>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".14"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Quieres que conteste a tus clientes sin que nadie lo revise.</li>
-          <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".14"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Necesitas que conteste a todas horas con el ordenador apagado.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 · QUIÉN ESTÁ DETRÁS -->
-<section class="pt0" aria-labelledby="nosotras-t">
-  <div class="wrap about">
-    <figure class="marco marco-s reveal"><img src="img/propulsor/fondo.webp" width="1600" height="859" alt="Irene y María con Arto, la mascota de El Propulsor, dentro de la nave" loading="lazy"></figure>
-    <div class="reveal">
-      <span class="eyebrow">Quién está detrás</span>
-      <h2 id="nosotras-t">Somos Irene y María. El primer caso somos nosotras.</h2>
-      <p class="lead" style="margin-top:16px">Creamos contenido cada día para nuestra marca y para clientes, y trabajamos con nuestra propia oficina de agentes. En el taller construimos delante de ti un trabajador para IsART: ordena las consultas sobre el taller y nos prepara los borradores. <b>Contestar, contestamos nosotras.</b></p>
-      <p class="quote">Te enseñamos lo que usamos, no lo que suena bien.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 8b · OPINIONES: reseñas reales del taller de edición con IA (las mismas de /tallerIA/). No son de este taller y se dice. -->
-<section class="pt0" aria-labelledby="opi-t">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Así enseñamos</span><h2 id="opi-t">Lo que dicen de nuestro taller anterior.</h2><p class="lead">Este taller es nuevo, así que aún no tiene opiniones. Estas son de quienes hicieron nuestro taller de edición con IA: <b>5,0 de media en 44 valoraciones.</b></p></div>
-    <div class="cards reveal" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-      <figure class="card"><span style="color:var(--gold);letter-spacing:.12em" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Me encanta que vayáis pasito a pasito ✨»</blockquote><p>Gamora · taller de edición con IA</p></figure>
-      <figure class="card"><span style="color:var(--gold);letter-spacing:.12em" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Fantástico animar a estar actualizados y sin miedo a la IA, aunque partas de cero.»</blockquote><p>Trifulki · taller de edición con IA</p></figure>
-      <figure class="card"><span style="color:var(--gold);letter-spacing:.12em" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Un buen inicio para poder aprender desde la base…»</blockquote><p>Helga · taller de edición con IA</p></figure>
-      <figure class="card"><span style="color:var(--gold);letter-spacing:.12em" aria-label="5 de 5 estrellas">★★★★★</span><blockquote>«Claude me fue indicando todo súper fácil… Sabe mucho la maquineta»</blockquote><p>Cris · taller de edición con IA</p></figure>
-    </div>
-  </div>
-</section>
-
-<!-- 9 · TRAMOS DE PRECIO -->
-<section class="pt0" aria-labelledby="tramos-t">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">El precio sube por fechas</span><h2 id="tramos-t">Cuanto antes entras, menos pagas y más te llevas.</h2><p class="lead">El taller es el mismo y se hace igual de bien compres cuando compres. Lo que cambia es el precio y los regalos. Lo que compras hoy no te lo quita nadie.</p></div>
-    <div class="tramos reveal">
-      <article class="tramo" data-tramo="0"><span class="chapa ya">Ahora</span><span class="cuando">Hasta el 31 de diciembre</span><span class="eur">67 €</span><p>El taller y <b>tres regalos</b>: dos directos de preguntas y dos guías.</p></article>
-      <article class="tramo" data-tramo="1"><span class="chapa ya">Ahora</span><span class="cuando">Del 1 al 24 de enero</span><span class="eur">97 €</span><p>El taller y dos regalos: dos directos de preguntas y una guía.</p></article>
-      <article class="tramo" data-tramo="2"><span class="chapa ya">Ahora</span><span class="cuando">Del 25 al 31 de enero</span><span class="eur">147 €</span><p>El taller y dos regalos: dos directos de preguntas y una guía.</p></article>
-      <article class="tramo" data-tramo="3"><span class="chapa ya">Ahora</span><span class="cuando">Desde el 1 de febrero</span><span class="eur">197 €</span><p>El taller completo, sin regalos.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- 10 · LA OFERTA -->
-<section id="oferta" class="pt0" aria-labelledby="oferta-t">
-  <div class="wrap">
-    <div class="offer-box marco marco-oro reveal">
-      <div class="offer-in">
-        <span class="chapa" data-chapa>Preventa · hasta el 31 de diciembre</span>
-        <h2 id="oferta-t">Crea tu primer trabajador digital</h2>
-        <ul class="give">
-          <li><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.4"/></svg><div>El taller completo: 5 módulos, 11 clases grabadas<small>Dentro de la Academia de El Propulsor, con un año de acceso</small></div></li>
-          <li><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.4"/></svg><div>Tu trabajador digital, para siempre<small>Se instala en tu ordenador, con nueve habilidades listas y una guía paso a paso con imágenes</small></div></li>
-          <li class="bonus" data-tiers="0,1,2"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fbbf24"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.4"/></svg><div>Regalo: dos directos de preguntas con Irene y María<small>Miércoles 3 y martes 9 de febrero, a las 19:00 (Madrid). Se quedan grabados</small></div></li>
-          <li class="bonus" data-tiers="0,1,2"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fbbf24"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.4"/></svg><div>Regalo: «12 encargos listos para delegar»<small>Lo descargas hoy mismo, para practicar antes de empezar</small></div></li>
-          <li class="bonus" data-tiers="0"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fbbf24"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.4"/></svg><div>Regalo solo hasta el 31 de diciembre: «Que escriba como tú»<small>La ficha de voz para que tu trabajador suene a ti. Lo descargas hoy mismo</small></div></li>
-        </ul>
-        <div class="price-line"><span class="today">Hoy</span><span class="price-now" data-precio>67 €</span><span>pago único · IVA incluido</span></div>
-        <p class="sube" data-sube style="text-align:center"></p>
-        <div class="reloj" id="reloj" aria-hidden="true">
-          <div><b data-d>0</b><span>días</span></div><div><b data-h>0</b><span>horas</span></div><div><b data-m>0</b><span>min</span></div>
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <p class="yo">Contesta a Luis: no puede venir al retiro y pide el dinero. Todavía no he decidido qué hacer</p>
+          <div class="bot"><p>«Hola, Luis:</p><p>Gracias por avisarme, y siento que no puedas venir al retiro. Estoy revisando tu caso y te confirmo qué opciones tenemos en cuanto lo tenga claro.</p><p>Un abrazo, Ana»</p><p>Cuando decidas, te preparo la versión final.</p></div>
+          <p class="botones"><span>✅ Me gusta</span><span>✏️ Corregir</span></p>
         </div>
-        <a class="btn" href="#oferta" data-buy data-track="comprar_oferta"><span data-cta-pago>Reservar mi plaza</span> <span class="arrow" aria-hidden="true">→</span></a>
-        <p class="meta">Pago seguro con Stripe · tarjeta, Apple Pay<span data-plazos hidden> o a plazos con Klarna</span></p>
-        <p class="meta" data-tiers="0,1,2">El acceso se abre el 1 de febrero: ese día te llegan por correo el taller y tu trabajador digital.</p>
-        <p class="meta">Necesitas un Mac con macOS 13 o más nuevo y tu propio plan de Claude (Pro o superior), que se paga aparte. <!-- WINDOWS: cambiar aquí, en «¿Qué necesito?», en «Sí es para ti» y en condiciones cuando esté probado -->¿Tienes Windows? <a href="#faq" style="color:var(--cyan)">Lee esto antes</a>.</p>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+          <p class="yo">Tengo el seguro, contestar a Marta, cerrar el retiro, la web… y 5 horas esta semana</p>
+          <div class="bot"><p><b>Tus 3 prioridades</b></p><p>1. Renovar el seguro (antes del 15)<br>2. Cerrar el retiro con la casa rural (te esperan)<br>3. Contestar a Marta (espera tu respuesta)</p><p><b>Más adelante:</b> mejorar la web.</p></div>
+          <p class="botones"><span>✅ Me gusta</span><span>✏️ Corregir</span></p>
+        </div>
       </div>
     </div>
+    <p class="pie">Extractos de entregas reales, con un negocio de ejemplo.<br>Cada una tardó menos de 20 segundos.<br><b>Muy pronto, también editor de vídeo.</b></p>
   </div>
-</section>
+</div></section>
 
-<!-- 11 · TEMARIO -->
-<section class="pt0" aria-labelledby="temario-t">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Temario completo</span><h2 id="temario-t">Clase a clase.</h2></div>
-    <div class="syl reveal">
-      <details class="mod" open><summary>Módulo 1 · Elige<small>2 clases · con Irene</small><span class="pm" aria-hidden="true">+</span></summary>
-        <ol>
-          <li><b>1</b><div><strong>Mira qué vas a tener</strong><span>El resultado final, antes de empezar</span></div></li>
-          <li><b>2</b><div><strong>¿A quién contratarías?</strong><span>Eliges su primer puesto</span></div></li>
-        </ol></details>
-      <details class="mod"><summary>Módulo 2 · Prepara<small>3 clases · con María</small><span class="pm" aria-hidden="true">+</span></summary>
-        <ol>
-          <li><b>3</b><div><strong>Instálalo con una frase</strong><span>La pegas en la aplicación de Claude</span></div></li>
-          <li><b>4</b><div><strong>Llévatelo a Telegram</strong><span>Creas su chat, que solo te hace caso a ti</span></div></li>
-          <li><b>5</b><div><strong>Recibe tu primera entrega</strong><span>Un encargo de prueba, desde el móvil</span></div></li>
-        </ol></details>
-      <details class="mod"><summary>Módulo 3 · Personaliza<small>2 clases · con Irene</small><span class="pm" aria-hidden="true">+</span></summary>
-        <ol>
-          <li><b>6</b><div><strong>Preséntale tu negocio</strong><span>Servicios, precios y cliente ideal</span></div></li>
-          <li><b>7</b><div><strong>Enséñale a hacerlo como tú</strong><span>Tus métodos y tus documentos</span></div></li>
-        </ol></details>
-      <details class="mod"><summary>Módulo 4 · Prueba y corrige<small>2 clases · con María</small><span class="pm" aria-hidden="true">+</span></summary>
-        <ol>
-          <li><b>8</b><div><strong>Haz el primer encargo</strong><span>Tu tarea, con tu perfil</span></div></li>
-          <li><b>9</b><div><strong>Que la corrección se quede</strong><span>Corriges una vez y no vuelve a fallar ahí</span></div></li>
-        </ol></details>
-      <details class="mod"><summary>Módulo 5 · Programa y verifica<small>2 clases · con Irene y María</small><span class="pm" aria-hidden="true">+</span></summary>
-        <ol>
-          <li><b>10</b><div><strong>Programa la entrega</strong><span>Se lo pides hablando y confirmas la hora</span></div></li>
-          <li><b>11</b><div><strong>¿Ha trabajado sin ti?</strong><span>Miras lo que ha llegado y decides si lo repites</span></div></li>
-        </ol></details>
-    </div>
+<!-- 2 · EL PRECIO SUBE -->
+<section aria-labelledby="precio-t"><div class="wrap estrecho">
+  <h2 id="precio-t">Cuanto antes entras, menos pagas y más te llevas</h2>
+  <p style="margin:-10px 0 18px">El taller y tu trabajador digital son los mismos. Cambian el precio y los regalos.</p>
+  <ul class="tramos">
+    <li class="tramo" data-tramo="0"><div><span class="ya">Hoy</span><b class="eur">67 €</b><p class="cuando">Hasta el 31 de diciembre</p></div><ul><li class="tiene"><span aria-hidden="true">✓</span><span>2 directos con Irene y María</span></li><li class="tiene"><span aria-hidden="true">✓</span><span>Guía «12 encargos»</span></li><li class="tiene"><span aria-hidden="true">✓</span><span>Guía «Que escriba como tú»</span></li></ul></li>
+    <li class="tramo" data-tramo="1"><div><span class="ya">Hoy</span><b class="eur">97 €</b><p class="cuando">Del 1 al 24 de enero</p></div><ul><li class="tiene"><span aria-hidden="true">✓</span><span>2 directos con Irene y María</span></li><li class="tiene"><span aria-hidden="true">✓</span><span>Guía «12 encargos»</span></li><li class="pierde"><span aria-hidden="true">✕</span><span><span class=sr>Sin </span>Guía «Que escriba como tú»</span></li></ul></li>
+    <li class="tramo" data-tramo="2"><div><span class="ya">Hoy</span><b class="eur">147 €</b><p class="cuando">Del 25 al 31 de enero</p></div><ul><li class="tiene"><span aria-hidden="true">✓</span><span>2 directos con Irene y María</span></li><li class="tiene"><span aria-hidden="true">✓</span><span>Guía «12 encargos»</span></li><li class="pierde"><span aria-hidden="true">✕</span><span><span class=sr>Sin </span>Guía «Que escriba como tú»</span></li></ul></li>
+    <li class="tramo" data-tramo="3"><div><span class="ya">Hoy</span><b class="eur">197 €</b><p class="cuando">Desde el 1 de febrero</p></div><ul><li class="pierde"><span aria-hidden="true">✕</span><span><span class=sr>Sin </span>2 directos con Irene y María</span></li><li class="pierde"><span aria-hidden="true">✕</span><span><span class=sr>Sin </span>Guía «12 encargos»</span></li><li class="pierde"><span aria-hidden="true">✕</span><span><span class=sr>Sin </span>Guía «Que escriba como tú»</span></li></ul></li>
+  </ul>
+  <p class="remate" data-tiers="0">Si esperas a febrero pagas 130 € más y te quedas sin los tres regalos.</p>
+  <p class="remate" data-tiers="1">Si esperas a febrero pagas 100 € más y te quedas sin regalos.</p>
+  <p class="remate" data-tiers="2">Si esperas a febrero pagas 50 € más y te quedas sin regalos.</p>
+</div></section>
+
+<!-- 3 · DOLOR Y PROMESA -->
+<section aria-labelledby="dolor-t"><div class="wrap">
+  <h2 id="dolor-t">Deja de corregir a la IA. Entrénala de verdad.</h2>
+  <div class="duo">
+    <div class="caja"><h3>Ahora pierdes el tiempo así</h3><ul class="lista">
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".16"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Le explicas tu negocio cada vez.</li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".16"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Te contesta con frases que tú no dirías.</li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" fill-opacity=".16"/><path d="m8.5 8.5 7 7m0-7-7 7" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Corriges, copias, pegas y mañana otra vez.</li></ul></div>
+    <div class="caja si"><h3>Con tu trabajador digital</h3><ul class="lista">
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Ya conoce tu negocio, tus precios y tu tono.</li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Se lo pides por Telegram, hasta con un audio.</li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Le corriges una vez y puede guardarlo como norma.</li></ul></div>
   </div>
-</section>
+  <figure class="real"><video src="img/telegram-real.mp4" poster="img/telegram-real.jpg" width="804" height="746" muted loop playsinline controls preload="none" aria-label="Conversación real por Telegram: le piden una idea para una hora concreta y una lista con una nota de voz, y responde"></video>
+    <figcaption><h3>Míralo en un móvil de verdad</h3><p>Le pides algo para las 12 y te pregunta antes de programarlo. Le mandas un audio y te contesta. Le dices cómo quieres que sea y cambia.</p><small>Es el trabajador de prueba de María.</small></figcaption></figure>
+</div></section>
 
-<!-- 12 · PREGUNTAS FRECUENTES -->
-<section id="faq" class="pt0" aria-labelledby="faq-t">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Preguntas frecuentes</span><h2 id="faq-t">Dudas rápidas.</h2></div>
-    <div class="faq">
-      <details><summary data-track="faq_que_necesito">¿Qué necesito?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Un Mac con macOS 13 o más nuevo, un plan de Claude Pro o superior, que se paga aparte, y Telegram en el móvil. La versión para Windows todavía la estamos probando, y tampoco la hemos comprobado aún en Macs con procesador Intel. Si es tu caso, escríbenos antes de comprar.</p></details>
-      <details><summary data-track="faq_movil">¿Puedo hacerlo desde el móvil?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Los encargos, sí: le escribes por Telegram estés donde estés. Pero el trabajador vive en tu ordenador, así que necesitas uno, encendido y despierto. Si está apagado, lee tus mensajes al volver, siempre que no pasen más de 24 horas.</p></details>
-      <details><summary data-track="faq_no_se_que">¿Y si todavía no sé qué tarea delegar?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Entra igual: un cuestionario te ayuda a elegirla. Prepara textos y documentos. Editar vídeos completos, conectar un CRM o enviar mensajes solos queda fuera.</p></details>
-      <details><summary data-track="faq_cuando">¿Cuándo empiezo y cuándo me llega todo?<span class="pm" aria-hidden="true">+</span></summary><p class="answer" data-tiers="0,1,2">Los regalos los descargas en cuanto se confirma el pago. El acceso al taller se abre el 1 de febrero: ese día te llegan por correo la entrada y tu trabajador digital, y empiezas cuando quieras. Si no ves el correo, mira en spam o escríbenos.</p><p class="answer" data-tiers="3">Al comprar recibes por correo el acceso a las clases y tu trabajador digital, y empiezas cuando quieras.</p></details>
-      <details><summary data-track="faq_donde">¿Dónde se ven las clases?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">En la Academia de El Propulsor, nuestra plataforma. Si ya eres tripulante, entras con tu cuenta de siempre. Si no, te creamos el acceso con el correo de tu compra.</p></details>
-      <details><summary data-track="faq_duracion">¿Cuánto dura el acceso?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Las clases, un año. Tu trabajador digital se queda en tu ordenador para siempre; para funcionar necesita tu plan de Claude.</p></details>
-      <details data-tiers="0,1,2"><summary data-track="faq_directos">¿Y si no puedo ir a los directos?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Dejas tu duda por escrito y la explicación queda grabada en la Academia. Puedes enviar dudas hasta el lunes 8 de febrero a las 18:00 (Madrid).</p></details>
-      <details><summary data-track="faq_soporte">¿Qué ayuda tengo?<span class="pm" aria-hidden="true">+</span></summary><p class="answer"><span data-tiers="0,1,2">Si compras antes del 1 de febrero, tienes de regalo dos directos de preguntas, y puedes dejar tus dudas por escrito. </span>Las clases y la guía están pensadas para que avances por tu cuenta, clic a clic. Además, el programa tiene un botón, «Algo no va», que revisa cada pieza y te dice qué hacer. No hacemos instalaciones en tu ordenador. Para problemas con el pago o el acceso, escribe a <a href="mailto:hola@laschicasdeisart.com">hola@laschicasdeisart.com</a>.</p></details>
-      <details><summary data-track="faq_pago">¿Es pago único?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Sí, con IVA incluido. No es una suscripción.<span data-plazos hidden> Al pagar puedes elegir tarjeta o, si te aparece la opción, pagarlo a plazos con Klarna.</span></p></details>
-      <details><summary data-track="faq_devoluciones">¿Hay devoluciones?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">Si te atascas, no te dejamos a medias: escríbenos y te echamos una mano. Y para que no haya sorpresas: al ser contenido digital, no devolvemos el importe una vez hecha la compra, salvo cobro duplicado o que no pudiéramos impartir el taller. Por eso te pedimos que compruebes los requisitos antes. Lo tienes en las <a href="condiciones/" data-track="faq_condiciones">condiciones de compra</a>.</p></details>
-      <details><summary data-track="faq_esperar">¿Me conviene esperar?<span class="pm" aria-hidden="true">+</span></summary><p class="answer">El taller es el mismo, pero el precio sube: 67 € hasta el 31 de diciembre, 97 € hasta el 24 de enero, 147 € hasta el 31 de enero y 197 € después, ya sin los regalos.</p></details>
-    </div>
+<!-- 4 · CÓMO FUNCIONA Y LÍMITES -->
+<section aria-labelledby="como-t"><div class="wrap">
+  <h2 id="como-t">Lo creas en tres pasos, sin programar</h2>
+  <ol class="tres">
+    <li class="caja"><b><span class="n">1.</span> Lo instalas</b><p>Pegas una frase en la aplicación de Claude y se instala solo.</p></li>
+    <li class="caja"><b><span class="n">2.</span> Lo entrenas</b><p>Le cuentas qué vendes, a quién y cómo hablas. Son pantallas con botones.</p></li>
+    <li class="caja"><b><span class="n">3.</span> Le escribes</b><p>Le mandas encargos desde el móvil o se los programas: «Todos los lunes a las 9, prepárame la semana».</p></li>
+  </ol>
+  <div class="caja" style="margin-top:14px"><h3 style="margin-bottom:8px">Hace lo que le toca. Y nada más.</h3><p style="color:var(--mut)">Solo te contesta a ti. No envía correos, no publica y no borra tus archivos. Te entrega el trabajo y tú decides. Como cualquiera, puede equivocarse: revísalo antes de usarlo.</p></div>
+</div></section>
+
+<!-- 5 · OFERTA -->
+<section id="oferta" aria-labelledby="oferta-t"><div class="wrap estrecho"><div class="oferta">
+  <span class="chapa" data-chapa></span>
+  <h2 id="oferta-t">Esto es lo que te llevas</h2>
+  <ul class="lista">
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Tu trabajador digital, para siempre</b><span>Con nueve habilidades: guiones, historias, correos, propuestas, tareas, documentos, clases, informes y audios.</span></div></li>
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>El taller: 11 clases grabadas</b><span>Paso a paso y a tu ritmo, con un año de acceso.</span></div></li>
+    <li><i class="pronto" aria-hidden="true">+</i><div><b>Muy pronto: editor de vídeo</b><span>Lo estamos configurando. Aún no está disponible.</span></div></li>
+  </ul>
+  <div class="regalos" data-tiers="0,1,2">
+    <h3 data-tiers="0">Tus tres regalos por entrar ahora</h3><h3 data-tiers="1,2">Tus dos regalos por entrar ahora</h3>
+    <ul class="lista">
+      <li data-tiers="0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Guía «Que escriba como tú»</b><span>Para que tu trabajador suene a ti. Solo hasta el 31 de diciembre. La descargas hoy.</span></div></li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Guía «12 encargos listos para delegar»</b><span>Copias, pegas y pruebas. La descargas hoy.</span></div></li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Dos directos de preguntas con Irene y María</b><span>3 y 9 de febrero, a las 19:00 (Madrid). Se quedan grabados.</span></div></li>
+    </ul>
   </div>
-</section>
+  <p class="total" data-precio>67 €</p>
+  <p>Pago único, IVA incluido<span data-plazos>. También a plazos con Klarna</span></p>
+  <a class="btn" href="#" data-buy data-track="comprar_oferta"><span data-cta-pago>Reservar mi plaza</span> <span class="arrow" aria-hidden="true">→</span></a>
+  <div class="reloj" id="reloj" role="group" aria-label="Tiempo que queda a este precio"><div><b data-d>0</b><span>días</span></div><div><b data-h>0</b><span>horas</span></div><div><b data-m>0</b><span>min</span></div></div>
+  <p class="nota" data-sube style="color:var(--gold);font-weight:700;text-align:center"></p>
+  <div class="requisitos"><b>Antes de pagar, comprueba que tienes:</b>
+    <ul class="lista"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Un Mac con macOS 13 o más nuevo</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Telegram en el móvil</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg>Un plan Claude Pro. Se paga aparte: unos 20 $ al mes más impuestos</li></ul>
+    <p><b>¿Tienes Windows o un Mac con Intel?</b> Aún no lo hemos comprobado ahí. <a href="mailto:hola@laschicasdeisart.com">Escríbenos antes de comprar</a>.</p>
+    <p>No hay devoluciones. <a href="condiciones/">Lee las condiciones</a>.</p></div>
+</div></div></section>
 
-<!-- 13 · CIERRE -->
-<section class="closing" aria-labelledby="cierre-t">
-  <div class="wrap">
-    <h2 id="cierre-t" class="reveal">El lunes puede esperarte hecho. <span class="grad">O puedes volver a empezar de cero.</span></h2>
-    <p class="lead reveal">Cinco pasos y un trabajador digital que ya conoce tu negocio.</p>
-    <a class="btn reveal" href="#oferta" data-buy data-track="comprar_cierre"><span data-cta>Quiero mi trabajador digital</span> <span class="arrow" aria-hidden="true">→</span></a>
-    <p class="meta reveal"><b data-precio>67 €</b> · pago único · IVA incluido · <span data-sube-corto></span></p>
+<!-- 6 · CONFIANZA -->
+<section aria-labelledby="quien-t"><div class="wrap quien">
+  <img src="img/nosotras-3d-900.jpg" width="900" height="900" loading="lazy" alt="Irene y María, Las Chicas de IsART">
+  <div><h2 id="quien-t">Te enseñamos Irene y María</h2>
+    <p>Trabajamos cada día con nuestra propia oficina de agentes de IA. Este taller es nuevo; el anterior, de edición con IA, tiene <b>5,0 de media en 44 valoraciones</b>:</p>
+    <blockquote>«Claude me fue indicando todo súper fácil…»<cite>Cris · taller de edición con IA</cite></blockquote>
+    <blockquote>«Fantástico animar a estar actualizados y sin miedo a la IA, aunque partas de cero.»<cite>Trifulki · taller de edición con IA</cite></blockquote>
   </div>
-</section>
+</div></section>
 
+<!-- 7 · DUDAS. -->
+<section aria-labelledby="dudas-t"><div class="wrap estrecho">
+  <h2 id="dudas-t">Dudas rápidas</h2>
+  <details><summary>¿Cuánto tiempo necesito?</summary><div>Tú marcas el ritmo. Son 11 clases grabadas: puedes hacer una, parar y seguir otro día. Tienes un año.</div></details>
+  <details><summary>¿Por qué pagar ahora si empieza en febrero?</summary><div><span data-tiers="0,1,2">Porque ahora es más barato y lleva regalos. Lo que es para descargar lo tienes hoy, para ir practicando. El 1 de febrero te llegan por correo las clases y tu trabajador digital.</span><span data-tiers="3">El taller ya está abierto: recibes el acceso por correo tras la compra.</span></div></details>
+  <details><summary>¿Tengo que saber de tecnología?</summary><div>No. Pegas una frase y sigues pantallas con botones. Si algo falla, hay un botón, «Algo no va», que lo revisa y te dice qué hacer. No hacemos instalaciones en tu ordenador.</div></details>
+  <details><summary>¿Qué más tengo que pagar?</summary><div>Solo Claude Pro, si no lo tienes: unos 20 $ al mes más impuestos, directamente a Claude. Telegram es gratis y no hace falta contratar nada más. El precio lo pone Claude y puede cambiar.</div></details>
+  <details><summary>¿Funciona con el ordenador apagado?</summary><div>No. Le escribes desde el móvil, pero trabaja en tu ordenador, que tiene que estar encendido y despierto. Si estaba apagado, lee tus mensajes al volver, siempre que no pasen más de 24 horas.</div></details>
+  <details><summary>¿Qué no hace?</summary><div>Todavía no edita vídeos: lo estamos configurando. Hoy te escribe el guion. Tampoco se conecta a otros programas ni contesta a tus clientes por su cuenta. Prepara textos y documentos para que tú los revises.</div></details>
+  <details><summary>¿Hay devoluciones?</summary><div>No, al ser contenido digital, salvo cobro duplicado o que no pudiéramos impartir el taller. Por eso te pedimos que compruebes antes los requisitos. Está todo en las <a href="condiciones/">condiciones de compra</a>.</div></details>
+  <details><summary>Ver el temario completo</summary><div><h3>1. Elige</h3>Mira qué vas a tener · ¿A quién contratarías?<h3>2. Prepara</h3>Instálalo con una frase · Llévatelo a Telegram · Recibe tu primera entrega<h3>3. Personaliza</h3>Preséntale tu negocio · Enséñale a hacerlo como tú<h3>4. Prueba y corrige</h3>Haz el primer encargo · Que la corrección se quede<h3>5. Programa y verifica</h3>Programa la entrega · ¿Ha trabajado sin ti?</div></details>
+</div></section>
+
+<section class="fin"><div class="wrap estrecho">
+  <h2>Tú, a tu negocio. Lo repetitivo, para tu trabajador digital.</h2>
+  <ul class="lista promesa">
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Adiós a la página en blanco</b><span>Tú pides y revisas. Ya no empiezas de cero.</span></div></li>
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Adiós a repetir lo mismo</b><span>Tu negocio, tus precios y tu tono ya se los sabe.</span></div></li>
+    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#22d3ee"/><path d="m7 12 3.2 3.2L17 8.5" fill="none" stroke="#0a0a0f" stroke-width="2.6"/></svg><div><b>Adiós a llevarlo todo en la cabeza</b><span>El lunes te encuentras la semana ordenada.</span></div></li>
+  </ul>
+  <p class="cierre">Le escribes desde el móvil y sigues con tu día.</p>
+  <a class="btn" href="#oferta" data-buy data-track="comprar_final"><span data-cta>Quiero mi plaza</span> <span class="arrow" aria-hidden="true">→</span></a>
+</div></section>
 </main>
-
 <footer>
   <div class="wrap">
     <p>© 2026 IS ART SHOP SOLUTIONS S.L. · <a href="mailto:hola@laschicasdeisart.com">hola@laschicasdeisart.com</a> · <a href="mailto:laschicasdeisart@gmail.com">laschicasdeisart@gmail.com</a></p>
@@ -588,6 +362,16 @@ footer a { text-underline-offset: 3px; }
   <a class="btn" href="#oferta" data-buy data-track="comprar_barra_movil" tabindex="-1"><span>Lo quiero</span></a>
 </div>
 
+<script>
+/* El vídeo solo se descarga y arranca al verlo; quien pide menos movimiento lo pone a mano */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver((e) => e.forEach((x) => x.isIntersecting ? x.target.play().catch(() => {}) : x.target.pause()), { threshold: .4 }).observe(document.querySelector('.real video'));
+/* Ejemplos del chat */
+(() => {
+  const t = [...document.querySelectorAll('[role=tab]')];
+  const ver = (n) => t.forEach((b, i) => { const on = i === n; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById('p' + i).classList.toggle('on', on); });
+  t.forEach((b, i) => { b.onclick = () => ver(i); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = (i + d + t.length) % t.length; ver(n); t[n].focus(); } }; });
+})();
+</script>
 <script>
 (() => {
   'use strict';
