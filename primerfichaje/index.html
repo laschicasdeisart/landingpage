@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu primer fichaje de 2027 · Las Chicas de IsART</title>
+<meta name="description" content="Marca lo que haces cada semana y llévate la ficha de tu trabajador digital. 1 minuto, gratis.">
+<meta property="og:title" content="Tu primer fichaje de 2027 no es una persona">
+<meta property="og:description" content="Descubre qué puede hacer por ti un trabajador digital. 1 minuto, gratis.">
+<meta property="og:image" content="https://laschicasdeisart.com/primerfichaje/img/nave.jpg">
+<meta name="theme-color" content="#06090a">
+<style>
+@font-face { font-family: Nimbus; src: url(fonts/reg.otf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Nimbus; src: url(fonts/bold.otf); font-weight: 700; font-display: swap; }
+:root { --turq: #019391; --turq2: #35e0dc; --nar: #ff8a24; --claro: #F3F2EF; --bg: #06090a; --caja: #101718; --linea: #263637; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { background: var(--bg); color: var(--claro); -webkit-text-size-adjust: 100%; }
+body { font: 400 18px/1.45 Nimbus, Helvetica, Arial, sans-serif; padding-bottom: 130px; background: radial-gradient(ellipse 90% 520px at 50% 0, rgba(1,147,145,.35), transparent) no-repeat; }
+main, header, .barra > div { max-width: 560px; margin: 0 auto; padding-left: 18px; padding-right: 18px; }
+header { padding-top: 18px; padding-bottom: 6px; font-weight: 700; letter-spacing: -.04em; font-size: 20px; }
+header span { color: var(--turq2); }
+h1 { font-size: clamp(38px, 11vw, 54px); line-height: .98; letter-spacing: -.06em; word-spacing: .1em; margin: 18px 0 16px; text-wrap: balance; }
+h2 { font-size: 32px; line-height: 1.02; letter-spacing: -.05em; margin: 18px 0 6px; text-wrap: balance; }
+h3 { font-size: 20px; margin: 22px 0 8px; }
+em { font-style: normal; color: var(--nar); }
+p { margin-bottom: 12px; text-wrap: pretty; }
+.gris { color: #a9b8b8; }
+.foto { width: 100%; height: auto; border-radius: 20px; display: block; margin: 8px 0 18px; }
+.caja { background: var(--caja); border: 1px solid var(--linea); border-radius: 18px; padding: 18px; margin: 14px 0; }
+.tarea { display: flex; gap: 14px; align-items: center; min-height: 54px; padding: 10px 14px; margin: 8px 0; background: var(--caja); border: 2px solid var(--linea); border-radius: 16px; cursor: pointer; }
+.tarea input { width: 26px; height: 26px; flex: none; accent-color: var(--turq); }
+.tarea:has(:checked) { border-color: var(--turq2); background: #0b2627; }
+input[type=text], input[type=email] { width: 100%; font: 400 19px Nimbus, sans-serif; padding: 16px; margin-bottom: 10px; border-radius: 14px; border: 2px solid var(--linea); background: #06090a; color: var(--claro); }
+button, .btn { display: block; width: 100%; min-height: 58px; padding: 16px 20px; border: 2px solid var(--turq2); border-radius: 999px; background: var(--turq2); color: #041111; font: 700 19px/1.2 Nimbus, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+button.hueco { background: transparent; color: var(--claro); border-color: var(--linea); }
+button:disabled { opacity: .6; }
+.opcion { margin-top: 12px; }
+ul.marcadas { margin-top: 4px; }
+.horas { font-size: 76px; font-weight: 700; color: var(--nar); letter-spacing: -.06em; line-height: 1; text-shadow: 0 0 30px rgba(255,138,36,.45); }
+ul { list-style: none; }
+li { padding: 9px 0; border-top: 1px solid var(--linea); }
+.chat { display: flex; flex-direction: column; margin-bottom: 8px; }
+.chat p { max-width: 88%; padding: 11px 14px; border-radius: 16px; font-size: 17px; }
+.chat .yo { align-self: flex-end; background: var(--turq2); color: #041111; border-bottom-right-radius: 4px; }
+.chat .el { align-self: flex-start; background: #1b2a2c; border-bottom-left-radius: 4px; }
+.error { color: #ffb4a8; }
+.barra { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(6,9,10,.97); border-top: 1px solid var(--linea); padding: 12px 0 max(14px, env(safe-area-inset-bottom)); }
+.botones { display: flex; gap: 10px; }
+.botones #atras { flex: 0 0 34%; }
+.botones #atras:has(+ [hidden]) { flex: 1; }
+</style>
+</head>
+<body>
+<header>las chicas <span>de isart</span></header>
+<main id="app"></main>
+<nav class="barra"><div>
+  <p class="error" id="aviso" role="alert" hidden></p>
+  <div class="botones">
+    <button class="hueco" id="atras" type="button">Atrás</button>
+    <button id="sigue" type="button">Empezar</button>
+  </div>
+</div></nav>
+
+<script>
+// [tarea, lo que le pides, lo que te contesta]
+// Solo tareas que el trabajador del taller puede preparar: no entra en tu correo ni en tu agenda.
+const GRUPOS = [['Tu contenido', 0], ['Tu clientela', 4], ['Tu día a día', 8]];
+const TAREAS = [
+  ['Pensar ideas de publicaciones', 'Dame ideas para esta semana', 'Aquí van, pensadas para tu negocio. Elige y sigo con los guiones.'],
+  ['Escribir guiones y textos', 'Un guion de 30 segundos sobre lo que vendo', 'Te dejo gancho, guion y texto de la publicación, con tu tono.'],
+  ['Editar y subtitular vídeos', 'Edita el vídeo que he dejado en la carpeta', 'He quitado silencios y tomas repetidas y he puesto subtítulos. Míralo.'],
+  ['Programar publicaciones', 'Programa el reel para el viernes a las 18:30', '¿Lo programo en tu Instagram el viernes a las 18:30?'],
+  ['Contestar las mismas preguntas', 'Me preguntan otra vez el precio', 'Te dejo la respuesta escrita como hablas tú. La copias y la envías.'],
+  ['Preparar propuestas o presupuestos', 'Prepara la propuesta para este cliente', 'Hecha, con tus servicios y tus precios. Revísala antes de enviarla.'],
+  ['Hacer seguimiento a quien no contestó', 'Estas personas no me han contestado', 'Un mensaje para cada una, sin sonar pesado. Tú los envías.'],
+  ['Escribir correos a tu lista', 'Toca correo para mi lista', 'Borrador listo, con dos asuntos para elegir.'],
+  ['Planificar la semana', 'Tengo cinco horas y mil cosas', 'Tus 3 prioridades, en orden, y lo que puede esperar.'],
+  ['Ordenar archivos y facturas', 'Ordena las facturas de la carpeta', 'Las agrupo por mes y proveedor. ¿Hago los cambios?'],
+  ['Apuntar gastos e ingresos', 'Haz la tabla con estos gastos', 'Tabla lista. Revisa las cifras antes de usarla.'],
+  ['Hacer el informe del mes', 'Prepara el informe con estos números', 'Resumen del mes en una página. Comprueba los datos.']
+];
+// [botón, horas que se usan en la cuenta, prefijo]
+const HORAS = [['Menos de 3 horas', 2, ''], ['De 3 a 5 horas', 4, ''], ['De 6 a 10 horas', 8, ''], ['Más de 10 horas', 10, '+']];
+const API = 'https://app.laschicasdeisart.com/api/newsletter/subscribe';
+const TALLER = '/trabajadordigital/?utm_source=primerfichaje';
+const KEY = 'fichaje';
+// Mismos tramos que TRAMOS en /trabajadordigital/: si cambian allí, cambian aquí
+const OFERTA = [['2027-01-01', 67, 'Hasta el 31 de diciembre. El 1 de enero sube a 97 €.'],
+  ['2027-01-25', 97, 'Hasta el 24 de enero. El 25 sube a 147 €.'],
+  ['2027-02-01', 147, 'Hasta el 31 de enero. El 1 de febrero sube a 197 €.'],
+  [null, 197, 'Pago único, acceso un año.']];
+const oferta = () => OFERTA.find(([fin]) => !fin || Date.now() < Date.parse(fin + 'T00:00:00+01:00'));
+
+let e = { paso: 0, sel: [], horas: 0, ok: false };
+try { Object.assign(e, JSON.parse(localStorage.getItem(KEY))) } catch {}
+const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify(e)) } catch {} };
+
+const $ = s => document.querySelector(s);
+const elegidas = () => e.sel.map(i => TAREAS[i]);
+// El regalo: su 2027 en horas y una conversación de ejemplo con las dos primeras tareas que marcó
+const regalo = () => {
+  const [, horas, mas] = HORAS[e.horas];
+  return `<p><b class="horas">${mas}${horas * 48} h</b></p>
+  <p>en 2027 si sigue todo igual: <b>${mas}${horas * 6} jornadas de 8 horas</b>. No las recuperas todas, porque tú revisas lo que te entrega.</p>
+  <h3>Así sería pedírselo</h3>
+  <div class="chat">${elegidas().slice(0, 2).map(([, pide, hace]) => `<p class="yo">${pide}</p><p class="el">${hace}</p>`).join('')}</div>
+  <p class="gris" style="margin:0">Conversación de ejemplo, por Telegram.</p>`;
+};
+
+function inicio() {
+  return `<h1>Tu primer fichaje de 2027 <em>no es una persona</em></h1>
+  <p>Mira en 1 minuto lo que un <b>trabajador digital</b> puede quitarte de encima.</p>
+  <img class="foto" src="img/nave.jpg" width="1200" height="644" alt="Irene, María y Arto en la nave">`;
+}
+function tareas() {
+  return `<h2>¿Qué haces <em>cada semana</em>?</h2>` + GRUPOS.map(([titulo, desde]) => `<h3>${titulo}</h3>` +
+    TAREAS.slice(desde, desde + 4).map(([n], k) =>
+      `<label class="tarea"><input type="checkbox" value="${desde + k}" ${e.sel.includes(desde + k) ? 'checked' : ''}><span>${n}</span></label>`).join('')).join('');
+}
+function cuanto() {
+  return `<h2>¿Cuánto te lleva todo eso <em>a la semana</em>?</h2><p class="gris">A ojo está bien.</p>` +
+    HORAS.map(([txt], i) => `<button type="button" class="hueco opcion" data-horas="${i}">${txt}</button>`).join('');
+}
+function ficha() {
+  const [, horas, mas] = HORAS[e.horas], [, precio, plazo] = oferta();
+  return `<h2>Tu trabajador digital puede con esto</h2>
+  <div class="caja"><div class="horas">${mas}${horas} h</div>
+  <p>a la semana. Te lo deja preparado y tú dices sí:</p>
+  <ul class="marcadas">${elegidas().map(([n]) => `<li>${n}</li>`).join('')}</ul></div>
+  <div class="caja"><h2 style="margin-top:0">Tu 2027, <em>si nada cambia</em></h2>${e.ok ? regalo() : `
+    <form id="alta">
+      <input type="text" name="name" placeholder="Tu nombre" autocomplete="given-name" aria-label="Tu nombre">
+      <input type="email" name="email" placeholder="Tu correo" autocomplete="email" aria-label="Tu correo" required>
+      <button type="submit">Ver mi 2027</button>
+      <p class="error" id="fallo" role="alert"></p>
+    </form>`}</div>
+  <div class="caja"><h2 style="margin-top:0">Crea el tuyo por <em>${precio} €</em></h2>
+  <p><b>${plazo}</b></p>
+  <p>Le escribes desde el móvil: edita tus vídeos, los programa en tu Instagram y prepara guiones, correos y propuestas.</p>
+  <p class="gris" style="margin:0">Clases desde el 1 de febrero. Necesitas ordenador y Claude Pro (se paga aparte).</p></div>`;
+}
+
+function pinta() {
+  const p = e.paso;
+  $('#app').innerHTML = [inicio, tareas, cuanto, ficha][p]();
+  $('#atras').hidden = p === 0;
+  // En las horas se avanza al tocar una opción; en la ficha, el botón fijo lleva al taller
+  $('#sigue').hidden = p === 2;
+  $('#sigue').textContent = p === 0 ? 'Empezar' : p === 3 ? `Crear el mío · ${oferta()[1]} €` : 'Siguiente';
+  $('#aviso').hidden = true;
+  scrollTo(0, 0);
+}
+function ve(p) { e.paso = p; guarda(); pinta(); }
+
+$('#atras').onclick = () => ve(e.paso - 1);
+$('#sigue').onclick = () => {
+  if (e.paso === 3) return location.assign(TALLER);
+  if (e.paso === 1 && !e.sel.length) {
+    $('#aviso').textContent = 'Marca al menos una cosa.';
+    $('#aviso').hidden = false;
+    return;
+  }
+  ve(e.paso + 1);
+};
+$('#app').addEventListener('change', ({ target: t }) => {
+  if (t.type !== 'checkbox' || t.closest('form')) return;
+  e.sel = t.checked ? [...e.sel, +t.value] : e.sel.filter(i => i !== +t.value);
+  $('#aviso').hidden = true;
+  guarda();
+});
+$('#app').addEventListener('click', ({ target: t }) => {
+  if (t.dataset.horas) { e.horas = +t.dataset.horas; ve(3); }
+});
+$('#app').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = ev.target, b = f.querySelector('button');
+  b.disabled = true; b.textContent = 'Un momento…';
+  try {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: f.email.value.trim(), name: f.elements.name.value.trim() }) });
+    // 422 = ese correo ya estaba apuntado
+    if (!r.ok && r.status !== 422) throw new Error((await r.json()).error);
+    e.ok = true; guarda();
+    const y = scrollY; pinta(); scrollTo(0, y);
+  } catch {
+    $('#fallo').textContent = 'No se ha podido enviar. Revisa el correo y prueba otra vez.';
+    b.disabled = false; b.textContent = 'Ver mi 2027';
+  }
+});
+
+pinta();
+</script>
+</body>
+</html>
